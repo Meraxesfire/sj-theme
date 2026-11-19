@@ -71,6 +71,7 @@ Archivo único: `inc/proyectos/campos.php`. Admin, guardado, REST, rejilla y mod
 | `external_url` | Enlace externo | url | no | sí | — | Opcional; se abre en pestaña nueva |
 | `order` | Orden | number | sí | no | 0 | Menor primero |
 
+- La clave de esta tabla es el identificador de configuración; la meta key persistida es `_sj_<clave>` (por ejemplo, `sector` → `_sj_sector`). La imagen destacada usa `_thumbnail_id`.
 - La imagen destacada (`thumbnail`) es la imagen de la ficha en la rejilla; no es un campo de la lista.
 - `media_id` es la media del modal; si está vacío, se usa la imagen destacada como fallback.
 - Los campos opcionales se pueden activar/desactivar desde la página de ajustes del tema.

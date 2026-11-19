@@ -26,7 +26,7 @@ npm run lighthouse
 npm run lighthouse:prod
 ```
 
-En Fase 0 se crean los scripts. Hasta entonces, los comandos son el contrato.
+Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites PHP se añadirán en las fases con lógica propia.
 
 ## Tests unitarios PHP
 
@@ -77,7 +77,7 @@ En Fase 0 se crean los scripts. Hasta entonces, los comandos son el contrato.
 - El logo de cabecera mide 32 px de alto en todo momento, sin sombra también sobre zonas claras.
 - Se comprueba que la cabecera muestra el logo de contraste claro sobre oscuro, cambia al de contraste oscuro en la zona clara y vuelve al subir; sin JS conserva el logo claro.
 - La prueba de accesibilidad de cabecera se ejecuta en fondo claro y con el menú móvil abierto; el menú móvil mantiene un fondo sólido y devuelve el foco al cerrar con ESC.
-- El CTA de presupuesto abre el modal en home, servicios, proyectos y blog.
+- El CTA de presupuesto enlaza con `/presupuesto/` en home, servicios, proyectos y blog; el modal global se probará en Fase 5.
 - La cabecera conserva altura, espaciado, tamaño de logo y colores al desplazarse y volver arriba sobre el mismo fondo; el cambio de contraste sigue verificándose por zonas.
 - Al cargar la portada, la cabecera y su interior son transparentes y el fondo de la página coincide con el de la cortina; se comprueba en escritorio y móvil.
 - El menú móvil abre, cierra con ESC, atrapa el foco y lo devuelve.

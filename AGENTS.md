@@ -11,7 +11,7 @@ La web nueva de **sjproline.com**, agencia de marketing digital, branding, dise�
 - **Objetivo:** transmitir criterio, capacidad técnica y resultados; generar solicitudes de presupuesto cualificadas.
 - **Idea rectora:** «La línea que conecta». Claim: «Traza la línea».
 - **Manual de marca:** `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manual-de-Marca-v1.0.pdf` (24 páginas, tema oscuro en pantalla, impresión en claro).
-- **Estado actual:** documentación y manual listos. El tema WordPress se construye en la Fase 0.
+- **Estado actual:** documentación y manual listos; Fase 0 completada técnicamente y Fase 1 en curso, pendiente de cierre de QA.
 
 ## 2. Stack y restricciones
 
@@ -50,7 +50,7 @@ Si una decisión no está documentada, no la inventes: propónla, documéntala y
 
 ## 4. Comandos
 
-Los comandos se crean en la Fase 0. Hasta entonces, considera esta lista como el contrato de la herramienta:
+Los comandos se crearon en la Fase 0. Esta lista es el contrato de la herramienta:
 
 ```powershell
 # Local
@@ -67,6 +67,7 @@ npm run test:unit
 npm run test:e2e
 npm run test:a11y
 npm run lighthouse
+npm run lighthouse:prod
 
 # PDF del manual (Windows)
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir="$env:TEMP\edge-pdf-sj" --print-to-pdf="brand\SJProline-Manual-de-Marca-v1.0.pdf" "file:///C:/Users/isaca/Desktop/CLIENTES_SJPROLINE/SJ/brand/manual-de-marca-sjproline.html"
@@ -80,7 +81,7 @@ No ejecutes comandos destructivos (`wp db reset`, borrados de medios, cambios de
 2. Elige una tarea de `docs/tasks.md` y marca `in_progress`.
 3. Escribe o actualiza el test que define el comportamiento (TDD híbrido).
 4. Implementa lo mínimo que hace pasar el test.
-5. Verifica en local con Docker y en los tres anchos: 390, 768, 1440.
+5. Verifica en local con Docker y en 320, 390, 768, 1024 y 1440 px.
 6. Ejecuta linters, tests, axe y Lighthouse.
 7. Actualiza `docs/tasks.md`, `docs/qa/fase-N.md` y la documentación afectada.
 8. Marca `completed` solo si el Definition of Done se cumple de verdad.
@@ -93,7 +94,7 @@ Una tarea está terminada cuando:
 - [ ] Tiene test unitario o E2E, o una justificación escrita de por qué no aplica.
 - [ ] Pasa `lint:css`, `lint:js`, `test:unit` y `test:e2e`.
 - [ ] Pasa axe sin violaciones críticas ni serias.
-- [ ] Lighthouse móvil: rendimiento ≥ 90, accesibilidad ≥ 95, buenas prácticas ≥ 95, SEO ≥ 95.
+- [ ] Lighthouse móvil: rendimiento ≥ 90, accesibilidad ≥ 95, buenas prácticas ≥ 95 y SEO ≥ 95 en producción; en local el SEO queda como aviso por el `noindex` de desarrollo.
 - [ ] Funciona sin JS en lo esencial (navegación, contenido, formularios).
 - [ ] Funciona con teclado y con `prefers-reduced-motion`.
 - [ ] No hay overflow horizontal en 320 px.
@@ -144,9 +145,9 @@ SJ/
             ├── index.php
             ├── front-page.php
             ├── page.php
-            ├── page-proyectos.php
-            ├── page-contacto.php
-            ├── page-presupuesto.php
+            ├── page-proyectos.php   # Prevista en Fase 4
+            ├── page-contacto.php    # Prevista en fase posterior
+            ├── page-presupuesto.php # Prevista en Fase 5
             ├── single.php
             ├── archive.php
             ├── category.php
@@ -187,7 +188,7 @@ SJ/
 
 - 93 entradas migradas, mismas URLs `/YYYY/MM/DD/slug/`.
 - Categorías: 15, se conservan.
-- Etiquetas, autor y comentarios: desactivados; sus archivos redirigen a `/blog/`.
+- Etiquetas, autor y comentarios: desactivados; se conserva el usuario autor pero se desactiva y redirige su archivo; las URL de etiquetas y autor redirigen a `/blog/`.
 - Plantilla de blog neutra en v1; el usuario decidirá el diseño editorial después.
 
 ### Proyectos (CPT privado)
@@ -201,7 +202,7 @@ SJ/
 
 - Menú principal: HOME · NOSOTROS · SERVICIOS · CONTACTO · PROYECTOS.
 - Blog en el footer.
-- CTA de cabecera: «Pide presupuesto» → abre el modal global.
+- CTA de cabecera: «Pide presupuesto» → enlace a `/presupuesto/`; modal global previsto en Fase 5.
 - No se añade «PRESUPUESTO» al menú principal: el CTA de cabecera da acceso al formulario.
 
 ## 10. Formularios y correo

@@ -33,14 +33,14 @@
 
 ## Navegación y cabecera
 
-- [x] Menú `primary` registrado y asignado (menú «Principal», 6 enlaces).
+- [x] Menú `primary` registrado y asignado (menú «Principal», 5 enlaces; sin «Presupuesto», que queda en el CTA).
 - [x] Menú `footer` registrado y asignado (menú «Footer», 4 enlaces).
 - [x] Logo y favicon configurados.
 - [x] Skip link al contenido; el foco pasa a `<main>`.
 - [x] Landmarks `header`, `nav`, `main`, `footer`.
 - [x] Un solo `h1` por página.
 - [x] Cabecera sticky.
-- [x] Estado compacto al hacer scroll, con histéresis para evitar temblor cerca del umbral.
+- [x] Estado compacto verificado en Fase 0 con histéresis cerca del umbral. Actualizado en Fase 1: en portada se compacta al terminar la intro de `220vh`; en el resto de páginas depende del ancho (≤1024 px).
 - [x] CTA «Pide presupuesto» visible en cabecera.
 - [x] Menú móvil con `aria-expanded`, `aria-controls`, foco atrapado, ESC y retorno de foco.
 - [x] Bloqueo de scroll del body con el menú abierto.
@@ -77,8 +77,8 @@
 
 - [x] `docs/qa/fase-0.md` actualizado.
 - [x] `docs/tasks.md` con F0 completadas.
-- [x] `GUIA-DEL-TEMA.md` coherente con lo implementado.
-- [x] `AGENTS.md` sin contradicciones.
+- [x] `GUIA-DEL-TEMA.md` coherente con lo implementado en Fase 0; revisado de nuevo el 19/11/2026 por los cambios de Fase 1.
+- [x] `AGENTS.md` sin contradicciones en el cierre de Fase 0; revisado de nuevo el 19/11/2026.
 
 ## Registro de pruebas
 

@@ -4,7 +4,7 @@ Manual operativo del tema clásico de SJProline. Describe cómo está construido
 
 ## 1. Qué es `sj-theme`
 
-Tema WordPress clásico, propio, sin constructor. Implementa la identidad de SJProline, la home, las páginas de servicios, proyectos, contacto, presupuesto, blog y legales. No usa Divi, Elementor, WPBakery, ACF ni page builders. El contenido se edita con Gutenberg.
+Tema WordPress clásico, propio, sin constructor. Implementa la base del tema, la home, la navegación y los componentes ya construidos de la Fase 1; prevé las plantillas de proyectos, contacto, presupuesto, blog y legales para fases posteriores. No usa Divi, Elementor, WPBakery, ACF ni page builders. El contenido se edita con Gutenberg.
 
 - Text domain: `sj-theme`.
 - Prefijo PHP: `sj_` para funciones, `SJ_` para constantes, `sj_` para hooks.
@@ -39,9 +39,9 @@ sj-theme/
 ├── index.php
 ├── front-page.php
 ├── page.php
-├── page-proyectos.php
-├── page-contacto.php
-├── page-presupuesto.php
+├── page-proyectos.php   # Prevista en Fase 4
+├── page-contacto.php    # Prevista en fase posterior
+├── page-presupuesto.php # Prevista en Fase 5
 ├── single.php
 ├── archive.php
 ├── category.php
@@ -116,7 +116,7 @@ sj-theme/
 
 ```powershell
 docker compose up -d
-docker compose run --rm wpcli wp core install --url=http://localhost:8080 --title="SJProline" --admin_user=admin --admin_password=admin --admin_email=admin@example.com
+docker compose run --rm wpcli wp core install --url=http://localhost:8080 --title="SJProline" --admin_user=<usuario> --admin_password=<password> --admin_email=<email>
 docker compose run --rm wpcli wp theme activate sj-theme
 docker compose run --rm wpcli wp plugin install wordpress-seo wp-mail-smtp --activate
 ```
@@ -307,10 +307,10 @@ sobre vídeo, imágenes o fondos mixtos.
 | `/` | `front-page.php` |
 | `/nosotros/` | `page.php` |
 | `/servicios/` | `page.php` |
-| `/proyectos/` | `page-proyectos.php` |
-| `/blog/` | `home.php` o `index.php` |
-| `/contacto/` | `page-contacto.php` |
-| `/presupuesto/` | `page-presupuesto.php` |
+| `/proyectos/` | `page.php` hasta Fase 4; `page-proyectos.php` prevista |
+| `/blog/` | `index.php` (no existe `home.php`) |
+| `/contacto/` | `page.php` hasta nueva plantilla; `page-contacto.php` prevista |
+| `/presupuesto/` | `page.php` hasta Fase 5; `page-presupuesto.php` prevista |
 | Legales | `page.php` |
 | Entrada | `single.php` |
 | Categoría | `category.php` |
@@ -648,7 +648,7 @@ En producción:
 |---|---|---|
 | Error PHP al activar | Falta un archivo de `inc/` o una función | Revisar `functions.php` y logs |
 | Menú móvil no abre | JS no cargado o error | Revisar consola y `assets/js/header.js` |
-| Modal no abre | JS no cargado o `dialog` no soportado | Revisar `assets/js/projects.js` y fallback |
+| Modal no abre | Sin implementar; previsto en Fase 4 | Revisar `assets/js/projects.js` cuando se añada y su fallback |
 | Formulario no envía | Nonce, SMTP o destinatario | Revisar logs y WP Mail SMTP |
 | Imágenes rotas | Media no migrada o URL antigua | Revisar biblioteca y search/replace |
 | 404 en posts | Permalinks o migración | Revisar enlaces permanentes y URLs |
@@ -662,7 +662,7 @@ En producción:
 - [ ] Logo y favicon configurados.
 - [ ] Home, páginas y blog renderizan.
 - [ ] Cabecera sticky y menú móvil funcionan.
-- [ ] CTA de presupuesto abre el modal.
+- [x] CTA de presupuesto enlaza con `/presupuesto/`; modal global pendiente de Fase 5.
 - [ ] Rejilla y modales de proyectos funcionan con teclado y sin JS.
 - [ ] Formularios envían y muestran estados.
 - [ ] Redirecciones activas.

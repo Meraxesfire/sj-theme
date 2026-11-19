@@ -27,7 +27,7 @@
 
 ## Navegación y CTA
 
-- [ ] El CTA de cabecera abre el modal de presupuesto.
+- [x] El CTA de cabecera enlaza con `/presupuesto/`; el modal global queda para Fase 5.
 - [x] El CTA final abre el modal o lleva a `/presupuesto/`.
 - [ ] Los enlaces internos funcionan.
 - [ ] El blog no está en el menú principal.
@@ -51,7 +51,8 @@
 - [ ] Navegación por teclado.
 - [x] `prefers-reduced-motion` respetado.
 - [x] Imágenes con `alt`.
-- [x] axe sin críticos ni serios.
+- [ ] axe sin críticos ni serios.
+  - Fallos actuales: `color-contrast` serious en `.sj-proof__button-text` (`#f7f7f7` sobre `#3772ff`, ratio 3,9:1) y `<button>` hijo directo de `<ul>`.
 
 ## SEO
 
@@ -92,7 +93,7 @@
 
 ### Intro con vídeo bajo la cortina — evidencia anterior del 16/11/2026
 
-- Restaurada la intro animada de la home: cortinas, logo partido y pista; debajo va el vídeo `hero-sjproline.mp4` con póster WebP y `h1` en `.sj-sr-only`.
+- Restaurada la intro animada de la home: cortinas, logo partido y pista; debajo va el vídeo `hero-sjproline.mp4` con póster WebP y `h1` visible en el título de la intro.
 - Playwright: 22 pruebas en verde; intro, logo centrado bajo la cabecera, apertura por scroll, sin JavaScript, movimiento reducido y overflow en 320 px verificados.
 - Comprobación de rejilla y overflow en 320, 390, 768 y 1440 px: 1/1/2/4 columnas en servicios y sin desbordamiento horizontal.
 - `lint:css`, `lint:js` y `test:a11y` superados; axe sin violaciones críticas ni serias en la home.
@@ -101,7 +102,7 @@
 ### Cambios posteriores de intro y servicios — 16/11/2026
 
 - Cabecera transparente con JavaScript y enlaces de escritorio en Clash Display; contraste adaptable por zonas. Pruebas de navegación y axe en zona clara y menú móvil abierto superadas; geometría comprobada en 1025, 1440 y 1920 px. La transparencia no garantiza contraste sobre vídeo o fondos mixtos: revisar visualmente antes del cierre. Sin JavaScript se mantiene un fondo oscuro translúcido.
-- Logo de cabecera ampliado a 40 px (32 px compactado) y sin sombra; pruebas de tamaño y geometría superadas. La prueba móvil de compactación agotó los 30 s y pasó aislada con límite de 60 s; revisar visibilidad del logo sobre fondos claros.
+- Logo de cabecera ampliado a 40 px (32 px compactado) y sin sombra; pruebas de tamaño y geometría superadas. La prueba móvil de compactación agotó los 30 s y pasó aislada con límite de 60 s; revisar visibilidad del logo sobre fondos claros. Estado posterior: logo uniformizado a 32 px y compactación ligada al final de la intro.
 - La cabecera alterna las dos versiones de contraste del logo según la zona; 17 pruebas de navegación superadas en escritorio y móvil, tres omitidas por dispositivo. La prueba de compactación móvil necesitó un límite de 60 s. Pendiente revisar visualmente fondos mixtos y la QA completa.
 - La frase «conecta con tus clientes» del título lleva fondo azul y texto tinta; la selección se distingue en hueso. Pruebas de intro: 19 superadas y tres omitidas por dispositivo. La pista móvil falló de forma intermitente en una ejecución y pasó al repetir; lint CSS mantiene tres errores previos en `home.css`.
 - Logo a la derecha del título ampliado hasta 440 px, limitado por el ancho y la altura disponibles; prueba de geometría superada en nueve tamaños entre 320 y 1920 px. Lint CSS mantiene tres errores previos.

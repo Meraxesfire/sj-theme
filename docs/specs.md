@@ -12,7 +12,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - Tema propio `sj-theme`, sin constructor.
 - CPT privado `proyecto` para las fichas de cliente.
 - Rejilla de proyectos con modal accesible.
-- Cabecera sticky con CTA de presupuesto y modal global.
+- Cabecera sticky con CTA de presupuesto que enlaza a `/presupuesto/`; modal global previsto en Fase 5.
 - Dos formularios propios: contacto y presupuesto.
 - Migración de los 93 posts, 15 categorías, autor y metadatos Yoast.
 - 19 redirecciones 301 de fichas de cliente y portfolio a `/proyectos/`.
@@ -47,10 +47,10 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 | `/` | Página de inicio | `front-page.php` | Home canónica |
 | `/nosotros/` | Página | `page.php` | Historia, valores, equipo, proceso |
 | `/servicios/` | Página | `page.php` | 8 bloques de servicio con anclas |
-| `/proyectos/` | Página | `page-proyectos.php` | Rejilla + modales |
-| `/blog/` | Página de entradas | `home.php` / `index.php` | Listado neutro |
-| `/contacto/` | Página | `page-contacto.php` | Formulario de contacto |
-| `/presupuesto/` | Página | `page-presupuesto.php` | Landing + modal de presupuesto |
+| `/proyectos/` | Página | `page.php` hasta Fase 4; `page-proyectos.php` prevista | Rejilla + modales |
+| `/blog/` | Página de entradas | `index.php` (`home.php` no existe) | Listado neutro |
+| `/contacto/` | Página | `page.php` hasta nueva plantilla; `page-contacto.php` prevista | Formulario de contacto |
+| `/presupuesto/` | Página | `page.php` hasta Fase 5; `page-presupuesto.php` prevista | Landing con formulario; modal global previsto en Fase 5 |
 | `/aviso-legal/` | Página | `page.php` | Legal |
 | `/politica-de-privacidad/` | Página | `page.php` | Legal |
 | `/politica-de-cookies/` | Página | `page.php` | Legal |
@@ -93,7 +93,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - Menú principal: HOME · NOSOTROS · SERVICIOS · CONTACTO · PROYECTOS.
 - Blog en el footer.
 - El año del aviso del footer se actualiza automáticamente en todas las páginas según la zona horaria de WordPress; debe mostrarse también sin JavaScript.
-- CTA de cabecera: «Pide presupuesto» → modal global.
+- CTA de cabecera: «Pide presupuesto» → `/presupuesto/`; modal global previsto en Fase 5.
 - No hay un ítem de «PRESUPUESTO» en el menú: el CTA de cabecera da acceso al formulario, con `/presupuesto/` como alternativa sin JS.
 
 ## 6. Componentes y comportamiento
@@ -114,13 +114,12 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 ### CTA de presupuesto
 
 - Botón relleno en azul con texto oscuro o claro según contraste.
-- Abre `<dialog id="sj-budget-modal">` desde cualquier página.
-- El modal contiene el formulario de presupuesto.
-- Si el navegador no soporta `<dialog>`, se muestra la página `/presupuesto/` como fallback.
+- Enlaza con `/presupuesto/` desde cualquier página; funciona sin JavaScript.
+- El modal global `<dialog id="sj-budget-modal">` con el formulario está previsto para Fase 5.
 
 ### Home
 
-**Estado de la Fase 1:** en curso. La estructura principal está implementada, pero siguen pendientes la aprobación del copy, el SEO, la revisión responsive y de teclado, Lighthouse y el cierre de QA. Las comprobaciones específicas de intro y servicios y axe se han superado en local; el lint CSS presenta dos errores previos en el comentario del velo. La intro queda aparcada para revisión posterior.
+**Estado de la Fase 1:** en curso. La estructura principal, la intro de dos viewports y la cabecera compacta al terminar la intro están implementadas; `lint:css`, `lint:js`, `test:unit` y `php -l` pasan. Siguen pendientes la aprobación del copy, el SEO, la revisión responsive y de teclado, los dos fallos de axe y los umbrales de Lighthouse. El E2E completo deja 7 fallos estables preexistentes ajenos a la cabecera y una prueba intermitente de la pista de intro que pasó al repetir.
 
 - Intro animada de apertura con cortina y logo; debajo, el vídeo de marca y un `h1` visible con el logo corporativo y «La línea que te conecta con tus clientes». La palabra «línea» lleva contorno azul cuando el navegador lo permite; «conecta con tus clientes» usa fondo azul y texto tinta. El claim general de marca sigue siendo «Traza la línea».
 - El vídeo se oscurece mediante CSS. El texto de la intro muestra una línea azul translúcida con punto y brillo detrás de las letras al pasar el cursor; sin animación con movimiento reducido.
@@ -173,9 +172,9 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Presupuesto
 
-- Landing con el mismo formulario del modal.
+- Landing con el formulario de presupuesto; el modal previsto reutilizará este formulario en Fase 5.
 - Datos enviados a `julio.cacela@sjproline.com`.
-- El modal se abre desde el CTA de cabecera y desde los CTAs de la web.
+- El modal global previsto se abrirá desde el CTA de cabecera y desde los CTAs de la web.
 - No se guardan datos en la base de datos.
 
 ### Legales
@@ -290,7 +289,8 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - [ ] Todas las rutas de la sección 4 existen y responden.
 - [ ] El tema se activa sin errores PHP.
 - [ ] El menú principal y el footer funcionan con teclado y sin JS.
-- [ ] El CTA de presupuesto abre el modal en todas las páginas.
+- [x] El CTA de presupuesto enlaza con `/presupuesto/` en todas las páginas.
+- [ ] El modal global de presupuesto se implementa en Fase 5.
 - [ ] Los dos formularios envían correo y muestran estados de éxito/error.
 - [ ] La rejilla de proyectos y los modales funcionan con teclado, ESC y sin JS (fallback).
 - [ ] Los 93 posts conservan su URL y su contenido.

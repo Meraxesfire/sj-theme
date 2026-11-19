@@ -78,13 +78,14 @@ volumes:
 
 ```powershell
 docker compose up -d
-docker compose run --rm wpcli wp core install --url=http://localhost:8080 --title="SJProline" --admin_user=admin --admin_password=admin --admin_email=admin@example.com
+docker compose run --rm wpcli wp core install --url=http://localhost:8080 --title="SJProline" --admin_user=<usuario> --admin_password=<password> --admin_email=<email>
 docker compose run --rm wpcli wp theme activate sj-theme
-docker compose run --rm wpcli wp plugin install yoast wp-mail-smtp --activate
+docker compose run --rm wpcli wp plugin install wordpress-seo wp-mail-smtp --activate
 docker compose down
 ```
 
 - MailHog UI: `http://localhost:8025`.
+- `wordpress-seo` es el slug de Yoast SEO, validado con `wp plugin list`.
 - Configurar WP Mail SMTP con host `mailhog`, puerto `1025`, sin autenticación.
 - `WP_DEBUG` y `WP_DEBUG_LOG` activos en local; nunca en producción.
 - Si hay problemas de permisos en Windows, ajustar el volumen o el usuario del contenedor.
@@ -167,7 +168,8 @@ define('DISALLOW_FILE_MODS', false); // permite actualizaciones desde el panel
 
 - [ ] Home, nosotros, servicios, proyectos, blog, contacto, presupuesto y legales cargan.
 - [ ] El menú y el footer funcionan.
-- [ ] El CTA de presupuesto abre el modal.
+- [x] El CTA de presupuesto enlaza con `/presupuesto/`.
+- [ ] El modal global de presupuesto se prueba cuando se implemente en Fase 5.
 - [ ] Los formularios envían correo real.
 - [ ] La rejilla de proyectos y los modales funcionan.
 - [ ] 93 posts conservan su URL.

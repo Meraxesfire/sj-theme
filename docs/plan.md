@@ -184,7 +184,7 @@
 ## Dependencias críticas
 
 - El CPT y los campos deben estar cerrados antes de la rejilla y los modales.
-- La cabecera y el modal global deben estar antes de la home y las landing.
+- La cabecera con CTA a `/presupuesto/` debe estar antes de la home; el modal global se implementa en Fase 5.
 - La migración del blog debe hacerse con el tema y los permalinks ya configurados.
 - Las redirecciones se activan al final, después de verificar las URLs nuevas.
 - El SMTP debe probarse antes del lanzamiento.

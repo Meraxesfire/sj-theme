@@ -133,8 +133,8 @@ Reglas adicionales:
 
 ## Implementación de redirecciones
 
-- Mapa en `inc/redirects.php` con `template_redirect`.
-- Comparar `$_SERVER['REQUEST_URI']` sin query string y sin barra final.
+- Mapa en `inc/seo/redirects.php` con `template_redirect`.
+- Comparar la ruta de `$_SERVER['REQUEST_URI']` sin query string, con barra final inicial y normalizada a `/blog/` para `tag` y `author`.
 - Devolver `wp_safe_redirect( home_url( '/proyectos/' ), 301 )`.
 - No redirigir si el destino es la misma URL.
 - No redirigir peticiones a `wp-admin`, `wp-json`, `wp-login.php` ni assets.
@@ -159,6 +159,7 @@ Sitemap: https://www.sjproline.com/sitemap_index.xml
 - Eliminar el `robots.txt` actual que bloquea todo salvo Googlebot, Bingbot y msnbot con `Crawl-delay: 300`.
 - No bloquear CSS, JS ni imágenes.
 - Si Yoast gestiona `robots.txt`, revisar que el archivo físico no lo sobrescriba.
+- El tema solo fuerza `User-agent: * / Disallow: /` y `noindex,nofollow` en entorno local (`inc/seo/robots.php`); en producción debe aplicarse el bloque objetivo anterior vía WordPress/Yoast.
 - Verificar en producción con `https://www.sjproline.com/robots.txt`.
 
 ## Sitemap

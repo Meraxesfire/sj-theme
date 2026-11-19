@@ -4,7 +4,7 @@
 
 - Imágenes reales y con criterio editorial; nada de stock genérico.
 - Formatos modernos con fallback; dimensiones explícitas; `alt` descriptivo.
-- Los assets fijos del tema viven en `assets/` y se resuelven con un media map PHP.
+- Los assets fijos del tema viven en `assets/` y se resuelven con `SJ_THEME_URI` desde `inc/assets.php`.
 - Los medios de contenido viven en la Biblioteca de WordPress.
 - Los medios de los proyectos se suben desde la ficha del CPT.
 
@@ -15,7 +15,7 @@
 | Logo claro | `brand/assets/logo-sjproline-dark.png` | Sobre fondo oscuro; también en el título de la intro |
 | Logo azul | `brand/assets/logo-sjproline-light.png` | Sobre fondo claro |
 | Logo contraste claro | `brand/assets/logo contraste claro.png` | Cabecera sobre fondo oscuro; copia del tema `assets/img/logo-contraste-claro.png` |
-| Logo contraste oscuro | `brand/assets/logo contraste oscuropng` | Cabecera sobre fondo claro; copia PNG del tema `assets/img/logo-contraste-oscuro.png` |
+| Logo contraste oscuro | `brand/assets/logo contraste oscuropng` | Cabecera sobre fondo claro; copia PNG del tema `assets/img/logo-contraste-oscuro.png`. Pendiente renombrar la fuente a `logo-contraste-oscuro.png` |
 | Monograma | `brand/assets/monogram-sj.png` | Favicon, avatares, piezas pequeñas |
 | Favicon | `brand/assets/favicon-sjproline.png` | `site_icon` |
 | Clash Display | `brand/assets/fonts/clash-display-normal-*.woff2` | Titulares |
@@ -23,9 +23,9 @@
 | JetBrains Mono | `brand/assets/fonts/jetbrains-mono-normal-*.ttf` | Etiquetas |
 | Instrument Serif | `brand/assets/fonts/instrument-serif-italic-400.ttf` | Acento editorial |
 
-- Copiar a `wp-content/themes/sj-theme/assets/` en Fase 0.
+- Copiados a `wp-content/themes/sj-theme/assets/` en Fase 0.
 - Registrar el favicon con `site_icon` o `custom_logo` según corresponda.
-- El media map vive en `inc/media.php` y devuelve rutas con `get_template_directory_uri()`.
+- `inc/assets.php` encola estilos y scripts con `SJ_THEME_URI` y versión por `filemtime`; el favicon de respaldo usa `assets/img/favicon-sjproline.png` cuando no hay `site_icon`.
 - No se enlazan assets del manual desde la web; se copian al tema.
 - La cabecera usa las dos copias fijas de contraste, no el logo personalizado de WordPress. El cambio entre ellas comparte la detección de zonas de la navegación.
 - El CTA final usa `assets/img/monogram-sj.png` como monograma decorativo transparente, con dimensiones 623 × 623 y carga diferida. El filtro CSS de `.sj-home-cta__monogram` vuelve blancos tanto el símbolo como su contorno; es independiente del favicon configurado en WordPress.
