@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos — SJProline (prototipo)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../brand/assets/fonts/fonts.css">
+<style>
+:root{
+  --blue:#3772FF;
+  --blue-deep:#2456D6;
+  --blue-text:#5B8CFF;
+  --coral:#FF5A36;
+  --ink:#0B0F1A;
+  --ink-2:#101625;
+  --ink-3:#151B2A;
+  --bone:#F7F7F7;
+  --muted:#9AA3B2;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.22);
+  --font-display:'Clash Display',system-ui,sans-serif;
+  --font-text:'Satoshi',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --max:1280px;
+  --pad:clamp(20px,5vw,72px);
+  --section:clamp(64px,9vw,140px);
+  --radius:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--font-text);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.sj-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sj-skip{position:fixed;top:12px;left:12px;z-index:100;transform:translateY(-160%);background:var(--bone);color:var(--ink);padding:12px 18px;border-radius:999px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;transition:transform .2s var(--ease)}
+.sj-skip:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--blue-text);outline-offset:3px}
+.sj-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-text)}
+.sj-header{position:sticky;top:0;z-index:40;background:rgba(11,15,26,.92);border-bottom:1px solid var(--line)}
+.sj-header__inner{max-width:var(--max);margin:0 auto;padding:18px var(--pad);display:flex;align-items:center;gap:32px;transition:padding .24s var(--ease)}
+.sj-header.is-compact .sj-header__inner{padding-block:10px}
+.sj-brand{display:inline-flex;align-items:center;flex:0 0 auto}
+.sj-brand img{height:30px;width:auto;transition:height .24s var(--ease)}
+.sj-header.is-compact .sj-brand img{height:24px}
+.sj-nav{flex:1 1 auto}
+.sj-nav ul{display:flex;justify-content:center;gap:clamp(14px,2vw,28px)}
+.sj-nav a{display:inline-block;padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--bone);transition:color .2s var(--ease)}
+.sj-nav a:hover,.sj-nav a[aria-current="page"]{color:var(--blue-text)}
+.sj-header__actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.sj-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.sj-btn--primary{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.sj-btn--primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.sj-btn--ghost{background:transparent;color:var(--bone);border-color:var(--line-strong)}
+.sj-btn--ghost:hover{border-color:var(--blue);color:var(--blue-text)}
+.sj-burger{display:none;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:999px;background:transparent;cursor:pointer;position:relative}
+.sj-burger span{position:absolute;left:12px;right:12px;height:1px;background:var(--bone);transition:transform .2s var(--ease),top .2s var(--ease)}
+.sj-burger span:first-child{top:17px}
+.sj-burger span:last-child{top:26px}
+.sj-burger[aria-expanded="true"] span:first-child{top:22px;transform:rotate(45deg)}
+.sj-burger[aria-expanded="true"] span:last-child{top:22px;transform:rotate(-45deg)}
+.sj-mobile{display:none;border-top:1px solid var(--line);background:var(--ink-2)}
+.sj-mobile nav{max-width:var(--max);margin:0 auto;padding:12px var(--pad) 24px}
+.sj-mobile ul{display:grid;gap:2px}
+.sj-mobile a{display:block;padding:14px 0;font-family:var(--font-display);font-size:28px;font-weight:500;letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--line)}
+.sj-mobile a:hover{color:var(--blue-text)}
+.sj-mobile .sj-btn{margin-top:20px;width:100%}
+.sj-no-scroll{overflow:hidden}
+main{display:block}
+.sj-hero{max-width:var(--max);margin:0 auto;padding:clamp(64px,9vw,120px) var(--pad) clamp(40px,6vw,72px)}
+.sj-hero h1{margin:18px 0 0;font-family:var(--font-display);font-size:clamp(46px,9vw,118px);line-height:.94;letter-spacing:-.045em;font-weight:600}
+.sj-outline{color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.sj-hero .sj-lead{margin-top:28px;max-width:58ch;color:var(--muted);font-size:clamp(17px,2vw,20px)}
+.sj-projects{max-width:var(--max);margin:0 auto;padding:0 var(--pad) var(--section)}
+.sj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.sj-card{min-width:0}
+.sj-card__btn{display:block;width:100%;padding:0;text-align:left;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;color:inherit;cursor:pointer;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.sj-card__btn:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+.sj-card__media{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:var(--ink-3);overflow:hidden}
+.sj-card__media::before{content:"";position:absolute;width:150%;height:1px;background:var(--blue);transform:rotate(-24deg);opacity:.85}
+.sj-card__media::after{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:12px}
+.sj-card__label{position:relative;z-index:1;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sj-card__body{display:block;padding:20px}
+.sj-card__meta{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sj-card__title{display:block;margin-top:8px;font-family:var(--font-display);font-size:clamp(22px,2.4vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.sj-card__cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-text)}
+.sj-card__cta svg{width:16px;height:16px;flex:0 0 auto;transition:transform .2s var(--ease)}
+.sj-card__btn:hover .sj-card__cta svg{transform:translateX(4px)}
+.sj-dialog{width:min(960px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);color:var(--bone);overflow:auto}
+.sj-dialog::backdrop{background:rgba(11,15,26,.82)}
+.sj-dialog[open]{animation:sj-in .28s var(--ease)}
+@keyframes sj-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sj-dialog__inner{position:relative;padding:clamp(24px,4vw,48px)}
+.sj-dialog__close{position:absolute;top:16px;right:16px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--bone);cursor:pointer}
+.sj-dialog__close:hover{border-color:var(--blue);color:var(--blue-text)}
+.sj-dialog__close svg{width:18px;height:18px}
+.sj-dialog h2{margin-top:12px;font-family:var(--font-display);font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.03em;font-weight:600}
+.sj-dialog__need{margin-top:18px;max-width:62ch;color:var(--muted)}
+.sj-dialog__body{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,36px);margin-top:28px;align-items:start}
+.sj-dialog__media{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:var(--ink-3);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sj-dialog__media::before{content:"";position:absolute;width:150%;height:1px;background:var(--blue);transform:rotate(-24deg);opacity:.85}
+.sj-dialog__media span{position:relative;z-index:1;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sj-dialog__results h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-text);font-weight:400}
+.sj-chart{display:flex;align-items:flex-end;gap:12px;height:180px;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--ink)}
+.sj-chart__bar{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:100%;min-width:0}
+.sj-chart__fill{display:block;width:100%;height:var(--h);min-height:8px;background:var(--blue);border-radius:4px 4px 0 0}
+.sj-chart__label{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.sj-dialog__footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.sj-dialog__logo{display:inline-flex;align-items:center;justify-content:center;min-width:96px;height:44px;padding:0 16px;border:1px dashed var(--line-strong);border-radius:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sj-dialog--form{width:min(640px,calc(100% - 32px))}
+.sj-form{display:grid;gap:16px;margin-top:24px}
+.sj-form label{display:grid;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sj-form input,.sj-form textarea{width:100%;min-height:44px;padding:12px 14px;background:var(--ink);border:1px solid var(--line-strong);border-radius:12px;color:var(--bone);font-family:var(--font-text);font-size:16px;letter-spacing:0;text-transform:none}
+.sj-form textarea{min-height:120px;resize:vertical}
+.sj-form input:focus,.sj-form textarea:focus{outline:2px solid var(--blue-text);outline-offset:2px;border-color:var(--blue)}
+.sj-form__status{min-height:24px;font-size:14px;color:var(--blue-text)}
+.sj-footer{border-top:1px solid var(--line);padding:32px var(--pad);color:var(--muted)}
+.sj-footer__inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.sj-footer a{text-decoration:none}
+.sj-footer a:hover{color:var(--blue-text)}
+@media (max-width:1024px){
+  .sj-nav{display:none}
+  .sj-burger{display:inline-block}
+  .sj-header__actions .sj-btn--primary{display:none}
+  .sj-mobile{display:block}
+  .sj-mobile[hidden]{display:none}
+  .sj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .sj-grid{grid-template-columns:1fr}
+  .sj-dialog__body{grid-template-columns:1fr}
+  .sj-hero h1{font-size:clamp(42px,12vw,72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .sj-card__btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="sj-skip" href="#main">Saltar al contenido</a>
+<header class="sj-header" id="top">
+  <div class="sj-header__inner">
+    <a class="sj-brand" href="#top" aria-label="SJProline, inicio">
+      <img src="../brand/assets/logo-sjproline-dark.png" alt="SJProline" width="180" height="34">
+    </a>
+    <nav class="sj-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#" aria-current="page">Proyectos</a></li>
+        <li><a href="#">Presupuesto</a></li>
+      </ul>
+    </nav>
+    <div class="sj-header__actions">
+      <button class="sj-btn sj-btn--primary" type="button" data-budget>Pide presupuesto</button>
+      <button class="sj-burger" type="button" aria-expanded="false" aria-controls="sj-mobile-nav" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div class="sj-mobile" id="sj-mobile-nav" hidden>
+    <nav aria-label="Navegación móvil">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#" aria-current="page">Proyectos</a></li>
+        <li><a href="#">Presupuesto</a></li>
+      </ul>
+      <button class="sj-btn sj-btn--primary" type="button" data-budget>Pide presupuesto</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="sj-hero">
+    <p class="sj-eyebrow">Proyectos</p>
+    <h1>Trabajos que<br><span class="sj-outline">conectan.</span></h1>
+    <p class="sj-lead">Una selección de proyectos reales. Cada ficha cuenta qué necesitaba el cliente, qué se hizo y qué cambió. Sin URLs privadas y sin ruido.</p>
+  </section>
+  <section class="sj-projects" aria-labelledby="projects-title">
+    <h2 class="sj-sr-only" id="projects-title">Rejilla de proyectos</h2>
+    <div class="sj-grid">
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p1" aria-haspopup="dialog" aria-controls="p1">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2024</span>
+            <span class="sj-card__title">Proyecto uno</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p2" aria-haspopup="dialog" aria-controls="p2">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2024</span>
+            <span class="sj-card__title">Proyecto dos</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p3" aria-haspopup="dialog" aria-controls="p3">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2023</span>
+            <span class="sj-card__title">Proyecto tres</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p4" aria-haspopup="dialog" aria-controls="p4">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2023</span>
+            <span class="sj-card__title">Proyecto cuatro</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p5" aria-haspopup="dialog" aria-controls="p5">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2022</span>
+            <span class="sj-card__title">Proyecto cinco</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+      <article class="sj-card">
+        <button class="sj-card__btn" type="button" data-dialog="p6" aria-haspopup="dialog" aria-controls="p6">
+          <span class="sj-card__media" aria-hidden="true"><span class="sj-card__label">Imagen</span></span>
+          <span class="sj-card__body">
+            <span class="sj-card__meta">Sector · 2022</span>
+            <span class="sj-card__title">Proyecto seis</span>
+            <span class="sj-card__cta">Ver ficha <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="sj-footer">
+  <div class="sj-footer__inner">
+    <span>© SJProline</span>
+    <span><a href="#">Blog</a> · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+  </div>
+</footer>
+<dialog id="p1" class="sj-dialog" aria-labelledby="p1-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p1-title">Proyecto uno</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:58%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:82%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:70%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="p2" class="sj-dialog" aria-labelledby="p2-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p2-title">Proyecto dos</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:44%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:66%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:90%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="p3" class="sj-dialog" aria-labelledby="p3-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p3-title">Proyecto tres</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:76%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:52%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:64%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="p4" class="sj-dialog" aria-labelledby="p4-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p4-title">Proyecto cuatro</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:62%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:74%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:48%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="p5" class="sj-dialog" aria-labelledby="p5-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p5-title">Proyecto cinco</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:86%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:60%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:72%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="p6" class="sj-dialog" aria-labelledby="p6-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Proyecto</p>
+    <h2 id="p6-title">Proyecto seis</h2>
+    <p class="sj-dialog__need">Texto de ejemplo para la necesidad del cliente. Se sustituye por el contenido real del proyecto en el CPT.</p>
+    <div class="sj-dialog__body">
+      <div class="sj-dialog__media" aria-hidden="true"><span>Media del proyecto</span></div>
+      <div class="sj-dialog__results">
+        <h3>Resultados</h3>
+        <div class="sj-chart" role="img" aria-label="Gráfico de ejemplo con tres métricas">
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:50%"></span><span class="sj-chart__label">Métrica A</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:68%"></span><span class="sj-chart__label">Métrica B</span></div>
+          <div class="sj-chart__bar"><span class="sj-chart__fill" style="--h:92%"></span><span class="sj-chart__label">Métrica C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sj-dialog__footer">
+      <span class="sj-dialog__logo">Logo</span>
+      <a class="sj-btn sj-btn--ghost" href="#" target="_blank" rel="noopener">Ver sitio</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="sj-budget" class="sj-dialog sj-dialog--form" aria-labelledby="sj-budget-title">
+  <div class="sj-dialog__inner">
+    <button class="sj-dialog__close" type="button" data-close aria-label="Cerrar presupuesto"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="sj-eyebrow">Presupuesto</p>
+    <h2 id="sj-budget-title">Cuéntanos qué necesitas.</h2>
+    <form class="sj-form" data-prototype-form>
+      <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Qué necesitas<textarea name="mensaje" required></textarea></label>
+      <button class="sj-btn sj-btn--primary" type="submit">Enviar solicitud</button>
+      <p class="sj-form__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+<script>
+(function(){
+  var header = document.querySelector('.sj-header');
+  var burger = document.querySelector('.sj-burger');
+  var panel = document.getElementById('sj-mobile-nav');
+  var lastOpener = null;
+
+  function onScroll(){
+    header.classList.toggle('is-compact', window.scrollY > 24);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function focusable(){
+    return Array.prototype.slice.call(panel.querySelectorAll('a, button')).filter(function(el){
+      return !el.disabled && el.offsetParent !== null;
+    });
+  }
+
+  function openMenu(){
+    panel.hidden = false;
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Cerrar menú');
+    document.body.classList.add('sj-no-scroll');
+    var items = focusable();
+    if (items.length) items[0].focus();
+  }
+
+  function closeMenu(returnFocus){
+    panel.hidden = true;
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+    document.body.classList.remove('sj-no-scroll');
+    if (returnFocus) burger.focus();
+  }
+
+  burger.addEventListener('click', function(){
+    if (burger.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    else openMenu();
+  });
+
+  panel.addEventListener('keydown', function(event){
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    var items = focusable();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  panel.addEventListener('click', function(event){
+    if (event.target.closest('a')) closeMenu(false);
+  });
+
+  function openDialog(dialog, opener){
+    lastOpener = opener || document.activeElement;
+    if (panel.contains(lastOpener)) lastOpener = burger;
+    if (!panel.hidden) closeMenu(false);
+    if (dialog.open) return;
+    dialog.showModal();
+    document.body.classList.add('sj-no-scroll');
+  }
+
+  function closeDialog(dialog){
+    dialog.close();
+  }
+
+  document.querySelectorAll('[data-dialog]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var dialog = document.getElementById(button.getAttribute('data-dialog'));
+      if (dialog) openDialog(dialog, button);
+    });
+  });
+
+  document.querySelectorAll('[data-budget]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var dialog = document.getElementById('sj-budget');
+      if (dialog) openDialog(dialog, button);
+    });
+  });
+
+  document.querySelectorAll('dialog').forEach(function(dialog){
+    dialog.addEventListener('click', function(event){
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    dialog.addEventListener('close', function(){
+      document.body.classList.remove('sj-no-scroll');
+      if (lastOpener) lastOpener.focus();
+      lastOpener = null;
+    });
+    dialog.querySelectorAll('[data-close]').forEach(function(button){
+      button.addEventListener('click', function(){ closeDialog(dialog); });
+    });
+  });
+
+  var form = document.querySelector('[data-prototype-form]');
+  if (form) {
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      var status = form.querySelector('.sj-form__status');
+      status.textContent = 'Prototipo: el envío se implementa en el tema.';
+    });
+  }
+})();
+</script>
+</body>
+</html>

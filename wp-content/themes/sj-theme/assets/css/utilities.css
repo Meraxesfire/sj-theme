@@ -1,0 +1,60 @@
+.sj-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.sj-no-scroll {
+  overflow: hidden;
+}
+
+.sj-text-muted {
+  color: var(--sj-color-muted);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sj-click-pulse {
+    position: fixed;
+    z-index: 9999;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    animation: sj-click-pulse 600ms ease-out both;
+  }
+
+  .sj-click-pulse::before,
+  .sj-click-pulse::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--sj-color-blue);
+    border-radius: 50%;
+    content: '';
+  }
+
+  .sj-click-pulse::after {
+    inset: 6px;
+    border-color: #fff;
+  }
+}
+
+@keyframes sj-click-pulse {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

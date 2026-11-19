@@ -1,0 +1,29 @@
+{
+  "name": "sjproline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de SJProline: tema WordPress sj-theme y pruebas",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint:css": "stylelint \"wp-content/themes/sj-theme/assets/css/**/*.css\"",
+    "lint:js": "eslint \"wp-content/themes/sj-theme/assets/js/**/*.js\"",
+    "test:unit": "echo \"Los tests unitarios se añaden en las fases con lógica propia\"",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep @a11y",
+    "lighthouse": "lhci autorun",
+    "lighthouse:prod": "lhci autorun --config=lighthouserc.prod.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^9.17.0",
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.1",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}

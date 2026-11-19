@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJProline — Manual de marca v1.0</title>
+<meta name="description" content="Manual de marca de SJProline: la línea que conecta estrategia, creatividad y tecnología.">
+<link rel="icon" href="assets/favicon-sjproline.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --blue:#3772FF;
+  --blue-deep:#2456D6;
+  --blue-text:#5B8CFF;
+  --coral:#FF5A36;
+  --coral-deep:#B83A1E;
+  --dark:#0B0F1A;
+  --dark-2:#101625;
+  --light:#F7F7F7;
+  --ink:#0B0F1A;
+  --ink-2:#101625;
+  --ink-3:#151B2A;
+  --bone:#F7F7F7;
+  --white:#FFFFFF;
+  --muted:#9AA3B2;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.22);
+  --max:1280px;
+  --pad:clamp(20px,5vw,72px);
+  --r:20px;
+  --font-display:'Clash Display','Space Grotesk',system-ui,sans-serif;
+  --font-body:'Satoshi','Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --font-serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--bone);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--blue);color:var(--dark)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100;box-shadow:0 0 18px rgba(55,114,255,.8)}
+.topbar{
+  position:sticky;top:0;z-index:90;
+  background:rgba(11,15,26,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--max);margin:0 auto;padding:0 var(--pad);
+  height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.topbar img{height:24px;width:auto}
+.logo-print{display:none}
+.topnav{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.topnav a{transition:color .2s ease}
+.topnav a:hover{color:var(--bone)}
+.topbar .print{
+  border:1px solid var(--line-strong);background:transparent;border-radius:999px;
+  padding:8px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:.2s ease;
+}
+.topbar .print:hover{background:var(--blue);border-color:var(--blue);color:var(--dark)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(64px,9vw,140px) 0;border-top:1px solid var(--line);position:relative}
+.kicker{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);
+  margin-bottom:26px;
+}
+.kicker::before{content:"";width:44px;height:1px;background:var(--blue);display:block}
+h2{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(38px,6.4vw,92px);line-height:.94;letter-spacing:-.04em;
+  max-width:18ch;
+}
+h2 .blue{color:var(--blue)}
+.lead{
+  margin-top:26px;max-width:64ch;
+  font-size:clamp(17px,1.7vw,22px);line-height:1.5;color:var(--muted);
+}
+.lead strong{color:var(--bone);font-weight:500}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.cover{
+  min-height:calc(100svh - 66px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(28px,4vw,56px) var(--pad) clamp(28px,4vw,48px);
+  position:relative;overflow:hidden;
+}
+.cover-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cover-top img{height:clamp(30px,4vw,48px);width:auto}
+.cover-meta{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:2}
+.cover h1{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(56px,12.4vw,190px);line-height:.82;letter-spacing:-.055em;
+  margin:clamp(28px,6vh,72px) 0;
+}
+.cover h1 .outline{
+  color:transparent;-webkit-text-stroke:1.5px var(--blue);
+}
+.cover h1 .dot{color:var(--coral)}
+.cover-bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end}
+.cover-sub{font-size:clamp(16px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:56ch}
+.cover-sub strong{color:var(--bone);font-weight:500}
+.cover-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.tag{
+  border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.cover-line{position:absolute;left:0;right:0;bottom:38%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.35;pointer-events:none}
+.cover-line::after{
+  content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--blue);
+  box-shadow:0 0 22px 6px rgba(55,114,255,.55);
+  animation:travel 7s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes travel{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.board-cell{background:var(--ink-2);padding:clamp(22px,3vw,36px);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.board-cell .label{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.board-cell .big{font-family:var(--font-display);font-size:clamp(22px,2.4vw,34px);line-height:1.02;letter-spacing:-.03em;font-weight:600}
+.board-cell .fonts{font-family:var(--font-display);font-size:clamp(24px,2.6vw,38px);line-height:1;letter-spacing:-.04em}
+.board-cell .fonts span{display:block;font-family:var(--font-body);font-size:14px;letter-spacing:0;color:var(--muted);margin-top:8px}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots i{width:28px;height:28px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.20)}
+.board-cell img{height:34px;width:auto}
+
+.idea{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start;margin-top:clamp(40px,6vw,72px)}
+.manifesto{font-family:var(--font-display);font-size:clamp(26px,3.4vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+.manifesto .blue{color:var(--blue)}
+.manifesto .coral{color:var(--coral)}
+.manifesto em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:0}
+.idea-side{display:flex;flex-direction:column;gap:18px}
+.note{border-left:1px solid var(--blue);padding-left:20px;color:var(--muted);font-size:15px;line-height:1.6}
+.note strong{display:block;color:var(--bone);font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,6vw,72px)}
+.pillar{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,36px);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.pillar:hover{transform:translateY(-6px);border-color:rgba(55,114,255,.55);background:var(--ink-3)}
+.pillar .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--blue-text);display:block;margin-bottom:44px}
+.pillar h3{font-family:var(--font-display);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;font-weight:600;margin-bottom:12px}
+.pillar p{color:var(--muted);font-size:15px;line-height:1.6}
+
+.tags-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tags-list .tag{color:var(--bone);border-color:var(--line-strong)}
+.tags-list .tag.blue{background:var(--blue);border-color:var(--blue);color:var(--dark)}
+.tags-list .tag.coral{background:var(--coral);border-color:var(--coral);color:var(--dark)}
+
+.traits{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.trait{background:var(--ink-2);padding:22px}
+.trait b{display:block;font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.trait span{font-size:13px;color:var(--muted)}
+
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.logo-panel{border-radius:var(--r);min-height:220px;display:grid;place-items:center;padding:34px;position:relative;overflow:hidden}
+.logo-panel img{width:min(100%,380px);height:auto}
+.logo-panel .cap{position:absolute;left:18px;bottom:14px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.on-ink{background:var(--dark);border:1px solid var(--line)}
+.on-blue{background:var(--blue)}
+.on-bone{background:var(--light);border:1px solid var(--line)}
+.on-ink .cap,.clearspace .cap{color:var(--light)}
+.on-bone .cap{color:#4B5568}
+.on-blue .cap{color:var(--dark)}
+
+.anatomy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.anatomy div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.anatomy b{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.anatomy p{font-size:14px;color:var(--muted);line-height:1.55}
+
+.clearspace{position:relative;margin-top:16px;background:var(--dark);border:1px solid var(--line);border-radius:var(--r);padding:clamp(40px,8vw,90px);display:grid;place-items:center;overflow:hidden}
+.clearspace::before{content:"";position:absolute;inset:clamp(22px,5vw,54px);border:1px dashed rgba(55,114,255,.65);border-radius:10px}
+.clearspace::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,rgba(55,114,255,.16) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,rgba(55,114,255,.16) 50%,transparent 50.1%);pointer-events:none}
+.clearspace img{width:min(100%,420px);position:relative;z-index:1}
+.clearspace .x{position:absolute;font-family:var(--font-mono);font-size:10px;color:#8FA9FF;letter-spacing:.1em}
+.clearspace .x1{top:10px;left:50%;transform:translateX(-50%)}
+.clearspace .x2{bottom:10px;left:50%;transform:translateX(-50%)}
+
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.size{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--ink-2)}
+.size b{font-family:var(--font-display);font-size:20px;display:block;margin-bottom:6px}
+.size span{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+
+.donts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.dont{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.dont .demo{height:120px;border-radius:10px;background:#EDEFF3;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.dont .demo img{width:150px;height:auto;transition:.3s ease}
+.dont p{font-size:13px;color:var(--muted);padding:0 6px 6px}
+.dont::after{content:"✕";position:absolute;top:22px;right:24px;width:24px;height:24px;border-radius:50%;background:var(--coral);color:var(--dark);display:grid;place-items:center;font-size:11px;font-weight:700;z-index:2}
+.bad-stretch .demo img{transform:scaleX(1.55)}
+.bad-rotate .demo img{transform:rotate(-9deg)}
+.bad-color .demo img{filter:hue-rotate(135deg) saturate(1.4)}
+.bad-shadow .demo img{filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55))}
+.bad-contrast .demo{background:#8FA9FF}
+.bad-contrast .demo img{opacity:.42}
+.bad-extra .demo{position:relative}
+.bad-extra .demo::after{content:"★";position:absolute;right:22px;top:12px;color:var(--coral);font-size:34px;transform:rotate(14deg)}
+
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.swatch{border-radius:var(--r);padding:clamp(20px,2.6vw,30px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;transition:.3s cubic-bezier(.2,.8,.2,1);border:1px solid transparent}
+.swatch:hover{transform:translateY(-5px)}
+.swatch .name{font-family:var(--font-display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;font-weight:600}
+.swatch .hex{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;margin-top:4px}
+.swatch .use{font-size:13px;line-height:1.5;max-width:30ch;margin-top:18px}
+.swatch .copy{position:absolute;top:16px;right:16px;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.sw-blue{background:var(--blue);color:var(--dark)}
+.sw-ink{background:var(--dark);color:var(--light);border-color:var(--line-strong)}
+.sw-bone{background:var(--light);color:var(--dark);border-color:var(--line)}
+.sw-coral{background:var(--coral);color:var(--dark)}
+.sw-deep{background:var(--blue-deep);color:#fff}
+.sw-white{background:#fff;color:var(--dark);border-color:#e3e3e3}
+
+.tints{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:16px}
+.tint{height:64px;border-radius:8px;position:relative}
+.tint span{position:absolute;bottom:-22px;left:0;font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:.06em}
+
+.ratio{margin-top:clamp(40px,5vw,56px)}
+.ratio-bar{display:flex;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ratio-bar span{display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.ratio-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+.ratio-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+.table-wrap{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td b{font-weight:600;color:var(--bone)}
+td.ok{color:var(--blue);font-family:var(--font-mono);font-size:11px}
+td.warn{color:var(--coral);font-family:var(--font-mono);font-size:11px}
+
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.combo{border-radius:14px;padding:26px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+.combo b{font-family:var(--font-display);font-size:20px;letter-spacing:-.02em}
+.combo span{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+
+.type-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.type-card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:20px}
+.type-card .meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.type-card .meta b{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;font-weight:600}
+.type-card .meta span{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+.type-card .glyph{font-size:clamp(80px,11vw,150px);line-height:.78;letter-spacing:-.05em}
+.type-card .alphabet{font-size:15px;color:var(--muted);line-height:1.5;letter-spacing:.02em;word-break:break-word}
+.type-card p{font-size:14px;color:var(--muted);line-height:1.55}
+.t-clash .glyph,.t-clash .alphabet{font-family:var(--font-display);font-weight:600}
+.t-satoshi .glyph,.t-satoshi .alphabet{font-family:var(--font-body);font-weight:400}
+.t-mono .glyph,.t-mono .alphabet{font-family:var(--font-mono);font-weight:400}
+.t-serif .glyph,.t-serif .alphabet{font-family:var(--font-serif);font-style:italic;font-weight:400}
+
+.scale-table td:first-child{font-family:var(--font-mono);font-size:11px;color:var(--blue);letter-spacing:.06em;white-space:nowrap}
+
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.rule{border-left:1px solid var(--blue);padding-left:18px}
+.rule b{display:block;font-size:15px;margin-bottom:4px}
+.rule span{font-size:14px;color:var(--muted)}
+
+.language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.line-demo{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden}
+.line-demo b{font-family:var(--font-display);font-size:20px;letter-spacing:-.02em;font-weight:600}
+.line-demo span{font-size:13px;color:var(--muted)}
+.line-demo svg{width:100%;height:56px;overflow:visible}
+.line-demo svg path,.line-demo svg line{stroke:var(--blue);stroke-width:2;fill:none;stroke-linecap:round}
+.line-demo svg .dash{stroke-dasharray:8 8}
+.line-demo svg .pulse{stroke-dasharray:12 10;animation:dashmove 1.4s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-44}}
+.line-demo svg .fillblue{fill:var(--blue);stroke:none}
+
+.grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:130px;margin-top:16px}
+.grid-demo span{background:rgba(55,114,255,.16);border:1px solid rgba(55,114,255,.38);border-radius:4px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.spec{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--ink-2)}
+.spec b{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-text);margin-bottom:8px}
+.spec span{font-size:14px;color:var(--muted);line-height:1.5}
+
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:clamp(40px,6vw,64px)}
+.voice-list{display:flex;flex-direction:column;gap:0}
+.voice-item{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:42px 1fr;gap:16px}
+.voice-item:last-child{border-bottom:1px solid var(--line)}
+.voice-item .n{font-family:var(--font-mono);font-size:10px;color:var(--blue-text);letter-spacing:.1em;padding-top:4px}
+.voice-item b{display:block;font-family:var(--font-display);font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
+.voice-item span{font-size:14px;color:var(--muted);line-height:1.55}
+.voice-example{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,34px)}
+.voice-example h4{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.say,.dont-say{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.say:last-child,.dont-say:last-child{border-bottom:0}
+.say .ic{color:var(--blue-text);font-weight:700}
+.dont-say .ic{color:var(--coral);font-weight:700}
+.dont-say{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,90,54,.5)}
+
+.apps{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:clamp(40px,6vw,64px)}
+.app{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);overflow:hidden}
+.app .app-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.browser{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--dark)}
+.browser-bar{height:26px;background:#1A2337;display:flex;align-items:center;gap:5px;padding:0 10px}
+.browser-bar i{width:7px;height:7px;border-radius:50%;background:#3A4763;display:block}
+.browser-body{padding:clamp(18px,3vw,34px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.browser-body::after{content:"";position:absolute;left:-20%;top:52%;width:140%;height:1px;background:var(--blue);transform:rotate(-8deg);opacity:.55}
+.browser-body .mini-kicker{font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#8FA9FF}
+.browser-body h5{font-family:var(--font-display);font-size:clamp(30px,4.4vw,58px);line-height:.86;letter-spacing:-.05em;font-weight:600;margin:8px 0 12px;position:relative;z-index:1;color:var(--light)}
+.browser-body p{font-size:12px;color:#B8C0D0;max-width:32ch;position:relative;z-index:1}
+.mini-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--dark);border-radius:999px;padding:9px 16px;font-size:11px;font-weight:700;width:max-content;position:relative;z-index:1}
+.mini-btn::after{content:"→"}
+
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.social{aspect-ratio:1/1;border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+
+.social b{font-family:var(--font-display);font-size:clamp(13px,1.5vw,20px);line-height:.98;letter-spacing:-.04em;font-weight:600;position:relative;z-index:1}
+.social span{font-family:var(--font-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:1}
+.social.blue{background:var(--blue);color:var(--dark)}
+.social.ink{background:#070A12;border:1px solid var(--line);color:var(--light)}
+.social.coral{background:var(--coral);color:var(--dark)}
+.social::after{content:"";position:absolute;width:140%;height:1px;background:currentColor;opacity:.5;transform:rotate(-22deg);left:-20%;top:55%}
+
+.slide{aspect-ratio:16/9;border-radius:10px;background:var(--blue);padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:var(--dark);position:relative;overflow:hidden}
+.slide img{height:20px;width:auto}
+.slide h5{font-family:var(--font-display);font-size:clamp(20px,2.6vw,34px);line-height:.95;letter-spacing:-.04em;font-weight:600}
+.slide span{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.slide::after{content:"";position:absolute;right:-30%;bottom:-40%;width:80%;height:80%;border:1px solid rgba(255,255,255,.35);border-radius:50%}
+
+.signature{background:var(--light);color:var(--dark);border-radius:12px;padding:20px;display:flex;gap:18px;align-items:center}
+.signature img{height:28px;width:auto}
+.signature .sig-line{width:1px;align-self:stretch;background:#d8d8d8}
+.signature b{display:block;font-family:var(--font-display);font-size:16px;letter-spacing:-.02em}
+.signature span{display:block;font-size:11px;color:#5A6478;line-height:1.5}
+.sig-fav{display:flex;align-items:center;gap:14px;margin-top:16px}
+.sig-fav img{width:48px;height:48px;border-radius:10px}
+.sig-fav span{font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:.08em;line-height:1.6}
+
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.ref{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.3s ease}
+.ref:hover{border-color:rgba(55,114,255,.5);transform:translateY(-4px)}
+.ref .ref-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.ref b{font-family:var(--font-display);font-size:24px;letter-spacing:-.03em;font-weight:600}
+.ref .ref-top span{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-text);white-space:nowrap}
+.ref p{font-size:14px;color:var(--muted);line-height:1.55}
+.ref .take{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.ref .take div{font-size:12px;line-height:1.5;color:var(--muted)}
+.ref .take strong{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:var(--bone)}
+.ref .take .no strong{color:var(--coral)}
+
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:clamp(40px,6vw,64px)}
+.check{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.check .box{width:20px;height:20px;border:1px solid var(--line-strong);border-radius:5px;margin-top:2px;position:relative}
+.check .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:.2s}
+.check:hover .box::after{opacity:1}
+.check b{color:var(--bone);font-weight:500}
+
+.closing{padding:clamp(80px,12vw,160px) 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.closing h2{max-width:20ch}
+.closing .huge{font-family:var(--font-display);font-size:clamp(48px,10vw,150px);line-height:.85;letter-spacing:-.055em;font-weight:600;margin-top:clamp(32px,6vw,64px)}
+.closing .huge .blue{color:var(--blue)}
+.closing .huge .outline{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.footer{border-top:1px solid var(--line);padding:28px var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.footer a:hover{color:var(--bone)}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--bone);color:var(--ink);border-radius:999px;padding:10px 18px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;z-index:200;
+  opacity:0;pointer-events:none;transition:.25s ease;box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1000px){
+  .board{grid-template-columns:repeat(2,1fr)}
+  .traits{grid-template-columns:repeat(2,1fr)}
+  .logo-grid,.swatches,.donts,.pillars{grid-template-columns:repeat(2,1fr)}
+  .idea,.voice,.apps,.refs{grid-template-columns:1fr}
+  .cover-bottom{grid-template-columns:1fr}
+  .cover-tags{justify-content:flex-start}
+  .anatomy,.sizes,.specs,.combos,.rules{grid-template-columns:1fr 1fr}
+  .type-cards{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+  .tints{grid-template-columns:repeat(4,1fr);row-gap:36px}
+}
+@media (max-width:640px){
+  .topnav{display:none}
+  .board,.logo-grid,.swatches,.donts,.pillars,.traits,.anatomy,.sizes,.specs,.combos,.rules,.socials{grid-template-columns:1fr}
+  .social:nth-child(2),.social:nth-child(3){aspect-ratio:1/1}
+  .ratio-bar{height:auto;flex-direction:column}
+  .ratio-bar span{padding:12px 8px}
+  .cover h1{font-size:clamp(48px,15vw,86px)}
+  .language-grid{grid-template-columns:1fr}
+  .signature{flex-direction:column;align-items:flex-start}
+  .signature .sig-line{width:100%;height:1px;align-self:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  body{background:#fff;color:#0B0F1A;font-size:11pt}
+  body::before,.progress,.topbar,.toast,.cover-line,.no-print{display:none!important}
+  .logo-screen{display:none!important}
+  .logo-print{display:block!important}
+  .section,.closing{border-color:#ddd;padding:28px 0;page-break-inside:avoid}
+  .cover{min-height:auto;padding:28px 0}
+  .wrap{max-width:none;padding:0}
+  h2,.cover h1,.closing .huge{color:#0B0F1A;-webkit-text-stroke:0}
+  h2 .blue,.closing .huge .blue{color:#2456D6}
+  .lead,.cover-sub,.note,.pillar p,.trait span,.type-card p,.ref p,.check,.spec span,.rule span,.voice-item span,.dont p{color:#4A5265}
+  .card,.pillar,.type-card,.ref,.app,.line-demo,.spec,.size,.dont,.board-cell,.voice-example{background:#fff;border-color:#ddd}
+  .swatch,.logo-panel,.clearspace,.browser,.combo,.slide,.social,.signature{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .board,.traits{background:#ddd;border-color:#ddd}
+  th,td,.check,.voice-item,.say,.dont-say,.ref .take{border-color:#ddd}
+  .tag,.check .box,.sw-bone,.on-bone{border-color:#ccc}
+  .signature{border:1px solid #ddd}
+  .closing .huge .outline{color:transparent;-webkit-text-stroke:1.5px #0B0F1A}
+  .reveal{opacity:1;transform:none}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" aria-label="SJProline, inicio del manual">
+      <img src="assets/logo-sjproline-dark.png" alt="SJProline">
+    </a>
+    <nav class="topnav" aria-label="Secciones del manual">
+      <a href="#idea">La idea</a>
+      <a href="#logo">Logo</a>
+      <a href="#color">Color</a>
+      <a href="#tipografia">Tipografía</a>
+      <a href="#lenguaje">Lenguaje</a>
+      <a href="#voz">Voz</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+    </nav>
+    <button class="print no-print" type="button" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="cover wrap">
+  <div class="cover-top">
+    <img class="logo-screen" src="assets/logo-sjproline-dark.png" alt="SJProline">
+    <img class="logo-print" src="assets/logo-sjproline-light.png" alt="SJProline">
+    <div class="cover-meta">
+      Manual de marca · V1.0<br>
+      Sevilla · España<br>
+      2026 · Documento vivo
+    </div>
+  </div>
+
+  <div>
+    <div class="kicker">Marketing + Desarrollo web</div>
+    <h1>LA LÍNEA<br><span class="outline">QUE CONECTA</span><span class="dot">.</span></h1>
+  </div>
+
+  <div class="cover-bottom">
+    <p class="cover-sub">
+      Identidad para <strong>SJProline</strong>. Una agencia que une estrategia, creatividad y
+      tecnología en una sola línea: la que va de tu marca a su próximo cliente.
+    </p>
+    <div class="cover-tags">
+      <span class="tag">Estrategia</span>
+      <span class="tag">Creatividad</span>
+      <span class="tag">Web</span>
+    </div>
+  </div>
+
+  <div class="cover-line" aria-hidden="true"></div>
+</section>
+
+<section class="section" aria-labelledby="board-title">
+  <div class="wrap">
+    <div class="kicker">Resumen ejecutivo</div>
+    <h2 id="board-title">Brand board<span class="blue">.</span></h2>
+    <div class="board reveal" style="margin-top:40px">
+      <div class="board-cell">
+        <span class="label">Logo</span>
+        <img class="logo-screen" src="assets/logo-sjproline-dark.png" alt="Logotipo SJProline">
+        <img class="logo-print" src="assets/logo-sjproline-light.png" alt="Logotipo SJProline">
+      </div>
+      <div class="board-cell">
+        <span class="label">Idea</span>
+        <span class="big">La línea<br>que conecta<span style="color:var(--blue)">.</span></span>
+      </div>
+      <div class="board-cell">
+        <span class="label">Color</span>
+        <div>
+          <div class="dots">
+            <i style="background:#3772FF"></i>
+            <i style="background:#0B0F1A"></i>
+            <i style="background:#F7F7F7"></i>
+            <i style="background:#FF5A36"></i>
+          </div>
+          <span class="big" style="font-size:16px;margin-top:14px;display:block;letter-spacing:0;font-family:var(--font-mono);color:var(--muted);font-weight:400">#3772FF · #0B0F1A · #F7F7F7 · #FF5A36</span>
+        </div>
+      </div>
+      <div class="board-cell">
+        <span class="label">Tipografía</span>
+        <div class="fonts">Clash Display<span>Satoshi · JetBrains Mono</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="idea" aria-labelledby="idea-title">
+  <div class="wrap">
+    <div class="kicker">00 / La idea</div>
+    <h2 id="idea-title">Todo empieza<br>en una <span class="blue">línea</span>.</h2>
+    <p class="lead">
+      Las marcas no crecen por casualidad. Crecen cuando alguien traza la línea correcta:
+      la que une <strong>estrategia con creatividad</strong>, <strong>datos con diseño</strong>
+      y <strong>tu marca con su próximo cliente</strong>. Esa línea es SJProline.
+    </p>
+
+    <div class="idea">
+      <p class="manifesto reveal">
+        Somos la línea que <span class="blue">conecta</span> lo que tu marca dice con lo que tu
+        cliente siente. Y lo convierte en <span class="coral">resultados</span>.
+        <br><br>
+        <em>Sin humo. Sin plantillas. Sin promesas vacías.</em>
+      </p>
+      <div class="idea-side">
+        <div class="note">
+          <strong>Posicionamiento</strong>
+          Para marcas que no quieren pasar desapercibidas. Hacemos marketing con criterio y
+          webs que convierten, desde Sevilla para cualquier parte.
+        </div>
+        <div class="note">
+          <strong>Promesa</strong>
+          Una sola línea de trabajo: pensar, crear y construir. Sin traspasos, sin ruido y sin
+          perder el hilo entre lo que se diseña y lo que se programa.
+        </div>
+        <div class="note">
+          <strong>Claim</strong>
+          Traza la línea.
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="num">01</span>
+        <h3>Estrategia</h3>
+        <p>Antes de diseñar, entendemos. Mercado, negocio y datos para decidir con criterio y no por intuición.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="num">02</span>
+        <h3>Creatividad</h3>
+        <p>Ideas con intención. Nada de ruido bonito: mensajes que se recuerdan, se comparten y se entienden.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="num">03</span>
+        <h3>Tecnología</h3>
+        <p>Webs rápidas, accesibles y pensadas para convertir. Diseño y código en la misma línea.</p>
+      </article>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Personalidad</div>
+      <div class="traits">
+        <div class="trait"><b>Atrevida</b><span>No arrogante.</span></div>
+        <div class="trait"><b>Precisa</b><span>No fría.</span></div>
+        <div class="trait"><b>Cercana</b><span>No informal.</span></div>
+        <div class="trait"><b>Eléctrica</b><span>No estridente.</span></div>
+        <div class="trait"><b>Optimista</b><span>No ingenua.</span></div>
+      </div>
+    </div>
+
+    <div class="tags-list">
+      <span class="tag blue">Traza la línea.</span>
+      <span class="tag">La línea entre tu marca y su próximo paso.</span>
+      <span class="tag coral">Estrategia que conecta. Diseño que convierte.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="logo" aria-labelledby="logo-title">
+  <div class="wrap">
+    <div class="kicker">01 / Logo</div>
+    <h2 id="logo-title">El sello <span class="blue">SJ</span>.</h2>
+    <p class="lead">
+      El logotipo combina un sello <strong>SJ</strong> con el wordmark <strong>SJPROLINE</strong>.
+      El azul es la corriente; la línea, el hilo que lo conecta todo.
+    </p>
+
+    <div class="logo-grid">
+      <div class="logo-panel on-ink reveal">
+        <img src="assets/logo-sjproline-dark.png" alt="Logo SJProline sobre fondo oscuro">
+        <span class="cap">Principal / fondo tinta</span>
+      </div>
+      <div class="logo-panel on-blue reveal">
+        <img src="assets/logo-sjproline-dark.png" alt="Logo SJProline sobre fondo azul">
+        <span class="cap">Fondo azul / versión blanca</span>
+      </div>
+      <div class="logo-panel on-bone reveal">
+        <img src="assets/logo-sjproline-light.png" alt="Logo SJProline sobre fondo claro">
+        <span class="cap">Fondo claro / versión azul</span>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <div>
+        <b>Monograma SJ</b>
+        <p>La firma. Un bloque sólido que funciona solo: favicon, avatar, sello, sello de agua.</p>
+      </div>
+      <div>
+        <b>Wordmark SJPROLINE</b>
+        <p>El nombre completo, en mayúsculas dentro del logotipo. Se lee de un vistazo, sin adornos ni efectos. La claridad también es actitud.</p>
+      </div>
+      <div>
+        <b>Azul ProLine</b>
+        <p>La corriente que activa la marca. El color sale del propio logotipo: no se inventa nada.</p>
+      </div>
+    </div>
+
+    <div class="clearspace">
+      <span class="x x1">X = altura del monograma</span>
+      <img src="assets/logo-sjproline-dark.png" alt="Espacio de respeto del logotipo">
+      <span class="x x2">Zona de respeto</span>
+    </div>
+
+    <div class="sizes">
+      <div class="size"><b>Tamaño digital</b><span>Mín. 120 px de ancho · 32 px de alto</span></div>
+      <div class="size"><b>Impresión</b><span>Mín. 30 mm de ancho</span></div>
+      <div class="size"><b>Monograma</b><span>Mín. 24 × 24 px</span></div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Versiones</div>
+      <div class="logo-grid" style="margin-top:0">
+        <div class="logo-panel on-ink">
+          <img src="assets/monogram-sj.png" alt="Monograma SJ" style="width:150px">
+          <span class="cap">Monograma / avatar</span>
+        </div>
+        <div class="logo-panel on-ink">
+          <img src="assets/favicon-sjproline.png" alt="Favicon SJProline" style="width:96px;border-radius:18px">
+          <span class="cap">Favicon / app icon</span>
+        </div>
+        <div class="logo-panel on-bone">
+          <img src="assets/logo-sjproline-light.png" alt="Logo SJProline versión clara">
+          <span class="cap">Versión clara</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Lo que nunca hacemos</div>
+      <div class="donts">
+        <div class="dont bad-stretch">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo deformado"></div>
+          <p>No deformar ni estirar. El logotipo mantiene siempre su proporción.</p>
+        </div>
+        <div class="dont bad-rotate">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo rotado"></div>
+          <p>No rotar. La línea de la marca siempre está nivelada.</p>
+        </div>
+        <div class="dont bad-color">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo recoloreado"></div>
+          <p>No recolorear fuera de la paleta. Azul, tinta o blanco. Nada más.</p>
+        </div>
+        <div class="dont bad-shadow">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo con sombra"></div>
+          <p>No añadir sombras, biseles ni contornos. El sello es plano.</p>
+        </div>
+        <div class="dont bad-contrast">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo con poco contraste"></div>
+          <p>No usar sobre fondos con poco contraste. Si dudas, cambia de fondo.</p>
+        </div>
+        <div class="dont bad-extra">
+          <div class="demo"><img src="assets/logo-sjproline-light.png" alt="Logo con elementos añadidos"></div>
+          <p>No añadir elementos, textos ni iconos al logotipo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="color" aria-labelledby="color-title">
+  <div class="wrap">
+    <div class="kicker">02 / Color</div>
+    <h2 id="color-title">Azul corriente.<br>Tinta. Hueso.<br>Una <span class="coral" style="color:var(--coral)">chispa</span>.</h2>
+    <p class="lead">
+      Una paleta corta y eléctrica. El azul hace el trabajo; el coral solo aparece cuando hay
+      algo que celebrar. El resto es aire.
+    </p>
+
+    <div class="swatches">
+      <div class="swatch sw-blue" data-hex="#3772FF" title="Copiar #3772FF">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Azul ProLine</div>
+          <div class="hex">#3772FF</div>
+        </div>
+        <p class="use">Primario. CTAs, enlaces grandes, líneas, superficies de impacto.</p>
+      </div>
+      <div class="swatch sw-ink" data-hex="#0B0F1A" title="Copiar #0B0F1A">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Tinta</div>
+          <div class="hex">#0B0F1A</div>
+        </div>
+        <p class="use">Base oscura. Fondo principal, texto sobre claro.</p>
+      </div>
+      <div class="swatch sw-bone" data-hex="#F7F7F7" title="Copiar #F7F7F7">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Hueso</div>
+          <div class="hex">#F7F7F7</div>
+        </div>
+        <p class="use">Base clara. Fondos, respiración, texto sobre tinta.</p>
+      </div>
+      <div class="swatch sw-coral" data-hex="#FF5A36" title="Copiar #FF5A36">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Coral chispa</div>
+          <div class="hex">#FF5A36</div>
+        </div>
+        <p class="use">Acento quirúrgico. Datos, hover, una palabra. Máximo 5%.</p>
+      </div>
+      <div class="swatch sw-deep" data-hex="#2456D6" title="Copiar #2456D6">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Azul enlace</div>
+          <div class="hex">#2456D6</div>
+        </div>
+        <p class="use">Funcional. Texto pequeño y enlaces sobre fondos claros. AA.</p>
+      </div>
+      <div class="swatch sw-white" data-hex="#FFFFFF" title="Copiar #FFFFFF">
+        <span class="copy">Copiar</span>
+        <div>
+          <div class="name">Blanco</div>
+          <div class="hex">#FFFFFF</div>
+        </div>
+        <p class="use">Texto grande sobre azul y aire. No es el fondo por defecto.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <div class="kicker">Tintes</div>
+      <div class="tints">
+        <div class="tint" style="background:#3772FF"><span>100</span></div>
+        <div class="tint" style="background:#5F8DFF"><span>80</span></div>
+        <div class="tint" style="background:#87A8FF"><span>60</span></div>
+        <div class="tint" style="background:#AFC4FF"><span>40</span></div>
+        <div class="tint" style="background:#0B0F1A"><span>100</span></div>
+        <div class="tint" style="background:#2A3142"><span>80</span></div>
+        <div class="tint" style="background:#4A5265"><span>60</span></div>
+        <div class="tint" style="background:#6B7385"><span>40</span></div>
+      </div>
+    </div>
+
+    <div class="ratio">
+      <div class="kicker">Proporción de uso</div>
+      <div class="ratio-bar">
+        <span style="flex:50;background:#101625;color:#F7F7F7">50% Tinta</span>
+        <span style="flex:25;background:#F7F7F7;color:#0B0F1A">25% Hueso</span>
+        <span style="flex:20;background:#3772FF;color:#0B0F1A">20% Azul</span>
+        <span style="flex:5;background:#FF5A36;color:#0B0F1A">5%</span>
+      </div>
+      <div class="ratio-legend">
+        <span><i style="background:#101625"></i>Tinta</span>
+        <span><i style="background:#F7F7F7"></i>Hueso</span>
+        <span><i style="background:#3772FF"></i>Azul ProLine</span>
+        <span><i style="background:#FF5A36"></i>Coral chispa</span>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Contraste y accesibilidad</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Combinación</th><th>Ratio</th><th>Nivel</th><th>Uso recomendado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Tinta sobre Hueso</b></td><td>17,9:1</td><td class="ok">AAA</td><td>Texto general, párrafos, formularios.</td></tr>
+            <tr><td><b>Azul enlace sobre Blanco</b></td><td>6,2:1</td><td class="ok">AA</td><td>Enlaces y texto pequeño sobre fondo claro.</td></tr>
+            <tr><td><b>Coral sobre Tinta</b></td><td>6,2:1</td><td class="ok">AA</td><td>Acentos y texto sobre fondo oscuro.</td></tr>
+            <tr><td><b>Tinta sobre Azul ProLine</b></td><td>4,6:1</td><td class="ok">AA</td><td>Texto normal sobre azul. Mejor que blanco para cuerpo.</td></tr>
+            <tr><td><b>Blanco sobre Azul ProLine</b></td><td>4,2:1</td><td class="warn">AA Large</td><td>Titulares grandes y botones. No texto pequeño.</td></tr>
+            <tr><td><b>Coral sobre Blanco</b></td><td>3,1:1</td><td class="warn">AA Large</td><td>Solo titulares grandes o elementos gráficos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Combinaciones</div>
+      <div class="combos">
+        <div class="combo" style="background:var(--ink-2);border:1px solid var(--line)">
+          <b>Tinta + Hueso</b>
+          <span>Base editorial</span>
+        </div>
+        <div class="combo" style="background:var(--blue);color:var(--dark)">
+          <b>Azul + Blanco</b>
+          <span>Impacto / CTA</span>
+        </div>
+        <div class="combo" style="background:var(--dark);border:1px solid var(--line)">
+          <b style="color:var(--light)">Tinta + Azul + Coral</b>
+          <span style="color:var(--coral)">Campaña / social</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tipografia" aria-labelledby="type-title">
+  <div class="wrap">
+    <div class="kicker">03 / Tipografía</div>
+    <h2 id="type-title">Una voz<br>con <span class="blue">filo</span>.</h2>
+    <p class="lead">
+      Clash Display pone el volumen. Satoshi hace que se entienda. JetBrains Mono etiqueta.
+      Instrument Serif susurra cuando toca.
+    </p>
+
+    <div class="type-cards">
+      <article class="type-card t-clash reveal">
+        <div class="meta"><b>Clash Display</b><span>Display / Titulares<br>500 · 600 · 700</span></div>
+        <div class="glyph">Aa</div>
+        <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <p>Geométrica, afilada y con carácter. Para titulares que ocupan espacio y se recuerdan.</p>
+      </article>
+      <article class="type-card t-satoshi reveal">
+        <div class="meta"><b>Satoshi</b><span>Texto / UI<br>400 · 500 · 700</span></div>
+        <div class="glyph">Aa</div>
+        <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <p>Limpia y neutra sin ser genérica. Perfecta para párrafos, botones y formularios.</p>
+      </article>
+      <article class="type-card t-mono reveal">
+        <div class="meta"><b>JetBrains Mono</b><span>Etiquetas / Datos<br>400 · 500</span></div>
+        <div class="glyph">Aa</div>
+        <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <p>El acento técnico. Eyebrows, cifras, metadatos y microcopy. Siempre en mayúsculas y con tracking.</p>
+      </article>
+      <article class="type-card t-serif reveal">
+        <div class="meta"><b>Instrument Serif</b><span>Acento editorial<br>Italic 400</span></div>
+        <div class="glyph">Aa</div>
+        <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <p>Solo para citas y frases manifiesto. Aporta contraste humano sin romper el sistema.</p>
+      </article>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Escala tipográfica</div>
+      <div class="table-wrap">
+        <table class="scale-table">
+          <thead><tr><th>Rol</th><th>Fuente</th><th>Tamaño</th><th>Interlínea</th><th>Tracking</th><th>Peso</th></tr></thead>
+          <tbody>
+            <tr><td>Display</td><td>Clash Display</td><td>56–160 px</td><td>0,86–0,95</td><td>−4%</td><td>600</td></tr>
+            <tr><td>H1</td><td>Clash Display</td><td>72 / 64</td><td>0,95</td><td>−3%</td><td>600</td></tr>
+            <tr><td>H2</td><td>Clash Display</td><td>56 / 48</td><td>1,00</td><td>−2,5%</td><td>600</td></tr>
+            <tr><td>H3</td><td>Clash Display</td><td>36 / 32</td><td>1,05</td><td>−1,5%</td><td>500</td></tr>
+            <tr><td>H4</td><td>Satoshi</td><td>24 / 22</td><td>1,20</td><td>0</td><td>700</td></tr>
+            <tr><td>Body L</td><td>Satoshi</td><td>20 / 18</td><td>1,55</td><td>0</td><td>400</td></tr>
+            <tr><td>Body</td><td>Satoshi</td><td>17 / 16</td><td>1,60</td><td>0</td><td>400</td></tr>
+            <tr><td>Small</td><td>Satoshi</td><td>14 / 13</td><td>1,50</td><td>0</td><td>500</td></tr>
+            <tr><td>Label</td><td>JetBrains Mono</td><td>12 / 11</td><td>1,20</td><td>+12%</td><td>500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Reglas de uso</div>
+      <div class="rules">
+        <div class="rule"><b>Máximo dos familias por bloque</b><span>Clash + Satoshi. El mono es una etiqueta, no un tercer discurso.</span></div>
+        <div class="rule"><b>Titulares: 2 líneas en desktop, 3 en móvil</b><span>Si no cabe, se acorta el texto. No se reduce el tamaño hasta desaparecer.</span></div>
+        <div class="rule"><b>Nunca justificar</b><span>Alineación a la izquierda. El aire de la derecha también comunica.</span></div>
+        <div class="rule"><b>Longitud de línea: 60–75 caracteres</b><span>Si es más ancha, el ojo se pierde. Si es más estrecha, el texto se ahoga.</span></div>
+        <div class="rule"><b>Clash no se usa en párrafos</b><span>Es una fuente de titular. En cuerpo cansa y pierde legibilidad.</span></div>
+        <div class="rule"><b>Instrument Serif solo en citas</b><span>Nunca en botones, menús ni formularios. Es un acento, no un sistema.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Fallbacks y licencias</div>
+      <div class="specs">
+        <div class="spec"><b>Display</b><span>'Clash Display', 'Space Grotesk', system-ui, sans-serif</span></div>
+        <div class="spec"><b>Texto</b><span>'Satoshi', 'Inter', system-ui, sans-serif</span></div>
+        <div class="spec"><b>Etiquetas</b><span>'JetBrains Mono', ui-monospace, monospace</span></div>
+      </div>
+      <p class="lead" style="font-size:15px;margin-top:18px">
+        Clash Display y Satoshi son gratuitas para uso comercial vía Fontshare. JetBrains Mono e
+        Instrument Serif son OFL. Alternativa 100% Google Fonts: Space Grotesk + Inter + JetBrains Mono.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lenguaje" aria-labelledby="lang-title">
+  <div class="wrap">
+    <div class="kicker">04 / Lenguaje gráfico</div>
+    <h2 id="lang-title">La línea lo<br><span class="blue">firma</span> todo.</h2>
+    <p class="lead">
+      Un solo gesto gráfico: una línea azul de 2 px que conecta, subraya, mide y se mueve.
+      Es el ADN visual de la marca y el hilo que une todas las piezas.
+    </p>
+
+    <div class="language-grid">
+      <div class="line-demo">
+        <div><b>Continua</b><br><span>Conecta secciones y bloques.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path d="M4 20 H396"/></svg>
+      </div>
+      <div class="line-demo">
+        <div><b>Discontinua</b><br><span>Mide, separa, deja respirar.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path class="dash" d="M4 20 H396"/></svg>
+      </div>
+      <div class="line-demo">
+        <div><b>Pulso</b><br><span>Estado activo, carga, hover.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path class="pulse" d="M4 20 H396"/></svg>
+      </div>
+      <div class="line-demo">
+        <div><b>Dirección</b><br><span>Flecha, crecimiento, siguiente paso.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path d="M4 20 H360"/><path d="M342 8 L360 20 L342 32"/></svg>
+      </div>
+      <div class="line-demo">
+        <div><b>Subrayado</b><br><span>Una palabra clave, nada más.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path d="M4 28 C80 18 150 18 220 24 S340 30 396 22"/></svg>
+      </div>
+      <div class="line-demo">
+        <div><b>Datos</b><br><span>Resultados que se ven.</span></div>
+        <svg viewBox="0 0 400 40" aria-hidden="true"><path d="M4 34 L70 26 L140 30 L210 16 L280 20 L350 6 L396 10"/><circle class="fillblue" cx="396" cy="10" r="3.5"/></svg>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="kicker">Grid</div>
+      <div class="grid-demo" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>Columnas</b><span>12 · gutter 24 px · máx. 1440 px</span></div>
+        <div class="spec"><b>Márgenes</b><span>80 px desktop · 40 px tablet · 20 px móvil</span></div>
+        <div class="spec"><b>Base</b><span>Retícula de 8 px. Todo se alinea.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Formas, iconos y textura</div>
+      <div class="specs">
+        <div class="spec"><b>Radios</b><span>16 px en tarjetas · 24 px en bloques grandes · 999 px en píldoras.</span></div>
+        <div class="spec"><b>Iconos</b><span>Trazo 1,5 px · extremos redondeados · retícula 24 px · sin relleno salvo estado activo.</span></div>
+        <div class="spec"><b>Textura</b><span>Grano sutil al 3–5%. Nada de degradados genéricos ni blobs.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Movimiento</div>
+      <div class="rules">
+        <div class="rule"><b>200–300 ms para microinteracciones</b><span>Hover, focus, botones. Rápido, nunca nervioso.</span></div>
+        <div class="rule"><b>400–600 ms para entradas</b><span>El contenido aparece, no aterriza. Ease-out.</span></div>
+        <div class="rule"><b>Spring solo en el hero</b><span>Un momento memorable por página. El resto, discreto.</span></div>
+        <div class="rule"><b>Respeta prefers-reduced-motion</b><span>Si el usuario lo pide, la línea se queda quieta. Sin excepciones.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Fotografía</div>
+      <div class="rules">
+        <div class="rule"><b>Personas reales, luz natural</b><span>Gestos honestos. Nada de stock sonriente con portátil.</span></div>
+        <div class="rule"><b>Duotono azul para unificar</b><span>Cuando la foto no es la protagonista, se tiñe. El azul une.</span></div>
+        <div class="rule"><b>El trabajo manda</b><span>Capturas reales, resultados y proceso. Menos mockups vacíos.</span></div>
+        <div class="rule"><b>Contraste alto, color contenido</b><span>Si la foto ya tiene fuerza, el diseño baja el volumen.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="voz" aria-labelledby="voice-title">
+  <div class="wrap">
+    <div class="kicker">05 / Voz</div>
+    <h2 id="voice-title">Directa. Cercana.<br><span class="blue">Sin humo</span>.</h2>
+    <p class="lead">
+      Hablamos como un socio listo: claro, seguro y sin jerga que no signifique nada.
+    </p>
+
+    <div class="voice">
+      <div class="voice-list">
+        <div class="voice-item">
+          <span class="n">01</span>
+          <div><b>Decimos lo que hacemos.</b><span>«Hacemos webs que convierten» antes que «soluciones digitales 360».</span></div>
+        </div>
+        <div class="voice-item">
+          <span class="n">02</span>
+          <div><b>Menos adjetivos, más pruebas.</b><span>«3× más leads en 90 días» antes que «somos los mejores».</span></div>
+        </div>
+        <div class="voice-item">
+          <span class="n">03</span>
+          <div><b>Cercanos, no colegas.</b><span>«Cuéntanos qué necesitas» antes que «Hola, crack».</span></div>
+        </div>
+        <div class="voice-item">
+          <span class="n">04</span>
+          <div><b>Una idea por frase.</b><span>Si hay que releerlo, se reescribe.</span></div>
+        </div>
+      </div>
+      <div class="voice-example">
+        <h4>Sí / No</h4>
+        <div class="say"><span class="ic">✓</span><span>Estrategia, diseño y código en la misma línea.</span></div>
+        <div class="dont-say"><span class="ic">✕</span><span>Sinergias disruptivas de alto impacto.</span></div>
+        <div class="say"><span class="ic">✓</span><span>Tu web puede vender más. Te enseñamos cómo.</span></div>
+        <div class="dont-say"><span class="ic">✕</span><span>Soluciones integrales 360.</span></div>
+        <div class="say"><span class="ic">✓</span><span>Hablemos de tu próximo paso.</span></div>
+        <div class="dont-say"><span class="ic">✕</span><span>Contacta con nosotros para más información.</span></div>
+        <div class="say"><span class="ic">✓</span><span>Resultados medibles.</span></div>
+        <div class="dont-say"><span class="ic">✕</span><span>Pasión por lo que hacemos.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="kicker">Naming y microcopy</div>
+      <div class="specs">
+        <div class="spec"><b>Nombre</b><span>SJProline. S, J y P mayúsculas. Sin espacio. En el logotipo, el wordmark va en mayúsculas: SJPROLINE. Nunca «SJ Proline» ni «sjproline».</span></div>
+        <div class="spec"><b>Hashtag</b><span>#TrazaLaLínea</span></div>
+        <div class="spec"><b>CTA</b><span>Traza tu línea · Hablemos · Ver proyectos</span></div>
+        <div class="spec"><b>Formulario</b><span>Cuéntanos qué tienes en mente.</span></div>
+        <div class="spec"><b>Error</b><span>Algo se ha cruzado en la línea. Inténtalo de nuevo.</span></div>
+        <div class="spec"><b>404</b><span>Esta línea no lleva a ningún sitio. Volvamos al inicio.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="aplicaciones" aria-labelledby="apps-title">
+  <div class="wrap">
+    <div class="kicker">06 / Aplicaciones</div>
+    <h2 id="apps-title">La marca,<br>en el <span class="blue">mundo real</span>.</h2>
+    <p class="lead">
+      Un sistema, muchas piezas. Todo comparte la misma línea, el mismo azul y la misma voz.
+    </p>
+
+    <div class="apps">
+      <div class="app">
+        <div class="app-label">Web / Hero</div>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i></div>
+          <div class="browser-body">
+            <div>
+              <div class="mini-kicker">Marketing + Web · Sevilla</div>
+              <h5>TRAZA<br>LA LÍNEA.</h5>
+              <p>Marketing y web para marcas que no quieren pasar desapercibidas.</p>
+            </div>
+            <span class="mini-btn">Hablemos</span>
+          </div>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-label">Social / Formatos</div>
+        <div class="socials">
+          <div class="social blue"><b>3× leads<br>en 90 días.</b><span>@sjproline</span></div>
+          <div class="social ink"><b>Tu marca necesita una línea.</b><span>#TrazaLaLínea</span></div>
+          <div class="social coral"><b>Antes / Después</b><span>Caso real</span></div>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-label">Presentación</div>
+        <div class="slide">
+          <img src="assets/logo-sjproline-dark.png" alt="SJProline">
+          <div><h5>Propuesta<br>de marca</h5><span>Cliente · 2026</span></div>
+        </div>
+      </div>
+      <div class="app">
+        <div class="app-label">Firma de email</div>
+        <div class="signature">
+          <img src="assets/logo-sjproline-light.png" alt="SJProline">
+          <span class="sig-line"></span>
+          <div>
+            <b>Nombre Apellido</b>
+            <span>Estrategia y contenido<br>+34 600 000 000 · hola@sjproline.com</span>
+          </div>
+        </div>
+        <div class="sig-fav">
+          <img src="assets/favicon-sjproline.png" alt="Favicon SJProline">
+          <span>Favicon y avatar<br>Monograma sobre azul</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="referencias" aria-labelledby="refs-title">
+  <div class="wrap">
+    <div class="kicker">07 / Referencias</div>
+    <h2 id="refs-title">De dónde<br>viene el <span class="blue">filo</span>.</h2>
+    <p class="lead">
+      No copiamos. Tomamos prestado el criterio de estudios que han convertido la tipografía,
+      el color y el movimiento en identidad.
+    </p>
+
+    <div class="refs">
+      <article class="ref">
+        <div class="ref-top"><b>Obys</b><span>Tipografía</span></div>
+        <p>Convierte la tipografía en un laboratorio: titulares que se comportan como carteles y ocupan la pantalla sin pedir permiso.</p>
+        <div class="take"><div><strong>Tomamos</strong>Escala, atrevimiento y ritmo.</div><div class="no"><strong>Evitamos</strong>Animar por animar.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Hue &amp; Cry</b><span>Color</span></div>
+        <p>Un sistema estricto en blanco y negro con un solo acento usado con bisturí: una palabra, un color, cero dilución.</p>
+        <div class="take"><div><strong>Tomamos</strong>Disciplina de color.</div><div class="no"><strong>Evitamos</strong>Paletas infinitas.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Kota</b><span>Interacción</span></div>
+        <p>Un logo que se puede tocar y deformar como agua. Un momento memorable que demuestra lo que el estudio sabe hacer.</p>
+        <div class="take"><div><strong>Tomamos</strong>Un momento memorable.</div><div class="no"><strong>Evitamos</strong>Juegos que estorban.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Mosaic</b><span>Contenido</span></div>
+        <p>Vídeo a pantalla completa y el trabajo como protagonista absoluto, sin copy que compita con las imágenes.</p>
+        <div class="take"><div><strong>Tomamos</strong>El trabajo manda.</div><div class="no"><strong>Evitamos</strong>Vídeo que tapa el mensaje.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>That Lot</b><span>Contención</span></div>
+        <p>Paleta corta, fotografía en blanco y negro y pequeños golpes de color. Menos ruido, más foco en lo importante.</p>
+        <div class="take"><div><strong>Tomamos</strong>Contención y foco.</div><div class="no"><strong>Evitamos</strong>Sobrecarga visual.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Baunfire</b><span>Jerarquía</span></div>
+        <p>Tipografía grande, acentos vibrantes sobre blanco y una jerarquía que guía el ojo sin que el usuario lo note.</p>
+        <div class="take"><div><strong>Tomamos</strong>Contraste y jerarquía.</div><div class="no"><strong>Evitamos</strong>Exceso de acentos.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Active Theory</b><span>Motion</span></div>
+        <p>WebGL y movimiento con intención: la experiencia demuestra la capacidad técnica antes de contarla.</p>
+        <div class="take"><div><strong>Tomamos</strong>Experiencia, no plantilla.</div><div class="no"><strong>Evitamos</strong>3D porque sí.</div></div>
+      </article>
+      <article class="ref">
+        <div class="ref-top"><b>Another Agency</b><span>Voz</span></div>
+        <p>Tipografía oversized y una voz local directa. Personalidad sin pedir perdón y sin sonar a plantilla global.</p>
+        <div class="take"><div><strong>Tomamos</strong>Personalidad y claridad.</div><div class="no"><strong>Evitamos</strong>Copiar el gesto ajeno.</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="checklist" aria-labelledby="check-title">
+  <div class="wrap">
+    <div class="kicker">08 / Checklist</div>
+    <h2 id="check-title">Antes de<br><span class="blue">publicar</span>.</h2>
+    <p class="lead">
+      Diez comprobaciones rápidas para que cada pieza siga siendo SJProline.
+    </p>
+    <div class="checklist">
+      <div class="check"><span class="box"></span><span><b>Logo</b> con espacio de respeto y versión correcta.</span></div>
+      <div class="check"><span class="box"></span><span><b>Azul #3772FF</b> y coral #FF5A36 solo en los usos definidos.</span></div>
+      <div class="check"><span class="box"></span><span><b>Clash Display + Satoshi + JetBrains Mono</b> cargadas.</span></div>
+      <div class="check"><span class="box"></span><span><b>Titulares</b> con tracking negativo y máximo 2–3 líneas.</span></div>
+      <div class="check"><span class="box"></span><span><b>Contraste AA</b> verificado en texto pequeño.</span></div>
+      <div class="check"><span class="box"></span><span><b>La línea azul</b> aparece al menos una vez por pantalla.</span></div>
+      <div class="check"><span class="box"></span><span><b>Microcopy</b> con la voz de marca, sin jerga.</span></div>
+      <div class="check"><span class="box"></span><span><b>Motion</b> respeta prefers-reduced-motion.</span></div>
+      <div class="check"><span class="box"></span><span><b>Imágenes reales</b>, no stock genérico.</span></div>
+      <div class="check"><span class="box"></span><span><b>Favicon y OG image</b> con el monograma.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="kicker">La marca en una frase</div>
+    <h2>No es una agencia.<br>Es la línea que te<br>pone <span class="blue">delante</span>.</h2>
+    <div class="huge">TRAZA<br><span class="outline">LA LÍNEA</span><span class="blue">.</span></div>
+  </div>
+</section>
+
+<footer class="footer wrap">
+  <span>SJProline · Manual de marca v1.0 · 2026</span>
+  <span>Documento vivo · Cualquier excepción se documenta y se aprueba</span>
+  <a href="#top">Volver arriba ↑</a>
+</footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copiado</div>
+
+<script>
+const progress = document.getElementById('progress');
+const updateProgress = () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+};
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+const toast = document.getElementById('toast');
+let toastTimer;
+const showToast = (text) => {
+  toast.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+};
+
+document.querySelectorAll('.swatch[data-hex]').forEach((swatch) => {
+  swatch.addEventListener('click', async () => {
+    const hex = swatch.dataset.hex;
+    try {
+      await navigator.clipboard.writeText(hex);
+      showToast('Copiado ' + hex);
+    } catch (err) {
+      showToast(hex);
+    }
+  });
+});
+</script>
+</body>
+</html>

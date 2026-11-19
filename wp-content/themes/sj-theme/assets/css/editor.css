@@ -1,0 +1,21 @@
+.editor-styles-wrapper {
+  background: var(--sj-color-ink);
+  color: var(--sj-color-bone);
+  font-family: var(--sj-font-text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+  font-family: var(--sj-font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.editor-styles-wrapper a {
+  color: var(--sj-color-blue-text);
+}
