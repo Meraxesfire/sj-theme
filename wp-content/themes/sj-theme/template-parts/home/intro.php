@@ -1,13 +1,13 @@
 <?php
 defined('ABSPATH') || exit;
 
-$sj_video = SJ_THEME_DIR . '/assets/video/hero-sjproline.mp4';
-$sj_poster = SJ_THEME_DIR . '/assets/img/hero-sjproline-poster.webp';
+$sj_video = sj_media_url('hero_video');
+$sj_poster = sj_media_url('hero_poster');
 ?>
 <section class="sj-intro" data-intro aria-labelledby="home-title">
     <div class="sj-intro__stage">
         <div class="sj-intro__under">
-            <?php if (file_exists($sj_video)) : ?>
+            <?php if ($sj_video !== '') : ?>
                 <video
                     class="sj-intro__video"
                     data-intro-video
@@ -15,24 +15,27 @@ $sj_poster = SJ_THEME_DIR . '/assets/img/hero-sjproline-poster.webp';
                     loop
                     playsinline
                     preload="none"
-                    <?php if (file_exists($sj_poster)) : ?>
-                        poster="<?php echo esc_url(SJ_THEME_URI . '/assets/img/hero-sjproline-poster.webp'); ?>"
+                    <?php if ($sj_poster !== '') : ?>
+                        poster="<?php echo esc_url($sj_poster); ?>"
                     <?php endif; ?>
                     aria-hidden="true"
                     tabindex="-1"
                 >
-                    <source src="<?php echo esc_url(SJ_THEME_URI . '/assets/video/hero-sjproline.mp4'); ?>" type="video/mp4">
+                    <source src="<?php echo esc_url($sj_video); ?>" type="video/mp4">
                 </video>
             <?php endif; ?>
 
             <h1 id="home-title" class="sj-intro__title">
-                <img
-                    class="sj-intro__title-logo"
-                    src="<?php echo esc_url(SJ_THEME_URI . '/assets/img/logo-sjproline-dark.png'); ?>"
-                    alt="<?php esc_attr_e('SJProline', 'sj-theme'); ?>"
-                    width="1920"
-                    height="583"
-                >
+                <?php
+                echo sj_media('logo_principal', [
+                    'class' => 'sj-intro__title-logo',
+                    'alt' => __('SJProline', 'sj-theme'),
+                    'width' => 1920,
+                    'height' => 583,
+                    'loading' => '',
+                    'fetchpriority' => 'high',
+                ]);
+                ?>
                 <span class="sj-intro__title-text">
                     <span class="sj-intro__title-foreground">
                         <?php esc_html_e('La', 'sj-theme'); ?>

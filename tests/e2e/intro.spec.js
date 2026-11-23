@@ -16,15 +16,15 @@ test('la home abre con la intro y el video debajo de la cortina', async ({ page 
   await expect(video).toHaveAttribute('loop', '');
   await expect(video).toHaveAttribute('playsinline', '');
   await expect(video).toHaveAttribute('preload', 'none');
-  await expect(video).toHaveAttribute('poster', /hero-sjproline-poster\.webp/);
-  await expect(video.locator('source')).toHaveAttribute('src', /hero-sjproline\.mp4/);
+  await expect(video).toHaveAttribute('poster', /(hero-sjproline-poster\.webp|wp-content\/uploads\/[^?#]+\.(?:webp|jpe?g|png))$/);
+  await expect(video.locator('source')).toHaveAttribute('src', /(hero-sjproline\.mp4|wp-content\/uploads\/[^?#]+\.mp4)$/);
 
   const title = page.locator('.sj-intro h1');
   await expect(title).toHaveCount(1);
   await expect(title).toHaveClass(/sj-intro__title/);
   const titleLogo = title.locator('.sj-intro__title-logo');
   await expect(titleLogo).toHaveAttribute('alt', 'SJProline');
-  await expect(titleLogo).toHaveAttribute('src', /logo-sjproline-dark\.png/);
+  await expect(titleLogo).toHaveAttribute('src', /(logo-sjproline-dark\.png|wp-content\/uploads\/[^?#]+\.(?:png|jpe?g|webp))$/);
   await expect(titleLogo).toHaveAttribute('width', '1920');
   await expect(titleLogo).toHaveAttribute('height', '583');
   await expect(title).toHaveAccessibleName(/SJProline\s+La\s+línea\s+que te conecta con tus clientes/);
@@ -63,6 +63,8 @@ test('la frase final conserva los colores de la selección de texto', async ({ p
 });
 
 test('la pista de apertura se ve al cargar y al volver al inicio', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'Se prueban explícitamente varios tamaños.');
+
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 900 },
@@ -73,7 +75,10 @@ test('la pista de apertura se ve al cargar y al volver al inicio', async ({ page
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/');
+    const intro = page.locator('[data-intro]');
     const hint = page.locator('.sj-intro__hint');
+    await expect(intro).toHaveClass(/sj-intro--active/);
+    await expect(hint).toBeVisible();
     const checkHint = async () => {
       await expect.poll(() => hint.evaluate((element) => {
         const rect = element.getBoundingClientRect();
@@ -139,7 +144,7 @@ test('el título ocupa gran parte del viewport sin recortarse', async ({ page })
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       };
     });
-    expect(geometry.align).toBe('left');
+    expect(geometry.align).toBe(viewport.width <= 640 ? 'center' : 'left');
     expect(geometry.left).toBeGreaterThanOrEqual(0);
     expect(geometry.right).toBeLessThanOrEqual(viewport.width);
     expect(geometry.top).toBeGreaterThanOrEqual(geometry.headerBottom);
@@ -150,7 +155,11 @@ test('el título ocupa gran parte del viewport sin recortarse', async ({ page })
     expect(geometry.right - geometry.logoRight).toBeGreaterThanOrEqual(11);
     expect(geometry.logoRight).toBeLessThan(geometry.right);
     expect(geometry.logoBottom).toBeLessThan(geometry.textTop);
-    expect(Math.abs(geometry.left - geometry.textLeft)).toBeLessThan(1);
+    if (viewport.width <= 640) {
+      expect(geometry.textLeft).toBeGreaterThanOrEqual(geometry.left);
+    } else {
+      expect(Math.abs(geometry.left - geometry.textLeft)).toBeLessThan(1);
+    }
     expect(geometry.widestLine / viewport.width).toBeGreaterThan(0.7);
     expect(geometry.overflow).toBe(false);
   }

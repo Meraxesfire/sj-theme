@@ -7,6 +7,8 @@ define('SJ_THEME_URI', get_template_directory_uri());
 
 $sj_includes = [
     '/inc/setup.php',
+    '/inc/media.php',
+    '/inc/servicios.php',
     '/inc/assets.php',
     '/inc/menus.php',
     '/inc/template-tags.php',

@@ -9,11 +9,24 @@ function sj_skip_link(): void
 function sj_site_logo(): void
 {
     printf(
-        '<a class="sj-brand" href="%s" rel="home" aria-label="%s"><img class="sj-brand__logo--light" src="%s" alt="" width="1920" height="583" fetchpriority="high"><img class="sj-brand__logo--dark" src="%s" alt="" width="1925" height="586"></a>',
+        '<a class="sj-brand" href="%s" rel="home" aria-label="%s">%s%s</a>',
         esc_url(home_url('/')),
         esc_attr(get_bloginfo('name')),
-        esc_url(SJ_THEME_URI . '/assets/img/logo-contraste-claro.png'),
-        esc_url(SJ_THEME_URI . '/assets/img/logo-contraste-oscuro.png')
+        sj_media('logo_contraste_claro', [
+            'class' => 'sj-brand__logo--light',
+            'alt' => '',
+            'width' => 1920,
+            'height' => 583,
+            'loading' => '',
+            'fetchpriority' => 'high',
+        ]),
+        sj_media('logo_contraste_oscuro', [
+            'class' => 'sj-brand__logo--dark',
+            'alt' => '',
+            'width' => 1925,
+            'height' => 586,
+            'loading' => '',
+        ])
     );
 }
 

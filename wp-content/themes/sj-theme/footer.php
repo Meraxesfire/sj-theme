@@ -5,13 +5,13 @@ defined('ABSPATH') || exit;
 <footer class="sj-footer">
     <div class="sj-footer__inner">
         <a class="sj-footer__brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-            <img
-                src="<?php echo esc_url(SJ_THEME_URI . '/assets/img/logo-sjproline-dark.png'); ?>"
-                alt="<?php echo esc_attr(get_bloginfo('name')); ?>"
-                width="132"
-                height="40"
-                loading="lazy"
-            >
+            <?php
+            echo sj_media('logo_principal', [
+                'alt' => get_bloginfo('name'),
+                'width' => 132,
+                'height' => 40,
+            ]);
+            ?>
         </a>
 
         <nav aria-label="<?php esc_attr_e('Navegación del pie', 'sj-theme'); ?>">

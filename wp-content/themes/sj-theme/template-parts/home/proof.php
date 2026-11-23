@@ -27,13 +27,16 @@ $sj_clients = [
             <p class="sj-lead">
                 <?php esc_html_e('No publicamos testimonios de relleno. Estas son algunas de las marcas y proyectos con los que hemos trabajado.', 'sj-theme'); ?>
             </p>
+
+            <div class="sj-proof__actions">
+                <a class="sj-btn sj-btn--third" href="<?php echo esc_url(home_url('/proyectos/?utm_source=home&utm_medium=button&utm_campaign=ver_mas_clientes')); ?>"><span class="sj-proof__button-text"><?php esc_html_e('Ver más', 'sj-theme'); ?></span></a>
+            </div>
         </header>
 
         <ul class="sj-proof__list" aria-label="<?php esc_attr_e('Clientes y proyectos', 'sj-theme'); ?>">
             <?php foreach ($sj_clients as $sj_client) : ?>
                 <li><?php echo esc_html($sj_client); ?></li>
             <?php endforeach; ?>
-            <button class="sj-btn--third" type="button" onclick="location.href='proyectos/?utm_source=home&utm_medium=button&utm_campaign=ver_mas_clientes'"><span class="sj-proof__button-text"><?php esc_html_e('Ver más', 'sj-theme'); ?></span></button>
         </ul>
     </div>
 </section>

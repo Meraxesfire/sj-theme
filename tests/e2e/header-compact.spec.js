@@ -60,14 +60,29 @@ test.describe('cabecera compacta en escritorio', () => {
     await expect(burger).toBeHidden();
   });
 
-  test('no compacta por scroll fuera de la portada', async ({ page }) => {
+  test('compalta en Nosotros al pasar el primer viewport', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'El umbral de portada se prueba en escritorio.');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/pagina-inexistente-para-la-prueba/');
+    await page.goto('/nosotros/');
 
+    const header = page.locator('.sj-header');
     await expect(page.locator('[data-intro]')).toHaveCount(0);
-    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2, behavior: 'instant' }));
-    await expect(page.locator('.sj-header')).not.toHaveClass(/is-condensed/);
+    await expect(page.locator('[data-header-collapse]')).toHaveAttribute('data-header-collapse', '1');
+    await expect(header).not.toHaveClass(/is-condensed/);
+
+    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'instant' }));
+    await expect(header).not.toHaveClass(/is-condensed/);
+
+    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.1, behavior: 'instant' }));
+    await expect(header).toHaveClass(/is-condensed/);
+    await expect(page.locator('.sj-nav')).toBeHidden();
+    await expect(page.locator('.sj-burger')).toBeVisible();
+  });
+
+  test('la plantilla genérica declara el umbral anticipado de 0,25', async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'El umbral de portada se prueba en escritorio.');
+    await page.goto('/sample-page/');
+    await expect(page.locator('[data-header-collapse]')).toHaveAttribute('data-header-collapse', '0.25');
   });
 
   test('el menú compacto responde a ESC y devuelve el foco', async ({ page }) => {

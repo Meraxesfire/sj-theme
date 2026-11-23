@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "url": ["https://www.sjproline.com/"],
+      "url": ["https://www.sjproline.com/", "https://www.sjproline.com/servicios/"],
       "numberOfRuns": 1,
       "settings": {
         "formFactor": "mobile"

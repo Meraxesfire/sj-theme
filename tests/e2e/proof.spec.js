@@ -15,9 +15,21 @@ test('el título resalta la frase solicitada con los colores de selección', asy
 test('el texto de Ver más se desplaza una vez al interactuar sin duplicar su nombre', async ({ page }) => {
   test.skip(test.info().project.name !== 'desktop', 'La prueba de hover requiere escritorio.');
   await page.goto('/');
-  const button = page.getByRole('button', { name: 'Ver más', exact: true });
+  const button = page.getByRole('link', { name: 'Ver más', exact: true });
   const label = button.locator('.sj-proof__button-text');
+  await expect(button).toHaveAttribute('href', /\/proyectos\/\?utm_source=home/);
   await expect(label).toHaveText('Ver más');
+
+  const placement = await page.locator('.sj-proof').evaluate((section) => {
+    const head = section.querySelector('.sj-section-head');
+    const list = section.querySelector('.sj-proof__list');
+    const actions = section.querySelector('.sj-proof__actions');
+    return {
+      inHead: head.contains(actions),
+      beforeList: Boolean(actions.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING),
+    };
+  });
+  expect(placement).toEqual({ inHead: true, beforeList: true });
   await expect(label).toHaveCSS('animation-name', 'none');
   await button.hover();
   await expect(label).toHaveCSS('animation-name', 'sj-proof-text-roll');
@@ -43,7 +55,7 @@ test('el texto de Ver más se desplaza una vez al interactuar sin duplicar su no
 test('Ver más permanece estático con movimiento reducido', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const button = page.getByRole('button', { name: 'Ver más', exact: true });
+  const button = page.getByRole('link', { name: 'Ver más', exact: true });
   await button.focus();
   await expect(button.locator('.sj-proof__button-text')).toHaveCSS('animation-name', 'none');
 });
@@ -59,6 +71,8 @@ test('la sección de confianza usa fondo hueso, texto tinta y acento azul accesi
     accent: getComputedStyle(element.querySelector('.sj-eyebrow')).color,
     client: getComputedStyle(element.querySelector('li')).color,
     border: getComputedStyle(element.querySelector('li')).borderBottomColor,
+    buttonBackground: getComputedStyle(element.querySelector('.sj-btn--third')).backgroundColor,
+    buttonText: getComputedStyle(element.querySelector('.sj-btn--third')).color,
   }));
   expect(colors).toEqual({
     background: 'rgb(247, 247, 247)',
@@ -67,6 +81,8 @@ test('la sección de confianza usa fondo hueso, texto tinta y acento azul accesi
     accent: 'rgb(36, 86, 214)',
     client: 'rgb(11, 15, 26)',
     border: 'rgba(11, 15, 26, 0.18)',
+    buttonBackground: 'rgb(55, 114, 255)',
+    buttonText: 'rgb(11, 15, 26)',
   });
   const results = await new AxeBuilder({ page }).include('.sj-proof').analyze();
   expect(results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact))).toEqual([]);

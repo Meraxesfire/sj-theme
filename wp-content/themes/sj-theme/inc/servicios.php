@@ -1,0 +1,128 @@
+<?php
+defined('ABSPATH') || exit;
+
+function sj_get_services(): array
+{
+    return [
+        [
+            'slug' => 'marketing-digital',
+            'title' => 'Marketing digital',
+            'text' => 'Estrategia, campañas y medición. Cada acción con una razón y un resultado que se pueda leer.',
+            'entregables' => [
+                'Estrategia y campañas',
+                'Medición y análisis',
+                'Informes de resultados',
+            ],
+            'x' => 25,
+            'y' => 16,
+            'z' => 3,
+            'rotate' => -4,
+            'tone' => 'bone',
+        ],
+        [
+            'slug' => 'branding',
+            'title' => 'Branding',
+            'text' => 'Identidad, relato y sistema visual. Una marca que se reconoce y se sostiene en cualquier soporte.',
+            'entregables' => [
+                'Identidad visual',
+                'Relato de marca',
+                'Sistema de aplicación',
+            ],
+            'x' => 68,
+            'y' => 12,
+            'z' => 5,
+            'rotate' => 3,
+            'tone' => 'coral',
+        ],
+        [
+            'slug' => 'social-media',
+            'title' => 'Social media',
+            'text' => 'Contenido y comunidad con criterio. Menos ruido, más conversación útil.',
+            'entregables' => [
+                'Calendario editorial',
+                'Contenido y comunidad',
+                'Informe de conversación',
+            ],
+            'x' => 48,
+            'y' => 25,
+            'z' => 8,
+            'rotate' => -2,
+            'tone' => 'ink',
+        ],
+        [
+            'slug' => 'creatividad',
+            'title' => 'Creatividad',
+            'text' => 'Ideas, dirección de arte y piezas que no se olvidan. Creatividad al servicio del objetivo.',
+            'entregables' => [
+                'Concepto creativo',
+                'Dirección de arte',
+                'Piezas finales',
+            ],
+            'x' => 24,
+            'y' => 38,
+            'z' => 4,
+            'rotate' => 5,
+            'tone' => 'ink',
+        ],
+        [
+            'slug' => 'seo',
+            'title' => 'SEO',
+            'text' => 'Arquitectura, contenido y técnica. Para que te encuentren quienes ya están buscando.',
+            'entregables' => [
+                'Arquitectura',
+                'Contenido',
+                'Técnica',
+            ],
+            'x' => 72,
+            'y' => 35,
+            'z' => 9,
+            'rotate' => 10,
+            'tone' => 'bone',
+        ],
+        [
+            'slug' => 'sem',
+            'title' => 'SEM',
+            'text' => 'Campañas de pago con intención. Inversión medida y decisiones con datos.',
+            'entregables' => [
+                'Campañas de pago',
+                'Inversión medida',
+                'Decisiones con datos',
+            ],
+            'x' => 46,
+            'y' => 45,
+            'z' => 6,
+            'rotate' => 2,
+            'tone' => 'coral',
+        ],
+        [
+            'slug' => 'diseno-web',
+            'title' => 'Diseño web',
+            'text' => 'Experiencias claras, rápidas y accesibles. Diseño que también funciona sin adornos.',
+            'entregables' => [
+                'Experiencia de uso',
+                'Desarrollo accesible',
+                'Entrega y mantenimiento',
+            ],
+            'x' => 23,
+            'y' => 58,
+            'z' => 7,
+            'rotate' => -3,
+            'tone' => 'bone',
+        ],
+        [
+            'slug' => 'consultoria',
+            'title' => 'Consultoría',
+            'text' => 'Desarrollo, integraciones y mantenimiento. La parte invisible que hace que todo funcione.',
+            'entregables' => [
+                'Desarrollo',
+                'Integraciones',
+                'Mantenimiento',
+            ],
+            'x' => 68,
+            'y' => 55,
+            'z' => 10,
+            'rotate' => -4,
+            'tone' => 'ink',
+        ],
+    ];
+}

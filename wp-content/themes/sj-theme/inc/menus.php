@@ -46,6 +46,7 @@ function sj_footer_menu_fallback(array $args = []): void
 {
     $items = [
         ['label' => __('Blog', 'sj-theme'), 'url' => home_url('/blog/')],
+        ['label' => __('Servicios', 'sj-theme'), 'url' => home_url('/servicios/')],
         ['label' => __('Aviso legal', 'sj-theme'), 'url' => home_url('/aviso-legal/')],
         ['label' => __('Privacidad', 'sj-theme'), 'url' => home_url('/politica-de-privacidad/')],
         ['label' => __('Cookies', 'sj-theme'), 'url' => home_url('/politica-de-cookies/')],

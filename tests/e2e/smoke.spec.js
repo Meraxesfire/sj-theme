@@ -8,6 +8,38 @@ test('la home responde y tiene skip link', async ({ page }) => {
   await expect(page.locator('main#main')).toHaveCount(1);
 });
 
+test('los medios fijos usan rutas del tema o de la biblioteca y conservan sus atributos', async ({ page }) => {
+  await page.goto('/');
+  const fixed = [
+    ['.sj-brand__logo--light', '1920', '583', '', 'high'],
+    ['.sj-brand__logo--dark', '1925', '586', '', ''],
+    ['.sj-intro__title-logo', '1920', '583', 'SJProline', 'high'],
+    ['.sj-home-cta__monogram', '623', '623', '', ''],
+    ['.sj-footer__brand img', '132', '40', null, ''],
+  ];
+  for (const [selector, width, height, alt, fetchpriority] of fixed) {
+    const image = page.locator(selector).first();
+    await expect(image).toHaveAttribute('src', /\/(assets\/img|wp-content\/uploads)\//);
+    await expect(image).toHaveAttribute('width', width);
+    await expect(image).toHaveAttribute('height', height);
+    if (alt === null) {
+      await expect(image).toHaveAttribute('alt', /./);
+    } else {
+      await expect(image).toHaveAttribute('alt', alt);
+    }
+    if (fetchpriority) {
+      await expect(image).toHaveAttribute('fetchpriority', fetchpriority);
+    }
+  }
+  const video = page.locator('.sj-intro__video');
+  await expect(video).toHaveAttribute('poster', /\/(assets\/img|wp-content\/uploads)\//);
+  await expect(video.locator('source')).toHaveAttribute('src', /\/(assets\/video|wp-content\/uploads)\//);
+  await expect(video.locator('source')).toHaveAttribute('type', 'video/mp4');
+  await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute('href', /\/(assets\/img|wp-content\/uploads)\//);
+  await page.goto('/nosotros/');
+  await expect(page.locator('.sj-nosotros__lead-logo')).toHaveAttribute('src', /\/(assets\/img|wp-content\/uploads)\//);
+});
+
 test('el menú principal tiene cinco enlaces y conserva el CTA de presupuesto', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('.sj-nav a');
@@ -54,8 +86,8 @@ test('el logo cambia de contraste con la cabecera compacta y al volver arriba', 
   const darkLogo = header.locator('.sj-brand__logo--dark');
   await expect(lightLogo).toBeVisible();
   await expect(darkLogo).toBeHidden();
-  await expect(lightLogo).toHaveAttribute('src', /logo-contraste-claro\.png$/);
-  await expect(darkLogo).toHaveAttribute('src', /logo-contraste-oscuro\.png$/);
+  await expect(lightLogo).toHaveAttribute('src', /(logo-contraste-claro\.png|wp-content\/uploads\/[^?#]+\.(?:png|jpe?g|webp))$/);
+  await expect(darkLogo).toHaveAttribute('src', /(logo-contraste-oscuro\.png|wp-content\/uploads\/[^?#]+\.(?:png|jpe?g|webp))$/);
   await page.locator('.sj-process').evaluate((element) => {
     window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY + 150, behavior: 'instant' });
   });
@@ -132,6 +164,36 @@ test('la navegación adapta el contraste también con la cabecera compacta', asy
   await expect(header).not.toHaveClass(/is-condensed/);
   await expect(link).toHaveCSS('color', 'rgb(247, 247, 247)');
   await expect(page.locator('.sj-header__inner')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
+
+test('el subrayado hover de la navegación usa el naranja de marca', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'El menú de escritorio se muestra desde 1025 px.');
+  await page.goto('/');
+  const header = page.locator('.sj-header');
+  const links = page.locator('.sj-nav li > a');
+  const active = links.first();
+  const link = links.nth(1);
+  await active.evaluate((element) => element.parentElement.classList.add('current-menu-item'));
+  await link.evaluate((element) => element.parentElement.classList.remove('current-menu-item', 'current_page_item'));
+  await expect(header).not.toHaveClass(/is-light/);
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
+  await expect(link).toHaveCSS('text-decoration-color', 'rgb(247, 247, 247)');
+  await expect(active).toHaveCSS('text-decoration-line', 'underline');
+  await expect(active).toHaveCSS('text-decoration-color', 'rgb(247, 247, 247)');
+  await link.hover();
+  await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  await expect(link).toHaveCSS('text-decoration-color', 'rgb(255, 90, 54)');
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = await link.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { color: style.color, decoration: style.textDecorationColor };
+  });
+  expect(forced.decoration).toBe(forced.color);
+  await page.emulateMedia({ forcedColors: 'none' });
+  await header.evaluate((element) => element.classList.add('is-light'));
+  await expect(header).toHaveClass(/is-light/);
+  await expect(link).toHaveCSS('color', 'rgb(11, 15, 26)');
+  await expect(link).toHaveCSS('text-decoration-color', 'rgb(184, 58, 30)');
 });
 
 test('el menú móvil conserva un fondo legible al abrirse sobre la zona clara', async ({ page }) => {

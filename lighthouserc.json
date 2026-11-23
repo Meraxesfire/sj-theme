@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "url": ["http://localhost:8080/"],
+      "url": ["http://localhost:8080/", "http://localhost:8080/servicios/"],
       "numberOfRuns": 1,
       "settings": {
         "formFactor": "mobile"

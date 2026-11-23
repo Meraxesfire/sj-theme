@@ -23,7 +23,6 @@
     }
 
     const logoViewBoxWidth = 622.25397;
-    let ticking = false;
 
     intro.classList.add('sj-intro--active');
 
@@ -98,27 +97,16 @@
         rightHalf.setAttribute('transform', `translate(${preSplit + travel}, 0)`);
         logo.style.top = `${logoCenter - stageTop}px`;
         hint.style.setProperty('--sj-intro-hint-overflow', `${Math.max(0, stageRect.bottom - viewportBottom)}px`);
-        hint.style.opacity = String(Math.max(0, 1 - progress * 8));
-
-        ticking = false;
+        hint.style.opacity = String(window.scrollY > 24 ? 0 : Math.max(0, 1 - progress * 8));
     }
 
-    function requestUpdate() {
-        if (ticking) {
-            return;
-        }
-
-        ticking = true;
-        window.requestAnimationFrame(update);
-    }
-
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 
     if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', requestUpdate);
-        window.visualViewport.addEventListener('scroll', requestUpdate);
+        window.visualViewport.addEventListener('resize', update);
+        window.visualViewport.addEventListener('scroll', update);
     }
 
-    requestUpdate();
+    update();
 })();

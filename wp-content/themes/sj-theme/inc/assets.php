@@ -19,6 +19,14 @@ function sj_enqueue_assets(): void
         $styles['sj-home'] = 'assets/css/home.css';
     }
 
+    if (is_page('nosotros')) {
+        $styles['sj-nosotros'] = 'assets/css/nosotros.css';
+    }
+
+    if (is_page('servicios')) {
+        $styles['sj-servicios'] = 'assets/css/servicios.css';
+    }
+
     foreach ($styles as $handle => $path) {
         $file = SJ_THEME_DIR . '/' . $path;
         if (file_exists($file)) {
@@ -45,6 +53,22 @@ function sj_enqueue_assets(): void
         if (file_exists($cta_script)) {
             wp_enqueue_script('sj-home-cta', SJ_THEME_URI . '/assets/js/home-cta.js', [], (string) filemtime($cta_script), true);
             wp_script_add_data('sj-home-cta', 'strategy', 'defer');
+        }
+    }
+
+    if (is_page('nosotros')) {
+        $nosotros_script = SJ_THEME_DIR . '/assets/js/nosotros.js';
+        if (file_exists($nosotros_script)) {
+            wp_enqueue_script('sj-nosotros', SJ_THEME_URI . '/assets/js/nosotros.js', [], (string) filemtime($nosotros_script), true);
+            wp_script_add_data('sj-nosotros', 'strategy', 'defer');
+        }
+    }
+
+    if (is_page('servicios')) {
+        $servicios_script = SJ_THEME_DIR . '/assets/js/servicios.js';
+        if (file_exists($servicios_script)) {
+            wp_enqueue_script('sj-servicios', SJ_THEME_URI . '/assets/js/servicios.js', [], (string) filemtime($servicios_script), true);
+            wp_script_add_data('sj-servicios', 'strategy', 'defer');
         }
     }
 
@@ -76,19 +100,19 @@ function sj_favicon(): void
         return;
     }
 
-    $favicon = SJ_THEME_DIR . '/assets/img/favicon-sjproline.png';
+    $favicon = sj_media_url('favicon');
 
-    if (!file_exists($favicon)) {
+    if ($favicon === '') {
         return;
     }
 
     printf(
         '<link rel="icon" href="%s" type="image/png">' . "\n",
-        esc_url(SJ_THEME_URI . '/assets/img/favicon-sjproline.png')
+        esc_url($favicon)
     );
     printf(
         '<link rel="apple-touch-icon" href="%s">' . "\n",
-        esc_url(SJ_THEME_URI . '/assets/img/favicon-sjproline.png')
+        esc_url($favicon)
     );
     echo '<meta name="theme-color" content="#0B0F1A">' . "\n";
 }

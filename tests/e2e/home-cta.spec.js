@@ -9,7 +9,7 @@ test('el monograma blanco transparente acompaña al CTA sin interferir con su co
     const cta = page.locator('.sj-home-cta');
     const logo = cta.locator('.sj-home-cta__monogram');
     await expect(logo).toBeVisible();
-    await expect(logo).toHaveAttribute('src', /monogram-sj\.png$/);
+    await expect(logo).toHaveAttribute('src', /(monogram-sj\.png|wp-content\/uploads\/[^?#]+\.(?:png|jpe?g|webp))$/);
     await expect(logo).toHaveAttribute('alt', '');
     await expect(logo).toHaveAttribute('width', '623');
     await expect(logo).toHaveAttribute('height', '623');

@@ -62,17 +62,24 @@ test('las tarjetas de servicios son azules, legibles y no tienen numeración', a
   await expect(page.locator('.sj-service__num')).toHaveCount(0);
   const first = cards.first();
   await expect(first).toHaveAttribute('href', /\/servicios\/#marketing-digital$/);
+  await expect(cards.last()).toHaveAttribute('href', /\/servicios\/#consultoria$/);
   await expect(first.locator('.sj-service__title')).toHaveText('Marketing digital');
   const colors = await first.evaluate((element) => ({
     background: getComputedStyle(element).backgroundColor,
     title: getComputedStyle(element.querySelector('.sj-service__title')).color,
     text: getComputedStyle(element.querySelector('.sj-service__text')).color,
+    textPlate: getComputedStyle(element.querySelector('.sj-service__text')).backgroundColor,
+    fontSize: getComputedStyle(element.querySelector('.sj-service__text')).fontSize,
+    fontWeight: getComputedStyle(element.querySelector('.sj-service__text')).fontWeight,
     cta: getComputedStyle(element.querySelector('.sj-service__cta')).color,
   }));
   expect(colors).toEqual({
     background: 'rgb(55, 114, 255)',
     title: 'rgb(11, 15, 26)',
-    text: 'rgb(11, 15, 26)',
+    text: 'rgb(255, 255, 255)',
+    textPlate: 'rgba(0, 0, 0, 0)',
+    fontSize: '24px',
+    fontWeight: '400',
     cta: 'rgb(11, 15, 26)',
   });
 });
@@ -164,4 +171,50 @@ test('la flecha muestra un halo circular al pasar el cursor o enfocar la tarjeta
   });
   expect(parseFloat(reduced.duration)).toBeLessThan(0.001);
   expect(parseFloat(reduced.delay)).toBe(0);
+});
+
+test('las tarjetas mantienen la misma altura y alinean los títulos en cada fila', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'Se comprueban varios anchos explícitamente.');
+
+  for (const width of [768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const layout = await page.locator('.sj-service').evaluateAll((cards) => {
+      const data = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        const title = card.querySelector('.sj-service__title').getBoundingClientRect();
+        const cta = card.querySelector('.sj-service__cta').getBoundingClientRect();
+        return {
+          top: Math.round(rect.top),
+          height: rect.height,
+          titleTop: title.top,
+          ctaTop: cta.top,
+        };
+      });
+      const heights = data.map((item) => item.height);
+      const rows = new Map();
+      const ctaRows = new Map();
+
+      data.forEach((item) => {
+        const tops = rows.get(item.top) || [];
+        tops.push(item.titleTop);
+        rows.set(item.top, tops);
+        const ctaTops = ctaRows.get(item.top) || [];
+        ctaTops.push(item.ctaTop);
+        ctaRows.set(item.top, ctaTops);
+      });
+
+      return {
+        heightSpread: Math.max(...heights) - Math.min(...heights),
+        rowSpread: Math.max(...Array.from(rows.values()).map((tops) => Math.max(...tops) - Math.min(...tops))),
+        ctaSpread: Math.max(...Array.from(ctaRows.values()).map((tops) => Math.max(...tops) - Math.min(...tops))),
+      };
+    });
+
+    expect(layout.heightSpread, `${width}px`).toBeLessThanOrEqual(1);
+    expect(layout.rowSpread, `${width}px`).toBeLessThanOrEqual(1);
+    expect(layout.ctaSpread, `${width}px`).toBeLessThanOrEqual(1);
+  }
 });

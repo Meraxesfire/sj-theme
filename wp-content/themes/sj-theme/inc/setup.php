@@ -31,7 +31,7 @@ function sj_setup(): void
     ]);
 
     add_editor_style([
-        'assets/css/fonts.css',
+        'assets/fonts/fonts.css',
         'assets/css/base.css',
         'assets/css/editor.css',
     ]);

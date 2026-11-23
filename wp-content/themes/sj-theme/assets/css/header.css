@@ -113,7 +113,12 @@ body.sj-no-scroll {
 .sj-nav .current_page_item > a {
   color: var(--sj-color-bone);
   text-decoration: underline;
+  text-decoration-color: var(--sj-color-bone);
   text-underline-offset: 0.35em;
+}
+
+.sj-nav a:hover {
+  text-decoration-color: var(--sj-color-coral);
 }
 
 .sj-mobile a:hover {
@@ -125,6 +130,15 @@ body.sj-no-scroll {
 .sj-header.is-light .sj-nav .current-menu-item > a,
 .sj-header.is-light .sj-nav .current_page_item > a {
   color: var(--sj-color-ink);
+}
+
+.sj-header.is-light .sj-nav .current-menu-item > a,
+.sj-header.is-light .sj-nav .current_page_item > a {
+  text-decoration-color: var(--sj-color-ink);
+}
+
+.sj-header.is-light .sj-nav a:hover {
+  text-decoration-color: var(--sj-color-coral-deep);
 }
 
 .sj-header__actions {
@@ -202,6 +216,7 @@ body.sj-no-scroll {
   .sj-header.is-light .sj-nav .current-menu-item > a,
   .sj-header.is-light .sj-nav .current_page_item > a {
     color: CanvasText;
+    text-decoration-color: CanvasText;
   }
 
   .sj-burger span,

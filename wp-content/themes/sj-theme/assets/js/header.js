@@ -5,23 +5,30 @@
   const burger = document.querySelector('.sj-burger');
   const mobile = document.getElementById('sj-mobile');
   const intro = document.querySelector('[data-intro]');
+  const collapseTrigger = document.querySelector('[data-header-collapse]');
 
   if (!header) {
     return;
   }
 
+  const collapseValue = collapseTrigger ? Number(collapseTrigger.dataset.headerCollapse) : NaN;
+  const collapseThreshold = Number.isFinite(collapseValue) ? collapseValue : 1;
   const narrow = window.matchMedia('(max-width: 1024px)');
   let pastHero = false;
   let ticking = false;
 
+  function isPastCollapse() {
+    return intro ? pastHero : window.scrollY >= window.innerHeight * collapseThreshold;
+  }
+
   function isCompact() {
-    return narrow.matches || pastHero;
+    return narrow.matches || isPastCollapse();
   }
 
   function updateContrast() {
     const inner = header.querySelector('.sj-header__inner');
     const rect = inner.getBoundingClientRect();
-    const x = Math.min(2, window.innerWidth - 1);
+    const x = Math.min(window.innerWidth - 1, 120);
     const y = Math.max(0, Math.min(window.innerHeight - 1, rect.top + rect.height / 2));
     const elements = document.elementsFromPoint(x, y);
     let light = false;
@@ -54,7 +61,6 @@
 
   function updateHeader() {
     updateContrast();
-    ticking = false;
   }
 
   function syncCompact() {
@@ -68,12 +74,21 @@
     }
   }
 
+  function frame() {
+    if (intro) {
+      updateHeader();
+    } else {
+      syncCompact();
+    }
+
+    ticking = false;
+  }
+
   window.addEventListener(
     'scroll',
     function () {
       if (intro && !('IntersectionObserver' in window)) {
         pastHero = intro.getBoundingClientRect().bottom <= 0;
-        syncCompact();
       }
 
       if (ticking) {
@@ -81,7 +96,7 @@
       }
 
       ticking = true;
-      window.requestAnimationFrame(updateHeader);
+      window.requestAnimationFrame(frame);
     },
     { passive: true }
   );

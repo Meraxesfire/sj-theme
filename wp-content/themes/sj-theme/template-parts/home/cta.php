@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 <section class="sj-home-cta" aria-labelledby="cta-title">
     <div class="sj-container sj-home-cta__inner">
         <div class="sj-home-cta__content">
-            <p class="sj-eyebrow"><?php esc_html_e('05 — Siguiente paso', 'sj-theme'); ?></p>
+            <p class="sj-eyebrow"><?php esc_html_e('04 — Siguiente paso', 'sj-theme'); ?></p>
             <h2 id="cta-title"><?php esc_html_e('¿Tienes', 'sj-theme'); ?> <span class="sj-home-cta__highlight"><?php esc_html_e('una línea que trazar', 'sj-theme'); ?></span>?</h2>
             <p class="sj-lead">
                 <?php esc_html_e('Cuéntanos qué necesitas. Te respondemos con una propuesta clara, sin humo y sin compromiso.', 'sj-theme'); ?>
@@ -19,7 +19,14 @@ defined('ABSPATH') || exit;
             </div>
         </div>
         <div class="sj-home-cta__monogram-area">
-            <img class="sj-home-cta__monogram" src="<?php echo esc_url(SJ_THEME_URI . '/assets/img/monogram-sj.png'); ?>" alt="" width="623" height="623" loading="lazy">
+            <?php
+            echo sj_media('monograma', [
+                'class' => 'sj-home-cta__monogram',
+                'alt' => '',
+                'width' => 623,
+                'height' => 623,
+            ]);
+            ?>
         </div>
     </div>
 </section>
