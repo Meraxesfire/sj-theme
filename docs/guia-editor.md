@@ -14,26 +14,26 @@
 | Rol | Puede |
 |---|---|
 | Administrador | Todo, incluidos usuarios, plugins y ajustes |
-| Editor | Páginas, entradas, proyectos, medios y menús |
+| Editor | Páginas y entradas implementadas, medios y menús; proyectos y formularios cuando se activen en fases posteriores |
 | Autor | Solo sus entradas |
 | Colaborador | Borradores propios |
 
 - No compartas la cuenta de administrador.
 - Cada persona debe tener su propio usuario.
 
-## Páginas con Gutenberg
+## Páginas con plantilla propia
 
-1. Ve a **Páginas**.
-2. Elige la página o crea una nueva.
-3. Escribe el título (será el `h1`).
-4. Añade bloques con el botón **+**.
-5. Usa la barra lateral para ajustes del bloque y de la página.
-6. Revisa en **Vista previa** en escritorio y móvil.
-7. Publica o actualiza.
+Las páginas públicas (`inicio`, `nosotros`, `servicios`, `contacto`, `blog`, `proyectos`, `presupuesto` y legales) se crean con plantillas del tema. El contenido vive en `template-parts/`, no en el textarea de Gutenberg; para cambiar textos, imágenes o estilos, solicita el cambio a desarrollo.
 
-### Excepción: portada y servicios de la home
+Hoy están implementadas la portada (`front-page.php`), `Nosotros` (`page-nosotros.php`) y `Servicios` (`page-servicios.php`), con `Página genérica` como reserva. Las plantillas `Proyectos`, `Contacto`, `Presupuesto`, `Blog` y legales llegan en fases posteriores; no las selecciones todavía.
 
-El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro pasos del proceso de la portada están en plantillas del tema, no en bloques de Gutenberg. Para cambiar sus textos, imágenes o estilos, solicita el cambio a desarrollo. La sección de servicios de la home es independiente de la página `/servicios/`. La portada no muestra actualmente un bloque de proyectos destacados.
+Para publicar o actualizar una página: elige la plantilla disponible en **Atributos de página → Plantilla**, revisa **Vista previa** en escritorio y móvil y publica. No escribas contenido en el editor: se ignorará.
+
+La portada no usa el selector de plantillas: la controla `front-page.php`. El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro pasos del proceso de la portada están en plantillas del tema. La sección de servicios de la home y la página `/servicios/` comparten la lista de servicios de `inc/servicios.php`; cambiar un título, texto o entregable allí actualiza ambas. La portada no muestra actualmente un bloque de proyectos destacados ni enlaces al blog.
+
+## Entradas con Gutenberg
+
+Gutenberg se usa para las entradas del blog. Estas son las pautas de contenido.
 
 ### Bloques permitidos
 
@@ -91,9 +91,9 @@ El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro
 
 ## Enlaces
 
-- Internos: usa la URL relativa (`/servicios/`, `/proyectos/`, `/contacto/`).
+- Internos: usa la URL relativa (`/servicios/`, `/contacto/` y, cuando exista, `/proyectos/`).
 - Externos: abre en la misma pestaña salvo que sea un recurso externo claro.
-- No enlaces a fichas de cliente antiguas; usa `/proyectos/`.
+- No enlaces a fichas de cliente antiguas; cuando la página esté disponible, usa `/proyectos/`.
 - No publiques URLs privadas de clientes.
 - Revisa los enlaces antes de publicar.
 
@@ -125,44 +125,36 @@ El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro
 7. Revisa Yoast.
 8. Publica.
 
+### Portada `/blog/`
+
+- La página **Blog** es la página de entradas: no la borres ni cambies su slug.
+- En Yoast, mantén el título `Blog — SJProline`, la descripción `Ideas,
+  criterio y oficio sobre marketing digital, diseño y tecnología.` y la frase
+  clave `blog de marketing digital`.
+- No marques la página como `noindex`; el canonical debe ser `/blog/`.
+- El listado de entradas se genera solo; no pegues entradas manualmente en la
+  página ni en la home.
+- El enlace del footer ya apunta a `/blog/`; avisa a desarrollo si desaparece.
+
 ### Entradas migradas
 
 - No cambies el slug: conserva `/YYYY/MM/DD/slug/`.
 - No cambies la fecha salvo error documentado.
 - No añadas etiquetas.
 - No actives comentarios.
-- Si actualizas una entrada, revisa que las imágenes sigan cargando y que no haya enlaces roscos.
+- Si actualizas una entrada, revisa que las imágenes sigan cargando y que no haya enlaces rotos.
 
-## Proyectos
+## Proyectos (Fase 4, no disponible todavía)
 
-1. **Proyectos → Añadir nuevo**.
-2. Título: nombre del proyecto o cliente.
-3. Rellena los campos:
-   - Sector.
-   - Año.
-   - Servicios.
-   - Qué necesitaba.
-   - Imagen destacada (obligatoria).
-   - Media del modal (imagen o vídeo).
-   - Logo (opcional).
-   - Métrica principal y valor.
-   - Métrica secundaria y valor (opcional).
-   - Tipo de gráfico: número grande, barras, línea o donut.
-   - Enlace externo (opcional).
-   - Orden (número; menor aparece antes).
-4. Publica.
-5. Revisa la ficha en `/proyectos/`.
+El CPT `proyecto`, sus campos, la rejilla y el modal están planificados en Fase 4. Hoy no hay elementos *Proyectos* en el panel ni plantilla pública en `/proyectos/`. No intentes dar de alta proyectos ni tratar esa ruta como funcional hasta que desarrollo active la fase.
 
-- No inventes métricas ni testimonios.
-- No publiques URLs privadas de clientes.
-- Si un campo opcional no está activo en ajustes, no aparece en la web.
-- El proyecto no tiene página pública propia; se muestra en la rejilla y el modal.
+Cuando esté disponible, se documentarán aquí los campos y el flujo de publicación. Las reglas permanentes serán: no inventar métricas ni testimonios, no publicar URLs privadas de clientes y no crear páginas públicas por ficha.
 
 ## Menús
 
 1. **Apariencia → Menús**.
 2. Menú principal: HOME · NOSOTROS · SERVICIOS · CONTACTO · PROYECTOS.
-3. Menú del footer: Blog, legales, contacto y redes si existen.
+3. Menú del footer: Blog, Servicios, legales, contacto y redes si existen.
 4. Guarda y revisa en la web.
 
 - No añadas el blog al menú principal; va en el footer.
@@ -176,12 +168,12 @@ El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro
 3. La cabecera usa dos logos fijos del tema y alterna entre ellos según el fondo. El logo personalizado de esta pantalla no cambia la cabecera ni el logo de la intro.
 4. No deformes ni recolorees el logo.
 
-## Formularios
+## Formularios (Fases 5 y posteriores, no disponibles todavía)
 
-- Los formularios de contacto y presupuesto son plantillas del tema.
-- Los destinatarios se configuran en el tema o en ajustes; no los cambies sin aprobación.
+- Las plantillas de contacto y presupuesto están previstas, pero hoy no hay formularios operativos en el tema.
+- Los destinatarios se configurarán en el tema o en ajustes; no los cambies sin aprobación.
 - No instales Contact Form 7 ni formularios de plugins.
-- Prueba el envío después de cualquier cambio en el correo o el SMTP.
+- Cuando estén activos, prueba el envío después de cualquier cambio en el correo o el SMTP.
 - No guardes datos de usuarios en la base de datos.
 
 ## Comentarios, etiquetas y autor

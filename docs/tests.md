@@ -28,6 +28,8 @@ npm run lighthouse:prod
 
 Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites PHP se añadirán en las fases con lógica propia.
 
+Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 superadas, 44 omitidas) al cerrar Fase 3, 190 (146/44) tras el override de medios y 192 (147/45) tras el subrayado naranja, todas el 23/11/2026 salvo la primera.
+
 ## Tests unitarios PHP
 
 ### Proyectos
@@ -72,16 +74,43 @@ Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites P
 ### Navegación y cabecera
 
 - El menú principal tiene cinco ítems en orden (Home, Nosotros, Servicios, Contacto y Proyectos), tanto en escritorio como en móvil; el CTA independiente enlaza a `/presupuesto/`.
-- Con JS la cabecera es transparente, los enlaces usan Clash Display y el texto e icono del menú se adaptan al fondo claro u oscuro detectado; las imágenes y fondos no identificables usan texto claro. El enlace activo conserva un subrayado, los colores forzados son legibles y sin JS queda una superficie oscura. La prueba comprueba que los enlaces no se solapan con el logo ni el CTA en 1025, 1440 y 1920 px.
+- Con JS la cabecera es transparente, los enlaces usan Clash Display y el texto e icono del menú se adaptan al fondo claro u oscuro detectado; las imágenes y fondos no identificables usan texto claro. El enlace activo conserva un subrayado y el de hover pasa a coral (`rgb(255, 90, 54)`) sobre oscuro y coral profundo (`rgb(184, 58, 30)`) sobre claro; los colores forzados son legibles y sin JS queda una superficie oscura. La prueba comprueba que los enlaces no se solapan con el logo ni el CTA en 1025, 1440 y 1920 px.
 - La detección por zonas no garantiza contraste sobre vídeo o fondos mixtos; comprobar visualmente esos casos antes de cerrar la QA.
 - El logo de cabecera mide 32 px de alto en todo momento, sin sombra también sobre zonas claras.
 - Se comprueba que la cabecera muestra el logo de contraste claro sobre oscuro, cambia al de contraste oscuro en la zona clara y vuelve al subir; sin JS conserva el logo claro.
 - La prueba de accesibilidad de cabecera se ejecuta en fondo claro y con el menú móvil abierto; el menú móvil mantiene un fondo sólido y devuelve el foco al cerrar con ESC.
-- El CTA de presupuesto enlaza con `/presupuesto/` en home, servicios, proyectos y blog; el modal global se probará en Fase 5.
+- El CTA de presupuesto enlaza con `/presupuesto/` en las páginas implementadas, incluida Servicios; se verificará también en proyectos y blog cuando esas plantillas estén disponibles. El modal global se probará en Fase 5.
 - La cabecera conserva altura, espaciado, tamaño de logo y colores al desplazarse y volver arriba sobre el mismo fondo; el cambio de contraste sigue verificándose por zonas.
 - Al cargar la portada, la cabecera y su interior son transparentes y el fondo de la página coincide con el de la cortina; se comprueba en escritorio y móvil.
 - El menú móvil abre, cierra con ESC, atrapa el foco y lo devuelve.
 - El skip link lleva al contenido.
+
+### Nosotros
+
+- La página usa `page-nosotros.php`, muestra un solo `h1`, el acento «ideas, marca y tecnología.», la misión real de la web actual, un único CTA de servicios y cuatro pasos del proceso.
+- El hero reduce el `h1` a 112 px como máximo, anima solo la línea de fondo (`::before`) con `animation-duration` de `2.6s` y `transform-origin` superior, un grosor de `3px` vía `width`, `background: rgb(55, 114, 255)`, `border-left: 0` y `box-shadow` con `rgba(55, 114, 255, 0.55)`, y no anima el texto; así se verifica que no queda recuadro. El hover del acento no añade la clase `is-accent-hover` al hero, solo cambia el texto a `rgba(0, 0, 0, 0)` con `-webkit-text-stroke` azul y no modifica la línea; se comprueba que `::after` ya no existe.
+- El rail lateral declara cuatro enlaces y el primero apunta a `#enfoque` con el texto «Enfoque». En móvil se comprueba por `href` porque el rail está oculto. Al cargar en el hero no hay ningún enlace ni nodo activo; al desplazarse a `#enfoque`, `#mision`, `#disciplinas` y `#proceso`, solo el enlace correspondiente gana `.is-active` y `aria-current="location"`, y al volver a `scrollY = 0` todo se limpia y `--sj-scroll` vuelve a `0`. Cinco `.sj-nosotros__rail-node` viven en la línea con fracciones `0, 25, 50, 75, 100`; el nodo de inicio nunca gana `.is-active`, no existe `.sj-nosotros__rail-dot`, los enlaces no tienen punto `::before` y el relleno se acerca a menos de `0.01` de la fracción del nodo activo tras cada salto. Una prueba de escritorio mide los cinco centros, exige huecos iguales —diferencia menor de 2 px—, separa inicio y Enfoque más de 60 px y comprueba que la línea supera 420 px de altura. Una prueba de móvil exige `.sj-nosotros__rail` oculto y `.sj-nosotros__shell` con `margin-left` y `padding-top` a `0px`.
+- El lead invierte el contraste a fondo hueso y texto tinta; sus tres keywords comparten color, no tienen `text-shadow` y al hacer scroll sube `--sj-lead-progress`. A un viewport de scroll el progreso ya es `1`, el sticky sigue pegado arriba y `#mision` aún está fuera del viewport, lo que verifica la pausa.
+- Las keywords terminan con la misma coordenada X y tres coordenadas Y distintas; cierra el monograma `monogram-sj.png` con `filter: brightness(0)`, superior a 300 px de ancho, proporción cuadrada, X menor que 1000, centro Y próximo al centro del bloque final de keywords con diferencia menor de 2 px y transformación de desplazamiento. El contenedor `.sj-nosotros__lead-cluster` solo agrupa el monograma; `.sj-nosotros__lead-icon` no existe. Dos `.sj-nosotros__lead-rule` enmarcan las keywords: la superior queda por encima de la primera y la inferior por debajo de la última, comparten eje X y ancho con diferencia menor de 2 px, miden 2 px de alto, usan `rgb(36, 86, 214)`, muestran un `::after` circular de 8 px del mismo color, tienen `transform` de escala y su opacidad difiere menos de 0,02 de la del monograma.
+- Sobre `#enfoque` y `#disciplinas`, la cabecera gana `is-light`, muestra `logo-contraste-oscuro.png` y oculta la variante clara.
+- El botón de la misión mantiene el nombre accesible «Convertimos tus ideas en realidades»; el filtro SVG se aplica solo al texto previo y la revelación es «realidades» en minúsculas. El párrafo de criterio va antes del botón en el DOM, se ve desde el inicio y queda a al menos 24 px del texto animado; el eyebrow sigue a la izquierda y el bloque centrado en X respecto a su sección. Una microcopia `.sj-nosotros__morph-hint` es visible al 72 % de opacidad antes de interactuar, queda dentro del envoltorio del botón pero fuera del nombre accesible y desaparece al enfocarlo. `is-revealed` aparece entre 0,8 y 1,6 s después del inicio del hover, con `aria-expanded="true"`; entonces `.sj-nosotros__mission-grid` también gana `.is-revealed` y el párrafo alcanza opacidad `1`. Al hacer clic `is-open` se aplica enseguida.
+- Durante el hover de la misión, `feDisplacementMap` supera 5 de escala y `feTurbulence` cambia `baseFrequency` entre fotogramas, confirmando el bucle de agua de 2,8 s. Con movimiento reducido el filtro queda inactivo.
+- La misión sustituye la rejilla por `.sj-nosotros__stats-path` con un SVG `pathLength="1"`; antes de llegar al bloque no tiene `is-visible` y el `stroke-dashoffset` no es cero; en cuanto entra en viewport gana `is-visible` con umbral cero del observador, el `stroke-dashoffset` pasa a cero y los cuatro `.sj-nosotros__stat` alcanzan opacidad 1. El bloque no tiene borde superior ni relleno superior, el margen máximo es 48 px y la nota visible «Ejemplo visual · sustituir por datos reales antes de publicar» queda eliminada.
+- El bloque de servicios usa fondo blanco y contiene un `.sj-nosotros__services-panel` con fondo `rgb(55, 114, 255)`, tres trazos SVG y cero nodos ni círculos, título «Estrategia, forma y técnica.» en `rgb(247, 247, 247)`, lede «Del encuadre inicial a lo que se ve, se mide y se sostiene.» sobre tarjeta blanca con borde `rgb(36, 86, 214)`, texto tinta y peso 600, y un único enlace «Ver servicios» a `/servicios/` sobre CTA blanco. Al entrar en viewport gana `is-visible`; al hover el panel gana `is-cta-hover`, el CTA pasa a `rgb(11, 15, 26)` con texto hueso, el kicker a `rgb(91, 140, 255)` y la flecha a hueso con desplazamiento diagonal. No hay `.sj-nosotros__disciplina`, numeral `08` ni flecha circular.
+- El contenedor del proceso usa la clase `sj-nosotros__proceso`, coloca `.sj-nosotros__process-head` a la izquierda de `.sj-nosotros__steps`, conserva `position: sticky` y pone el paso activo en fondo blanco con texto tinta. «Una dirección.» lleva fondo `rgb(55, 114, 255)` y texto `rgb(11, 15, 26)`, y no hay `.sj-nosotros__step-num`.
+- Los botones finales están centrados en Y dentro del bloque azul. Al pasar el cursor, «Pide presupuesto» pasa a `rgb(247, 247, 247)` con texto `rgb(11, 15, 26)` y «Habla con nosotros» pasa a `rgb(11, 15, 26)` con texto hueso.
+- Se comprueba que no aparecen los índices `01 — Misión`, `02 — Servicios` ni `03 — Proceso`, ni el `90%` del sitio actual ni «resultados garantizados»; las cifras de ejemplo solo quedan documentadas y con etiqueta accesible, sin nota visible, y «soluciones innovadoras» permanece como keyword aprobada.
+- No hay overflow horizontal en 320, 768 ni 1440 px.
+- axe no devuelve violaciones críticas ni serias en escritorio y móvil.
+
+### Servicios
+
+- `tests/e2e/page-servicios.spec.js` comprueba un único `h1`, tres `[data-rail-section]`, tres nodos de rail y ausencia de índices numéricos. Las palabras quedan agrupadas abajo como en Nosotros; al pulsar cada una, `--sj-scroll` termina en la fracción de su nodo y el enlace y el nodo activos coinciden.
+- Los ocho cuadros usan posiciones absolutas, ocho capas distintas, más de tres ejes verticales y al menos un solapamiento; el foco eleva el cuadro al frente.
+- «Saber más» abre un modal con título, descripción, tres entregables y CTA a `/presupuesto/`; ESC cierra y devuelve el foco al enlace.
+- `/servicios/#consultoria` selecciona Consultoría; sin JavaScript los ocho servicios y su detalle siguen visibles.
+- `a[href$="/blog/"]` solo existe una vez y dentro de `.sj-footer`, tanto en `/` como en `/servicios/`.
+- No hay overflow horizontal en 320, 390, 768, 1024 ni 1440 px y axe no devuelve violaciones críticas ni serias.
 
 ### Intro de la home
 
@@ -96,7 +125,7 @@ Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites P
 - El logo se separa en dos mitades durante la primera fase del scroll.
 - Después las cortinas se abren, arrastran el logo y dejan ver el vídeo.
 - Al llegar al final del scroll, la cortina está abierta y no hay overflow horizontal.
-- La pista «Desliza para abrir» queda dentro de la pantalla al cargar y al volver arriba, en 320, 390, 768 y 1440 px; al desplazarse desaparece y las cortinas se abren.
+- La pista «Desliza para abrir» queda dentro de la pantalla al cargar y al volver arriba, en 320, 390, 768, 900 y 1440 px; al desplazarse desaparece y las cortinas se abren. La prueba espera a que la intro esté activa y se ejecuta en el proyecto desktop porque ya recorre todos los anchos.
 - El logo queda centrado en el espacio visible bajo la cabecera.
 - El `h1` es único y visible; el logo tiene texto alternativo y el vídeo es decorativo, va silenciado, en bucle y con `playsinline`.
 - Con JS, el vídeo arranca en el primer scroll con `preload="none"`.
@@ -122,14 +151,14 @@ Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites P
 
 ### Prueba social de la home
 
-- La sección conserva sus 15 nombres y usa fondo hueso, textos tinta, etiqueta azul profundo y separadores oscuros. La prueba axe está pendiente de resolver el contraste y la estructura de lista del botón «Ver más».
+- La sección conserva sus 15 nombres y usa fondo hueso, textos tinta, etiqueta azul profundo y separadores oscuros. axe pasa sin violaciones críticas ni serias: «Ver más» es un enlace fuera de la lista, con texto tinta sobre azul.
 - No hay desbordamiento en 320, 390, 768 y 1440 px.
 - El título conserva su nombre accesible y resalta «una linea de conexión Pro» con fondo azul y texto tinta; la selección usa fondo hueso.
-- «Ver más» desplaza su texto hacia arriba y entra desde abajo una vez al pasar el cursor o enfocarlo con teclado; no se anima con movimiento reducido.
+- «Ver más» es un enlace a `/proyectos/` con UTM, queda dentro de `header` junto al texto y antes de la lista, y se ve en el bloque visible de la sección. Desplaza su texto hacia arriba y entra desde abajo una vez al pasar el cursor o enfocarlo con teclado; no se anima con movimiento reducido.
 
 ### Servicios de la home
 
-- Las ocho tarjetas tienen fondo azul y texto tinta, mantienen sus enlaces y no muestran numeración.
+- Las ocho tarjetas tienen fondo azul, títulos en tinta (`rgb(11, 15, 26)`) y descripción en blanco (`rgb(255, 255, 255)`) sin placa de fondo (`rgba(0, 0, 0, 0)`), con `24px` y peso `400`; mantienen sus enlaces y no muestran numeración. Todas miden lo mismo en cada fila; los títulos y los CTAs comparten eje Y en 768, 1024, 1280 y 1440 px gracias a `flex: 1` en `.sj-service__text`. El texto de Consultoría sigue siendo «Asesoramiento, asistencia, soporte y mantenimiento. La parte invisible que hace que todo funcione.».
 - Al pasar el cursor o enfocar una tarjeta, la línea de conexión de color hueso atraviesa el título por detrás; se desactiva con movimiento reducido.
 - El foco de teclado conserva un contorno visible sobre el fondo azul.
 - El título de servicios conserva su nombre accesible completo y muestra «conectar» con interior transparente y contorno azul en navegadores compatibles; al pasar el cursor, una línea y un punto blancos con brillo la cruzan por detrás sin rellenarla. Con movimiento reducido no se anima; en navegadores sin contorno de texto conserva el color normal.
@@ -166,9 +195,15 @@ Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites P
 - El estado de éxito/error se anuncia con `aria-live`.
 - El correo llega a la bandeja correcta (MailHog en local).
 
+### Medios fijos
+
+- `tests/e2e/smoke.spec.js` comprueba que cabecera, intro, CTA, pie, favicon y Nosotros usan rutas de `assets/` o `/wp-content/uploads/`, y conservan `width`, `height`, `alt` y `fetchpriority` donde aplica.
+- En local, donde los IDs 6693–6700 no existen, `sj_media()` y `sj_media_url()` caen a los archivos del tema sin necesidad de configurar `wp-config.php`. Si el adjunto existe pero su archivo no es legible, también se usa el respaldo.
+- `intro.spec.js`, `home-cta.spec.js`, `nosotros.spec.js` y `smoke.spec.js` aceptan tanto el nombre del archivo local como una ruta de biblioteca, de modo que las pruebas siguen siendo válidas con los IDs reales en producción.
+
 ### Blog
 
-- `/blog/` lista entradas con paginación.
+- `/blog/` lista entradas con paginación; prueba E2E en `tests/e2e/blog.spec.js`.
 - Una entrada conserva su URL y muestra contenido.
 - Una categoría muestra sus entradas.
 - La búsqueda devuelve resultados y estado vacío.
@@ -180,7 +215,8 @@ Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites P
 - 320 sin overflow horizontal.
 - La rejilla pasa de 3 a 2 a 1 columnas.
 - La cabecera móvil muestra hamburguesa y CTA compacto.
-- `tests/e2e/header-compact.spec.js`: al cruzar el primer viewport todavía no compacta; al terminar la intro de dos viewports se añade `is-condensed`, se oculta `.sj-nav`, aparecen `.sj-burger` y el SVG del CTA, el botón mantiene fondo azul y sombra, y la cabecera sigue transparente. Al volver arriba se restaura el estado. No compacta fuera de la portada. En móvil compacta desde el inicio sin overflow. Sin JS, la navegación sigue siendo lista y el CTA un enlace a `/presupuesto/`.
+- `tests/e2e/header-compact.spec.js`: al cruzar el primer viewport todavía no compacta; al terminar la intro de dos viewports se añade `is-condensed`, se oculta `.sj-nav`, aparecen `.sj-burger` y el SVG del CTA, el botón mantiene fondo azul y sombra, y la cabecera sigue transparente. Al volver arriba se restaura el estado.
+- En `/nosotros/`, el contenedor declara `data-header-collapse="1"` y la cabecera compacta al pasar el primer viewport; en `page-generica.php` declara `0,25`. En móvil compacta desde el inicio sin overflow. Sin JS, la navegación sigue siendo lista y el CTA un enlace a `/presupuesto/`.
 
 ## Accesibilidad
 

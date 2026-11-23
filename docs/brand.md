@@ -8,7 +8,8 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - **Claim:** «Traza la línea».
 - **Personalidad:** criterio, precisión, oficio, cercanía sin ruido.
 - **Voz:** directa, concreta, humana; sin jerga vacía, sin superlativos, sin signos de exclamación.
-- **Evitar:** «soluciones innovadoras», «sinergias», «líderes del sector», promesas sin datos.
+- **Evitar:** «sinergias», «líderes del sector», promesas sin datos.
+- **Excepción aprobada:** «soluciones innovadoras» se usa solo como keyword destacada en el lead de Nosotros, aprobada el 20/11/2026; no se generaliza al resto de la web.
 
 ## Paleta
 
@@ -33,7 +34,7 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - El azul `#3772FF` no se usa para texto pequeño sobre `#101625` (4.31:1). Para texto pequeño sobre oscuro, usar `#5B8CFF`.
 - El coral no se usa como fondo de bloques grandes ni como texto pequeño sobre oscuro.
 - No se usan degradados genéricos, blobs ni sombras de color como decoración genérica. Excepción: brillo difuso y translúcido de la línea de conexión en la intro y las tarjetas de servicios de la home.
-- El blanco puro se reserva para piezas concretas; el fondo base es tinta.
+- El blanco puro se reserva para piezas concretas; el fondo base es tinta. Excepción: el bloque de servicios de Nosotros usa fondo blanco para invertir el contraste.
 
 ## Tipografía
 
@@ -71,8 +72,8 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 
 ### Cabecera
 
-- Con JavaScript la cabecera es transparente y los enlaces de escritorio usan Clash Display. El color del texto y del icono se adapta al fondo detectado por zonas; sobre imágenes o fondos no identificables se usa la variante clara. No se aplica inversión por píxel y no se garantiza el contraste sobre vídeo o fondos mixtos. El enlace activo se distingue con subrayado, el panel móvil conserva su fondo oscuro sólido y sin JavaScript la cabecera usa un fondo oscuro translúcido.
-- Estado compacto: en portada, al terminar la intro de dos viewports (cortinilla y vídeo), la navegación se pliega en hamburguesa y el CTA queda a su lado como píldora azul flotante, con icono de documento y sombra `--sj-shadow-float`. La barra permanece transparente y la detección de contraste por zonas sigue activa, sin forzar el logo claro. Fuera de portada, el estado compacto solo responde al ancho (≤1024 px). El icono del CTA compacto es un documento con esquina doblada y dos líneas, trazo `currentColor`, sin librerías externas.
+- Con JavaScript la cabecera es transparente y los enlaces de escritorio usan Clash Display. El color del texto y del icono se adapta al fondo detectado por zonas; sobre imágenes o fondos no identificables se usa la variante clara. No se aplica inversión por píxel y no se garantiza el contraste sobre vídeo o fondos mixtos. El enlace activo se distingue con subrayado y el subrayado de hover usa `--sj-color-coral` sobre fondo oscuro y `--sj-color-coral-deep` sobre fondo claro; el panel móvil conserva su fondo oscuro sólido y sin JavaScript la cabecera usa un fondo oscuro translúcido.
+- Estado compacto: en portada, al terminar la intro de dos viewports (cortinilla y vídeo), la navegación se pliega en hamburguesa y el CTA queda a su lado como píldora azul flotante, con icono de documento y sombra `--sj-shadow-float`. La barra permanece transparente y la detección de contraste por zonas sigue activa, sin forzar el logo claro. Nosotros usa `data-header-collapse="1"` y las plantillas genéricas/legales `0,25`; a ≤1024 px el estado compacto sigue respondiendo solo al ancho. El icono del CTA compacto es un documento con esquina doblada y dos líneas, trazo `currentColor`, sin librerías externas.
 
 ### Botones
 
@@ -92,7 +93,7 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - Título display, texto muted, CTA al pie.
 - Hover: borde más claro, sin desplazamientos bruscos.
 - En el título de servicios de la home, «conectar» lleva interior transparente y contorno azul corporativo; al pasar el cursor una línea blanca difusa con un punto la cruza por detrás. Con movimiento reducido o en dispositivos sin hover se omite la animación; si el navegador no admite contorno de texto, conserva el color normal.
-- Excepción: las tarjetas de servicios de la home usan fondo azul, texto tinta, una línea de conexión translúcida detrás del título y un halo circular de 18 px, opacidad 0,6 y borde difuminado detrás de la flecha al interactuar, ambos de color hueso. El halo aparece suavemente con un pequeño retardo. Sin animación de la línea ni retardo del halo con movimiento reducido.
+- Excepción: las tarjetas de servicios de la home usan fondo azul, títulos en tinta y descripción en blanco puro sin placa de fondo, con 24 px y peso 400 para contraste AA como texto grande; `.sj-service__text` crece con `flex: 1` para alinear los CTAs de cada fila. Detrás del título aparece una línea de conexión translúcida y, al interactuar, un halo circular de 18 px, opacidad 0,6 y borde difuminado detrás de la flecha, ambos de color hueso. El halo aparece suavemente con un pequeño retardo. Sin animación de la línea ni retardo del halo con movimiento reducido.
 
 ### Intro de la home
 
@@ -113,6 +114,16 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 
 - En el título, «una línea que trazar» lleva fondo blanco y texto tinta sobre la sección azul.
 
+### Nosotros
+
+- El hero reduce su tipografía, no anima el texto y dibuja en 2,6 s desde arriba hacia abajo una línea de 3 px con halo azul difuso de iluminación; el `::before` es solo esa línea, sin borde ni caja visible, y el hover del acento no altera su recorrido. «ideas, marca y tecnología.» se reserva en azul claro (`--sj-color-blue-text`) y al pasar el cursor cambia a contorno azul con interior transparente, sin subrayados.
+- El enfoque invierte el contraste con fondo hueso y texto tinta. Las keywords «soluciones innovadoras», «estrategia» y «creatividad» comparten `--sj-color-blue-deep`, sin text-shadow, y se apilan a la izquierda en el centro vertical del viewport. La progresión termina antes de soltar el sticky para dejar una pausa; el cierre es el monograma cuadrado `monogram-sj.png`, decorativo, con `alt=""` y `aria-hidden="true"`, teñido de tinta, hasta 320 px de ancho, centrado en Y con el bloque final de keywords apiladas y desplazado un 25 % a la izquierda, sin desplazamiento vertical adicional. Los antiguos iconos SVG del contenedor decorativo se retiran por completo. El cierre se resuelve con dos líneas horizontales de 2 px en azul profundo que enmarcan las keywords apiladas por encima y por debajo, con el mismo ancho, eje X y grosor, terminadas en un nodo circular de 8 px del mismo color, que crecen con `scaleX` desde la izquierda y comparten la opacidad del monograma. La cabecera sigue usando `logo-contraste-oscuro.png` sobre las zonas claras.
+- La misión mantiene la composición centrada en X pero deja el eyebrow a la izquierda y sitúa el párrafo de criterio «No prometemos ruido. Definimos el punto de partida, trazamos la línea y construimos con criterio hasta que la idea se puede ver, medir y sostener.» justo encima del texto animado, visible desde el inicio. Una microcopia mono en hueso al 72 %, dentro del envoltorio del botón y con `aria-hidden`, sugiere «Pasa el cursor» o «Toca para revelar» según el dispositivo y desaparece en la primera interacción. El filtro líquido late en bucle durante 2,8 s sobre «Convertimos tus ideas en…» mientras dura la interacción; la revelación es «realidades» en minúsculas y llega 1 s después del inicio del agua, momento en que el párrafo superior gana énfasis. Debajo se muestra un recorrido de línea con cuatro nodos de ejemplo, dibujado en cuanto el bloque entra en viewport, sin divisor ni nota visible y con etiqueta accesible de datos pendientes de validar.
+- El rail lateral enumera Enfoque, Misión, Disciplinas y Proceso; a ≤1024 px los títulos se ocultan y a ≤760 px el rail se oculta por completo. Cinco marcadores viven sobre la línea en `0/25/50/75/100 %`: el primero es el comienzo y nunca se ilumina, el segundo deja Enfoque visible con la misma separación, la línea es más larga y el progreso arranca en cero y para justo en el nodo del bloque pulsado. En el hero no hay ningún marcador activo y al volver arriba se limpia el estado anterior. El activo pasa a hueso con halo azul; en escritorio el enlace correspondiente usa `aria-current="location"`. No se añaden puntos a los títulos.
+- Servicios sustituye la línea con nodos por un panel `--sj-color-blue` sobre la sección blanca, con tres trazos SVG sin nodos ni esferas que aparecen al entrar en viewport: «Estrategia, forma y técnica.» en hueso, lede en tinta y CTA blanco «Ver servicios» con flecha diagonal.
+ Al hover o foco, el botón pasa a fondo tinta, texto hueso, kicker azul claro y flecha hueso. No se usa numeral `08`, círculo ni el listado de ocho disciplinas.
+- El proceso mantiene el título fijo a la izquierda, resalta «Una dirección.» en azul con texto tinta y el paso activo pasa a fondo blanco con texto tinta; no hay numeraciones en los pasos. Las etiquetas de misión, servicios y proceso tampoco llevan índices.
+
 ### Formularios
 
 - Fondo tinta, borde `--sj-color-line-strong`, radio 12 px.
@@ -132,6 +143,7 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - **Sobre claro:** `logo-sjproline-light.png` (wordmark azul).
 - **Cabecera:** `logo-contraste-claro.png` sobre oscuro y `logo-contraste-oscuro.png` sobre claro; se alternan con la detección por zonas, sin sombra.
 - **Monograma:** `monogram-sj.png` para favicon, avatares y piezas pequeñas.
+- **En Nosotros:** el cierre decorativo del lead usa `monogram-sj.png` (`623 × 623`, `alt=""`, `aria-hidden="true"` y `filter: brightness(0)`), centrado con el bloque final de keywords. `logo-contraste-oscuro.png` solo se usa en la cabecera sobre fondo claro.
 - **Espacio de respeto:** mínimo la altura de la «S» alrededor del logo.
 - **No:** deformar, rotar, recolorear, añadir sombras, cambiar proporciones, poner sobre fondos de bajo contraste.
 
@@ -153,8 +165,9 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - Debajo de la cortina va el vídeo de marca, silenciado, en bucle, con
   `playsinline`, `preload="none"` y póster estático como respaldo. Arranca en
   el primer scroll, cuando empieza la apertura.
-- `prefers-reduced-motion`: desactivar transformaciones, animaciones no esenciales
-  y el vídeo de portada; se muestra el póster.
+- En Nosotros, el hero dibuja su línea de fondo en 2,6 s desde arriba sin caja visible ni respuesta al hover del acento. El lead desvanece el resto de palabras, apila las tres keywords centradas en Y, mantiene una pausa y revela el monograma al final; el párrafo de criterio de la misión se lee antes del botón desde el inicio con un gap de 24–40 px, la pista de hover se desvanece al interactuar y el filtro SVG late en bucle durante 2,8 s sobre la frase inicial; «realidades» aparece 1 s después al hover, foco o clic y el párrafo superior gana énfasis. La línea de cifras se dibuja en cuanto el bloque entra en viewport, la lede de servicios destaca sobre tarjeta blanca con borde azul profundo y el CTA invierte sus colores y desplaza la flecha diagonal al interactuar. Los botones finales también invierten su contraste al hover o foco.
+- `prefers-reduced-motion`: desactivar transformaciones, animaciones no esenciales,
+  el morph y el vídeo de portada; se muestra el póster y los textos completos.
 
 ## Do / Don't
 

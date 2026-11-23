@@ -21,6 +21,9 @@
 
 - [x] `style.css` con cabecera de tema válida.
 - [x] `functions.php` carga `inc/` y define constantes.
+- [x] `inc/media.php` resuelve ocho medios fijos por ID de biblioteca y cae a `assets/` cuando el adjunto no existe en local.
+- [x] Favicon con ID 6693 y respaldo en `assets/img/favicon-sjproline.png`.
+- [x] `add_editor_style` apunta a `assets/fonts/fonts.css` y no a una ruta inexistente.
 - [x] `theme.json` con paleta, tipografía y espaciado.
 - [x] `index.php`, `header.php`, `footer.php`, `404.php` y `search.php` existen.
 - [x] Tokens CSS de color, espacio, tipografía, radio y sombra.
@@ -40,7 +43,7 @@
 - [x] Landmarks `header`, `nav`, `main`, `footer`.
 - [x] Un solo `h1` por página.
 - [x] Cabecera sticky.
-- [x] Estado compacto verificado en Fase 0 con histéresis cerca del umbral. Actualizado en Fase 1: en portada se compacta al terminar la intro de `220vh`; en el resto de páginas depende del ancho (≤1024 px).
+- [x] Estado compacto verificado en Fase 0 con histéresis cerca del umbral. Actualizado en Fase 1: en portada se compacta al terminar la intro de `220vh`; en Nosotros al viewport declarado (`1`), en genéricas/legales a `0,25` y a ≤1024 px también por ancho.
 - [x] CTA «Pide presupuesto» visible en cabecera.
 - [x] Menú móvil con `aria-expanded`, `aria-controls`, foco atrapado, ESC y retorno de foco.
 - [x] Bloqueo de scroll del body con el menú abierto.
@@ -78,7 +81,7 @@
 - [x] `docs/qa/fase-0.md` actualizado.
 - [x] `docs/tasks.md` con F0 completadas.
 - [x] `GUIA-DEL-TEMA.md` coherente con lo implementado en Fase 0; revisado de nuevo el 19/11/2026 por los cambios de Fase 1.
-- [x] `AGENTS.md` sin contradicciones en el cierre de Fase 0; revisado de nuevo el 19/11/2026.
+- [x] `AGENTS.md` revisado el 19/11/2026 para el cierre de Fase 0; estado general corregido el 20/11/2026 tras la auditoría documental de F2-24.
 
 ## Registro de pruebas
 
@@ -112,6 +115,7 @@
 - JSON de Lighthouse: `.lighthouseci/lhr-*.json`.
 - Configuración: `docker-compose.yml`, `lighthouserc.json`, `lighthouserc.prod.json`.
 - Tests: `tests/e2e/smoke.spec.js`, `tests/e2e/a11y.spec.js`.
+- Medios fijos (23/11/2026): `php -l` en verde en los PHP tocados; selección de `smoke`, `intro`, `home-cta`, `nosotros`, `header-compact` y `a11y` con 77 superadas y 25 omitidas. Suite completa tras el override: 190 pruebas, 146 superadas y 44 omitidas; tras el subrayado naranja y sus correcciones: 192, 147 superadas y 45 omitidas. Siempre con `--workers=2`.
 
 ## Firma
 

@@ -11,7 +11,7 @@ La web nueva de **sjproline.com**, agencia de marketing digital, branding, dise�
 - **Objetivo:** transmitir criterio, capacidad técnica y resultados; generar solicitudes de presupuesto cualificadas.
 - **Idea rectora:** «La línea que conecta». Claim: «Traza la línea».
 - **Manual de marca:** `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manual-de-Marca-v1.0.pdf` (24 páginas, tema oscuro en pantalla, impresión en claro).
-- **Estado actual:** documentación y manual listos; Fase 0 completada técnicamente y Fase 1 en curso, pendiente de cierre de QA.
+- **Estado actual:** documentación y manual listos; Fase 0, Fase 1, Fase 2 y Fase 3 completadas en local, con home, Nosotros y Servicios aprobados por el usuario. Pendiente de producción: F2-04 y F3-05 (Yoast y Lighthouse); Fase 4 en adelante sigue pendiente.
 
 ## 2. Stack y restricciones
 
@@ -22,7 +22,7 @@ La web nueva de **sjproline.com**, agencia de marketing digital, branding, dise�
 | PHP | ≥ 8.2 (local verificado: 8.2.12) |
 | CSS | CSS moderno con variables, mobile-first, sin framework |
 | JS | Vanilla ES2020+, sin jQuery, sin dependencias externas |
-| Editor | Gutenberg para páginas y entradas |
+| Editor | Páginas con plantillas propias del tema; Gutenberg solo para entradas y usos residuales |
 | SEO | Yoast SEO |
 | Formularios | Código propio + SMTP |
 | Proyectos | CPT privado `proyecto` con campos propios |
@@ -135,7 +135,8 @@ SJ/
 │   ├── qa/
 │   └── img/
 ├── prototype/
-│   └── proyectos.html
+│   ├── proyectos.html
+│   └── nosotros.html
 └── wp-content/
     └── themes/
         └── sj-theme/
@@ -145,7 +146,10 @@ SJ/
             ├── index.php
             ├── front-page.php
             ├── page.php
-            ├── page-proyectos.php   # Prevista en Fase 4
+│             ├── page-generica.php
+│             ├── page-nosotros.php
+│             ├── page-servicios.php
+│             ├── page-proyectos.php   # Prevista en Fase 4
             ├── page-contacto.php    # Prevista en fase posterior
             ├── page-presupuesto.php # Prevista en Fase 5
             ├── single.php
@@ -178,11 +182,13 @@ SJ/
 
 ## 9. Modelo de contenido
 
-### Páginas (Gutenberg)
+### Páginas (plantillas del tema)
 
 - `inicio`, `nosotros`, `servicios`, `contacto`, `blog`, `proyectos`, `presupuesto`.
 - Legales: `aviso-legal`, `politica-de-privacidad`, `politica-de-cookies`.
-- Cada página usa la plantilla del tema cuando corresponde; el resto es contenido Gutenberg con bloques permitidos.
+- Cada página pública tiene su propia plantilla con `Template Name` y el contenido se estructura en `template-parts/`; no se edita contenido en el textarea de Gutenberg.
+- `page-generica.php` es la plantilla de reserva para páginas simples; `page.php` queda como plantilla por defecto de WordPress.
+- Gutenberg sigue siendo el editor de entradas; el contenido de las páginas lo mantiene desarrollo.
 
 ### Entradas
 

@@ -37,7 +37,7 @@ services:
       - db_data:/var/lib/mysql
 
   wordpress:
-    image: wordpress:latest
+    image: wordpress:php8.2-apache
     restart: unless-stopped
     depends_on:
       - db
@@ -109,6 +109,7 @@ docker compose down
 - [ ] Backup completo de archivos y base de datos.
 - [ ] QA de la fase cerrado.
 - [ ] Linters y tests en verde.
+- [ ] Aviso de `noindex` revisado con el usuario antes de publicar.
 - [ ] Lighthouse móvil en objetivos.
 - [ ] Formularios probados con SMTP real.
 - [ ] Redirecciones revisadas.
@@ -125,23 +126,25 @@ docker compose down
 3. Subir y activar.
 4. Si el ZIP supera el límite, usar FTP.
 
-**Opción B — FTP/FileZilla**
+**Opción B — FTP/FileZilla (elegida, sin plugins de migración)**
 
 1. Conectar por FTP a cdmon.
-2. Subir la carpeta `sj-theme` a `wp-content/themes/`.
-3. Verificar permisos de archivos y carpetas.
-4. Activar el tema en **Apariencia → Temas**.
+2. Subir la carpeta `sj-theme` **completa** a `wp-content/themes/`: PHP, `assets/`, `inc/`, `template-parts/` y `languages/`.
+3. Subir también `wp-content/uploads/` completo desde la web actual para conservar los IDs de medios.
+4. Importar la base de datos con phpMyAdmin; `wp-config.php` lo gestiona WordPress con las credenciales de cdmon, sin constantes añadidas para los medios.
+5. Verificar permisos de archivos y carpetas.
+6. Activar el tema en **Apariencia → Temas**.
 
 ### Configuración posterior
 
 1. **Ajustes → Enlaces permanentes:** `/%year%/%monthnum%/%day%/%postname%/`.
 2. **Apariencia → Menús:** crear el menú principal con los 5 ítems (Home, Nosotros, Servicios, Contacto y Proyectos) y el menú del footer; Presupuesto queda en el botón de cabecera.
-3. **Apariencia → Personalizar:** logo, favicon, título y descripción.
+3. **Apariencia → Personalizar:** solo favicon (`site_icon`), título y descripción; la cabecera usa los logos fijos del tema y no cambia con el logo personalizado.
 4. **Páginas:** crear `inicio`, `nosotros`, `servicios`, `proyectos`, `blog`, `contacto`, `presupuesto` y legales.
 5. **Lectura:** asignar la página de posts a `blog`.
 6. **Lectura → Visibilidad en motores de búsqueda:** desmarcar «Disuadir a los motores de búsqueda». Si la base viene de local, comprobar que `blog_public=1`; si no, todo el sitio quedará fuera de Google.
-7. **Entorno:** confirmar `WP_ENVIRONMENT_TYPE=production` (o ausencia de la constante) para que `inc/seo/robots.php` no aplique `noindex`.
-8. **Yoast:** títulos, descripciones, canonical, OG, schema y sitemap.
+7. **Entorno:** confirmar `WP_ENVIRONMENT_TYPE=production` (o ausencia de la constante) para que `inc/seo/robots.php` no aplique `noindex`. El agente lanzará un aviso antes del lanzamiento para revisar este punto.
+8. **Yoast:** títulos, descripciones, canonical, OG, schema y sitemap. Para `/blog/`, usar título `Blog — SJProline`, descripción `Ideas, criterio y oficio sobre marketing digital, diseño y tecnología.` y frase clave `blog de marketing digital`; dejar el canonical automático y confirmar que no aparece `noindex`.
 9. **WP Mail SMTP:** configurar el correo y probar.
 10. **Redirecciones:** activar las 19 + `/inicio/` + tags/autor.
 11. **robots.txt:** permitir público, bloquear admin, incluir sitemap.
@@ -183,7 +186,7 @@ define('DISALLOW_FILE_MODS', false); // permite actualizaciones desde el panel
 
 ## Rollback
 
-- Guardar el backup previo y el `.wpress`.
+- Guardar el backup previo, el SQL exportado y la copia de `wp-content/`.
 - Si el tema falla: activar el tema anterior por FTP o restaurar el backup.
 - Si la base de datos falla: restaurar el backup.
 - Si una redirección rompe una URL: desactivar la regla y corregir el CSV.

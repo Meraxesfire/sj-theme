@@ -26,14 +26,22 @@ No se copian piezas; se toman principios.
 | Visualización de datos | Gráficos simples y legibles en las fichas | Dashboards recargados |
 | Cine y títulos de crédito | Ritmo, tensión, contraste | Efectos gratuitos |
 | Fotografía documental | Luz natural, encuadres limpios, personas reales | Stock genérico |
+| Awwwards · [Paxafe timeline](https://www.awwwards.com/inspiration/timeline-scroll-animation-paxafe) | Recorrido temporal ligado al desplazamiento | Parallax decorativo ni scroll secuestrado |
+| Awwwards · [Niki Lauda](https://www.awwwards.com/sites/niki-lauda) | Tipografía cinética accionada por scroll y rollover | Efectos que ilegibilicen el texto |
+| Awwwards · [Editorial New](https://www.awwwards.com/sites/editorial-new) | Navegación tipográfica y microinteracciones | Menús que no se pueden cerrar con ESC |
+| Awwwards · [Minimal Wim](https://www.awwwards.com/sites/minimal-wim) | Construcción de letras desde retícula | Copiar la identidad ajena |
+| Awwwards · [Lifeworld](https://www.awwwards.com/sites/lifeworld-by-olafur-eliasson) | Storytelling con tipografía y transiciones sobrias | Recursos pesados sin propósito |
+| [Zoco — Dican de Zoco](https://proyecto-zoco-iota.vercel.app/) | Keywords que convergen mientras el resto del texto se desvanece en una sección fijada | Copiar el bloque, los colores o el ritmo exactos |
+| Awwwards · [Stats Section — Floating Metrics Grid Transition](https://www.awwwards.com/inspiration/stats-section-floating-metrics-grid-transition-tib-digital) | Cifras unidas por un recorrido gráfico y aparición escalonada | Rejilla de tarjetas ni cifras presentadas como reales |
+| Awwwards · [Interactive Studio Statement](https://www.awwwards.com/inspiration/interactive-studio-statement-onform) | Trazos y nodos que acompañan una declaración editorial | Animaciones que compitan con el texto |
 
 ## Dirección de layout
 
-- **Home:** hero a pantalla completa con claim, línea y CTA; después servicios en bloques amplios, proceso, prueba social y últimos posts. La home no incluye actualmente proyectos destacados.
+- **Home:** hero a pantalla completa con claim, línea y CTA; después servicios en bloques amplios, proceso, prueba social y CTA final. La home no incluye actualmente proyectos destacados ni posts; Blog solo se enlaza desde el footer.
 - **Proceso de la home:** referencia conceptual de recorrido temporal ligado al desplazamiento en [Timeline scroll animation, Awwwards / Paxafe](https://www.awwwards.com/inspiration/timeline-scroll-animation-paxafe); implementación propia, adaptada a los cuatro pasos y al movimiento reducido.
-- **Servicios:** una página con 8 bloques y anclas; cada bloque con título, descripción, entregables y CTA.
+- **Servicios:** una página con 8 bloques y anclas; cada bloque con título, descripción, entregables y CTA. La dirección visual del bloque se inspira en la zona baja de [Limón Publicidad](https://limonpublicidad.com/) bajo «nos dejamos la piel»: cuadros absolutos repartidos a lo ancho y alto, solapados en capas distintas, que se elevan al hover o foco y revelan «Saber más». La versión SJProline usa modal accesible con descripción y CTA a `/presupuesto/`, sin copiar marcas ni textos de la referencia; la órbita inicial fue rechazada por el usuario el 23/11/2026.
 - **Proyectos:** rejilla de 3/2/1 columnas; cada ficha es una imagen con botón; el detalle vive en un modal.
-- **Nosotros:** historia, valores, equipo y proceso; sin cifras inventadas.
+- **Nosotros:** hero de tipografía contenido con una línea de 3 px y halo de iluminación que se dibuja en 2,6 s desde arriba, sin caja visible, y acento que pasa a contorno azul al hover; lead fijado sobre fondo hueso donde las keywords se apilan centradas en Y, justificadas a la izquierda, con una pausa antes del siguiente bloque y cierre con el monograma cuadrado ampliado, centrado con el bloque final de keywords, desplazado a la izquierda y enmarcado por dos líneas de 2 px con nodo circular que aparecen con él; misión centrada con el eyebrow a la izquierda, párrafo de criterio visible encima del texto animado con un gap de 24–40 px, pista discreta de hover, efecto líquido latiendo en bucle, revelación a 1 s y recorrido de línea con cifras de ejemplo que empieza al entrar en el bloque, sin divisor ni nota visible; rail con «Enfoque» como primer enlace, nodo de inicio explícito y cinco marcadores a intervalos iguales sobre una línea más larga a los que el progreso llega exactamente, sin nada activo en el hero; servicios como panel azul de contraste con tres trazos SVG sin esferas, título en hueso, lede destacada en tarjeta blanca y CTA blanco que invierte sus colores al interactuar; proceso con título fijo a la izquierda, «Una dirección.» resaltada y paso activo blanco; CTA azul con botones centrados que invierten el contraste al hover. Sin bloque de equipo, índices numéricos ni cifras presentadas como reales.
 - **Blog:** plantilla neutra, legible, con categoría, fecha, título y extracto.
 - **Contacto y presupuesto:** formularios claros, con label visible y estados accesibles.
 
@@ -53,6 +61,7 @@ No se copian piezas; se toman principios.
 - Azul texto `#5B8CFF` para texto pequeño sobre oscuro.
 - Coral `#FF5A36` en un solo acento; máximo 5% de la superficie.
 - Sin degradados genéricos, blobs, sombras de color ni cristal.
+- El hueso y el blanco se usan como inversión puntual: el enfoque de Nosotros sobre hueso y su CTA de servicios sobre blanco.
 
 ## Dirección de imágenes
 
@@ -68,12 +77,13 @@ No se copian piezas; se toman principios.
 - Easing `cubic-bezier(.2,.7,.2,1)`.
 - Sin parallax, sin carruseles automáticos, sin autoplay con sonido.
 - `prefers-reduced-motion`: sin transformaciones ni animaciones no esenciales.
+- En Nosotros, el movimiento se concentra en la línea del hero (2,6 s, sin caja visible ni respuesta al hover), el apilado de keywords con pausa, la pista de hover de la misión que se desvanece al interactuar, el bucle líquido (2,8 s), el dibujo de la línea de cifras, los trazos del panel de servicios y la flecha diagonal del CTA; la revelación de «realidades» en minúsculas llega 1 s después del inicio del agua.
 
 ## Voz y copy
 
 - Directa, concreta, humana.
 - Verbos de acción; frases cortas; sin superlativos.
-- Sin «soluciones innovadoras», «sinergias», «líderes del sector».
+- Sin «sinergias» ni «líderes del sector»; «soluciones innovadoras» queda limitado al lead de Nosotros por aprobación explícita del 20/11/2026.
 - Sin signos de exclamación.
 - Sin testimonios, cifras o clientes inventados.
 

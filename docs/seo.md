@@ -45,6 +45,23 @@ La estrategia es deliberadamente distinta en cada entorno:
 - Validar el HTML final: un `<title>`, un canonical absoluto, una meta
   description y un `robots` sin `noindex`.
 
+### Página de entradas `/blog/`
+
+- Es una página pública con slug `blog`, asignada como `page_for_posts`; no
+  eliminarla ni cambiar su slug. En local es la página ID `16`.
+- Título SEO: `Blog — SJProline`. Meta description: `Ideas, criterio y oficio
+  sobre marketing digital, diseño y tecnología.` Frase clave: `blog de marketing
+  digital`. Se configuran en Yoast, no en el tema.
+- El canonical debe ser `/blog/`; Yoast lo genera automáticamente si no se
+  fuerza un canonical manual.
+- En local el tema añade `noindex,nofollow` (`inc/seo/robots.php:31`); en
+  producción debe desaparecer. Confirmar `WP_ENVIRONMENT_TYPE=production` y
+  `blog_public=1`.
+- Yoast excluye la página asignada como `page_for_posts` del sitemap de páginas
+  por diseño; las entradas y categorías sí se incluyen. `/blog/` se indexa por
+  sus enlaces internos y su canonical. Si se decide incluirla explícitamente en
+  el sitemap, hacerlo con desarrollo y validar que no genera duplicados.
+
 ## Mapa de palabras clave
 
 | Página | Keyword principal | Secundarias |
@@ -63,7 +80,7 @@ La estrategia es deliberadamente distinta en cada entorno:
 |---|---|---|
 | Home | SJProline — Agencia de marketing digital, branding y diseño web | Traza la línea. Estrategia, diseño y tecnología para marcas que quieren crecer con criterio. |
 | Nosotros | Nosotros — SJProline | Quiénes somos, cómo trabajamos y por qué hacemos lo que hacemos. |
-| Servicios | Servicios de marketing digital, branding y diseño web — SJProline | Marketing digital, branding, social media, creatividad, SEO, SEM, diseño web y tecnología. |
+| Servicios | Servicios de marketing digital, branding y diseño web — SJProline | Marketing digital, branding, social media, creatividad, SEO, SEM, diseño web y consultoría. |
 | Proyectos | Proyectos — SJProline | Casos reales de marcas que han trazado su línea con nosotros. |
 | Blog | Blog — SJProline | Ideas, criterio y oficio sobre marketing digital, diseño y tecnología. |
 | Contacto | Contacto — SJProline | Cuéntanos qué tienes en mente y te responderemos. |
@@ -122,7 +139,7 @@ Las 3 páginas portfolio:
 18. `/portfolio-marketing-digital/`
 19. `/portfolio-proyectos-web/`
 
-Todas → `/proyectos/` con 301. El CSV está en `docs/redirects.csv`.
+Las 19 rutas de cliente/portfolio → `/proyectos/` con 301. Las reglas adicionales de `tag` y `author` → `/blog/` se listan abajo. El CSV está en `docs/redirects.csv`.
 
 Reglas adicionales:
 
@@ -135,7 +152,7 @@ Reglas adicionales:
 
 - Mapa en `inc/seo/redirects.php` con `template_redirect`.
 - Comparar la ruta de `$_SERVER['REQUEST_URI']` sin query string, con barra final inicial y normalizada a `/blog/` para `tag` y `author`.
-- Devolver `wp_safe_redirect( home_url( '/proyectos/' ), 301 )`.
+- Devolver `wp_safe_redirect( home_url( '/proyectos/' ), 301 )` para las 19 rutas de cliente/portfolio y `wp_safe_redirect( home_url( '/blog/' ), 301 )` para `tag` y `author`.
 - No redirigir si el destino es la misma URL.
 - No redirigir peticiones a `wp-admin`, `wp-json`, `wp-login.php` ni assets.
 - Añadir pruebas unitarias del mapa.

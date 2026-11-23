@@ -7,7 +7,7 @@
 ## Migración
 
 - [ ] Backup de la web actual.
-- [ ] Exportación `.wpress`.
+- [ ] Exportación SQL y copia de `wp-content/`.
 - [ ] WordPress nuevo limpio.
 - [ ] Importación completada.
 - [ ] 93 posts.
@@ -39,6 +39,7 @@
 ## SEO
 
 - [ ] Títulos y meta descriptions.
+- [ ] `/blog/` indexable en producción: título `Blog — SJProline`, meta description, canonical `/blog/` y sin `noindex`.
 - [ ] Canonical.
 - [ ] Open Graph.
 - [ ] Schema Organization, WebSite y Article.
@@ -52,6 +53,7 @@
 - [ ] GSC verificado.
 - [ ] Sitemap enviado a GSC.
 - [ ] Sin GA4 en v1.
+- [ ] Sin `noindex` en el HTML de producción: confirmar `WP_ENVIRONMENT_TYPE=production` y `blog_public=1` (aviso del agente antes del lanzamiento).
 
 ## Formularios y correo
 
@@ -121,7 +123,7 @@
 ## Rollback
 
 - [ ] Backup previo identificado.
-- [ ] `.wpress` guardado.
+- [ ] SQL y copia de `wp-content/` guardados.
 - [ ] Procedimiento de restauración documentado.
 - [ ] Responsable de rollback definido.
 - [ ] Criterio de rollback definido.

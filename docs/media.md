@@ -4,60 +4,63 @@
 
 - Imágenes reales y con criterio editorial; nada de stock genérico.
 - Formatos modernos con fallback; dimensiones explícitas; `alt` descriptivo.
-- Los assets fijos del tema viven en `assets/` y se resuelven con `SJ_THEME_URI` desde `inc/assets.php`.
+- Los assets fijos se resuelven por ID desde `inc/media.php`; si el adjunto no existe, se usa el archivo de `assets/` como fallback.
 - Los medios de contenido viven en la Biblioteca de WordPress.
 - Los medios de los proyectos se suben desde la ficha del CPT.
 
 ## Assets fijos del tema
 
-| Asset | Archivo | Uso |
+| Asset | ID | Archivo de respaldo | Uso |
+|---|---:|---|---|
+| Logo claro | 6697 | `brand/assets/logo-sjproline-dark.png` | Sobre fondo oscuro; también en el título de la intro |
+| Logo azul | 6698 | `brand/assets/logo-sjproline-light.png` | Sobre fondo claro |
+| Logo contraste claro | 6695 | `brand/assets/logo contraste claro.png` | Cabecera sobre fondo oscuro; copia del tema `assets/img/logo-contraste-claro.png` |
+| Logo contraste oscuro | 6696 | `brand/assets/logo contraste oscuropng` | Cabecera sobre fondo claro; copia PNG del tema `assets/img/logo-contraste-oscuro.png`. Pendiente renombrar la fuente a `logo-contraste-oscuro.png` |
+| Monograma | 6699 | `brand/assets/monogram-sj.png` | CTA de inicio y cierre del enfoque de Nosotros |
+| Favicon | 6693 | `brand/assets/favicon-sjproline.png` | `site_icon` y fallback del tema |
+
+| Tipografía | Archivo | Uso |
 |---|---|---|
-| Logo claro | `brand/assets/logo-sjproline-dark.png` | Sobre fondo oscuro; también en el título de la intro |
-| Logo azul | `brand/assets/logo-sjproline-light.png` | Sobre fondo claro |
-| Logo contraste claro | `brand/assets/logo contraste claro.png` | Cabecera sobre fondo oscuro; copia del tema `assets/img/logo-contraste-claro.png` |
-| Logo contraste oscuro | `brand/assets/logo contraste oscuropng` | Cabecera sobre fondo claro; copia PNG del tema `assets/img/logo-contraste-oscuro.png`. Pendiente renombrar la fuente a `logo-contraste-oscuro.png` |
-| Monograma | `brand/assets/monogram-sj.png` | Favicon, avatares, piezas pequeñas |
-| Favicon | `brand/assets/favicon-sjproline.png` | `site_icon` |
 | Clash Display | `brand/assets/fonts/clash-display-normal-*.woff2` | Titulares |
 | Satoshi | `brand/assets/fonts/satoshi-normal-*.woff2` | Texto |
 | JetBrains Mono | `brand/assets/fonts/jetbrains-mono-normal-*.ttf` | Etiquetas |
 | Instrument Serif | `brand/assets/fonts/instrument-serif-italic-400.ttf` | Acento editorial |
 
-- Copiados a `wp-content/themes/sj-theme/assets/` en Fase 0.
-- Registrar el favicon con `site_icon` o `custom_logo` según corresponda.
-- `inc/assets.php` encola estilos y scripts con `SJ_THEME_URI` y versión por `filemtime`; el favicon de respaldo usa `assets/img/favicon-sjproline.png` cuando no hay `site_icon`.
+- Copiados a `wp-content/themes/sj-theme/assets/` en Fase 0 y subidos a la Biblioteca de WordPress el 23/11/2026.
+- `inc/media.php` guarda los IDs, `sj_media()` pinta imágenes y `sj_media_url()` devuelve la URL del adjunto; ambos caen al archivo de `assets/` si el ID no existe o su archivo no es legible.
+- El favicon se configura en **Apariencia → Personalizar → Identidad del sitio**; mientras no haya `site_icon`, `inc/assets.php` usa el ID 6693 o su respaldo.
+- `inc/assets.php` encola estilos y scripts con `SJ_THEME_URI` y versión por `filemtime`.
 - No se enlazan assets del manual desde la web; se copian al tema.
-- La cabecera usa las dos copias fijas de contraste, no el logo personalizado de WordPress. El cambio entre ellas comparte la detección de zonas de la navegación.
-- El CTA final usa `assets/img/monogram-sj.png` como monograma decorativo transparente, con dimensiones 623 × 623 y carga diferida. El filtro CSS de `.sj-home-cta__monogram` vuelve blancos tanto el símbolo como su contorno; es independiente del favicon configurado en WordPress.
+- La cabecera usa los IDs 6695 y 6696, no el logo personalizado de WordPress. El cambio entre ellos comparte la detección de zonas de la navegación.
+- El CTA final usa el ID 6699 (respaldo `assets/img/monogram-sj.png`) como monograma decorativo transparente, con dimensiones 623 × 623 y carga diferida. El filtro CSS de `.sj-home-cta__monogram` vuelve blancos tanto el símbolo como su contorno; es independiente del favicon configurado en WordPress.
+- El cierre del enfoque de Nosotros reutiliza el ID 6699 (respaldo `monogram-sj.png`), sin assets nuevos, con `alt=""`, `aria-hidden="true"` y `filter: brightness(0)` en `.sj-nosotros__lead-logo` para teñirlo de tinta sobre fondo hueso.
+ `.sj-nosotros__lead-cluster` envuelve solo el monograma; las dos líneas que lo acompañan son sendos `span` CSS sin ficheros adicionales, de 2 px en azul profundo con nodo circular de 8 px vía `::after`. La cabecera sigue usando `logo-contraste-oscuro.png`.
 
 ## Tamaños de imagen
 
 | Nombre | Tamaño | Uso |
 |---|---|---|
 | `sj-hero` | 1920 × 1080 | Hero de home y landings |
-| `sj-hero-mobile` | 960 × 1200 | Hero móvil si se necesita |
-| `sj-card` | 800 × 600 | Tarjetas de servicio y blog |
-| `sj-thumb` | 480 × 360 | Listados y relacionados |
-| `sj-square` | 800 × 800 | Fichas de proyecto |
-| `sj-project` | 1200 × 900 | Media del modal |
-| `sj-og` | 1200 × 630 | Open Graph por defecto |
+| `sj-card` | 800 × 600 | Tarjetas de servicio y entradas |
+| `sj-thumb` | 400 × 300 | Listados y relacionados |
 
-- Registrar con `add_image_size()` en `inc/setup.php`.
+- Registrados con `add_image_size()` en `inc/setup.php`: `sj-card`, `sj-thumb` y `sj-hero`.
+- `sj-hero-mobile`, `sj-square`, `sj-project` y `sj-og` son tamaños previstos todavía no registrados; no usarlos hasta añadirlos en `inc/setup.php`.
 - Usar `srcset` y `sizes`; no servir la imagen original en listados.
 - `loading="lazy"` salvo la imagen del hero; `fetchpriority="high"` en el hero.
 - `width` y `height` siempre presentes para evitar CLS.
 
 ## Vídeo de portada
 
-| Archivo | Tamaño | Uso |
-|---|---|---|
-| `assets/video/hero-sjproline.mp4` | 1280 × 720, 10 s, 3,9 MB | Capa inferior de la intro de la home |
-| `assets/img/hero-sjproline-poster.webp` | 1280 × 720, 46 KB | Póster de respaldo y fondo con movimiento reducido |
+| Asset | ID | Archivo de respaldo | Tamaño | Uso |
+|---|---:|---|---|---|
+| Vídeo | 6700 | `assets/video/hero-sjproline.mp4` | 1280 × 720, 10 s, 3,9 MB | Capa inferior de la intro de la home |
+| Póster | 6694 | `assets/img/hero-sjproline-poster.webp` | 1280 × 720, 46 KB | Póster de respaldo y fondo con movimiento reducido |
 
 - MP4 H.264, silenciado, en bucle y con `playsinline`; `preload="none"`.
 - Va debajo de las cortinas y el título de la intro; sin controles. Es decorativo (`aria-hidden="true"`).
 - El vídeo se oscurece con `filter: brightness(0.25)` en `assets/css/home.css`. El filtro no afecta al fondo de respaldo que se muestra cuando el vídeo está oculto.
-- El `h1` utiliza `assets/img/logo-sjproline-dark.png` con transparencia y texto alternativo «SJProline». Es una ruta fija e independiente de los logos de la cabecera.
+- El `h1` utiliza el ID 6697 (respaldo `assets/img/logo-sjproline-dark.png`) con transparencia y texto alternativo «SJProline». Es independiente de los logos de la cabecera.
 - `assets/js/home-intro.js` inicia la reproducción en el primer scroll; sin JS se queda el póster.
 - `poster` obligatorio para el primer frame y para navegadores sin reproducción.
 - Sin JS: el vídeo se queda estático, sin cortinas ni logo animado.
@@ -100,6 +103,9 @@
 - La web actual tiene 552 medios; muchos pertenecen a páginas de cliente que se eliminan.
 - Antes de borrar: backup completo y auditoría de uso en posts.
 - Conservar: imágenes de los 93 posts, logos, favicon, imágenes de proyectos y assets del tema.
+- IDs fijos actuales: favicon `6693`, póster `6694`, contraste claro `6695`, contraste oscuro `6696`, wordmark claro `6697`, wordmark azul `6698`, monograma `6699` y vídeo `6700`.
+- En local esos IDs no existen: `sj_media()` y `sj_media_url()` caen automáticamente a `assets/`. No hace falta definir nada en `wp-config.php`.
+- Si el adjunto existe pero su archivo no es legible, también se usa el respaldo de `assets/` para no servir una imagen rota.
 - Eliminar: imágenes de las 16 fichas de cliente y 3 portfolio que no se usen en posts.
 - Regenerar miniaturas después de la limpieza.
 - No borrar medios sin backup y sin revisar `wp media` o un plugin de medios no utilizados.

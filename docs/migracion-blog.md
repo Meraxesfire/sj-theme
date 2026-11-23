@@ -4,6 +4,8 @@
 
 Conservar los 93 posts, sus imágenes, las 15 categorías, el autor y los metadatos SEO de Yoast. No se migran las 27 páginas ni las fichas de cliente. La web nueva se construye desde cero y solo hereda el blog.
 
+> Decisión del usuario (23/11/2026): no se usa ningún plugin de migración. Producción se monta a mano: base de datos exportada/importada con phpMyAdmin y archivos subidos por FTP/FileZilla, incluyendo todo `wp-content/themes/sj-theme/` y `wp-content/uploads/`. Yoast y WP Mail SMTP siguen siendo plugins obligatorios.
+
 ## Qué se conserva
 
 - 93 entradas con su URL `/YYYY/MM/DD/slug/`.
@@ -22,9 +24,20 @@ Conservar los 93 posts, sus imágenes, las 15 categorías, el autor y los metada
 - Comentarios, etiquetas y archivos de autor.
 - Datos de clientes en páginas públicas.
 
-## Método recomendado: clonar y limpiar con All-in-One WP Migration
+## Método manual (aplicable)
 
-Este método conserva la base de datos completa (posts, medios, categorías, autor y metadatos Yoast) y después se limpia lo que no se necesita. Es el más seguro para no perder SEO.
+1. Descarga un backup completo de la web actual: archivos y base de datos SQL.
+2. Exporta la SQL desde phpMyAdmin, sin comprimir, y anota el prefijo de tablas.
+3. Crea la base de datos y el usuario en cdmon e importa la SQL desde phpMyAdmin.
+4. Sube por FTP `wp-content/uploads/` completo desde la web actual. Los IDs de medios del tema dependen de esos archivos y de la base importada.
+5. Sube por FTP la carpeta **completa** `wp-content/themes/sj-theme/`: `assets/`, `inc/`, `template-parts/`, `languages/`, `style.css`, `functions.php`, `theme.json` y todas las plantillas PHP. No subas solo los archivos cambiados.
+6. Configura `wp-config.php` en producción con los datos de la base de cdmon. Es un archivo de WordPress, no del tema; no hace falta añadir ninguna constante para los medios.
+7. Activa `sj-theme`, ajusta enlaces permanentes, menús, páginas, lectura, Yoast, SMTP, redirecciones y `blog_public=1` según `docs/deploy.md`.
+8. Comprueba que las ocho imágenes/vídeo fijos cargan desde `/wp-content/uploads/` y que, si algún ID falta, el tema cae al respaldo de `assets/`.
+
+## Método histórico con All-in-One WP Migration (referencia, no aplicable)
+
+Este método conserva la base de datos completa (posts, medios, categorías, autor y metadatos Yoast) y después se limpia lo que no se necesita. Queda documentado como referencia, pero el usuario decidió hacer la migración a mano.
 
 ### Requisitos
 
@@ -171,13 +184,13 @@ Si algo falla, restaura el WordPress nuevo y repite la importación. No limpies 
 1. En la web actual: **Herramientas → Exportar → Entradas**.
 2. Descarga el XML.
 3. En el WordPress nuevo: **Herramientas → Importar → WordPress**.
-4. Instala el importador si lo pide.
+4. Instala el importador de WordPress si el entorno lo pide.
 5. Sube el XML.
 6. Asigna el autor.
 7. Marca la opción de descargar e importar archivos adjuntos.
 8. Importa.
 9. Revisa posts, imágenes y categorías.
-10. Revisa los metadatos Yoast: este método puede perderlos; vuelve a introducirlos o usa un plugin de migración de meta.
+10. Revisa los metadatos Yoast: este método puede perderlos; vuelve a introducirlos manualmente.
 
 Limitaciones:
 
@@ -188,7 +201,7 @@ Limitaciones:
 
 ## Rollback
 
-- Guarda el `.wpress` original y el backup de la web actual.
+- Guarda el backup SQL original y una copia de `wp-content/`, además del backup de la web actual.
 - Antes de limpiar, guarda un backup del WordPress nuevo ya importado.
 - Si algo falla, restaura el backup del WordPress nuevo y repite desde el paso 4.
 - No borres el backup antiguo hasta 30 días después del lanzamiento.
@@ -196,7 +209,7 @@ Limitaciones:
 ## Notas para cdmon
 
 - El agente no tiene acceso al hosting; el usuario sube el tema y los archivos por FTP/FileZilla.
-- Si el hosting limita la subida, usa FTP para el `.wpress` o el importador por URL.
+- Si el hosting limita la subida, usa FTP para los archivos y phpMyAdmin para el SQL.
 - Verifica `upload_max_filesize`, `post_max_size`, `memory_limit` y `max_execution_time`.
 - Después de importar, revisa permisos de `wp-content/uploads`.
 - Si cdmon tiene caché de servidor, purga después de la migración.
@@ -204,7 +217,7 @@ Limitaciones:
 ## Checklist de migración
 
 - [ ] Backup de la web actual.
-- [ ] Exportación `.wpress`.
+- [ ] Exportación SQL y copia de `wp-content/`.
 - [ ] WordPress nuevo limpio.
 - [ ] Importación completada.
 - [ ] 93 posts, 15 categorías, 1 autor.

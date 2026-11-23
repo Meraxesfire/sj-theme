@@ -1,5 +1,7 @@
 # Proyectos — CPT, campos, rejilla y modal
 
+> **Estado:** especificación de Fase 4. Hoy no hay CPT, campos, rejilla ni modal implementados; los enlaces a `/proyectos/` son previsiones y no deben publicarse como funcionales hasta que se active la plantilla.
+
 ## Objetivo
 
 Mostrar los trabajos reales de SJProline sin crear páginas públicas por cliente. Cada proyecto es una ficha privada que se muestra en `/proyectos/` como una rejilla de imágenes/botones; al pulsar, se abre un modal con la información y los resultados.

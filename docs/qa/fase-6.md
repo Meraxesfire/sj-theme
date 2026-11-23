@@ -19,11 +19,11 @@
 
 ## Listado
 
-- [ ] `home.php`/`index.php` muestra imagen, categoría, fecha, título, extracto y enlace.
-- [ ] Paginación accesible.
-- [ ] Estado vacío si no hay posts.
-- [ ] El listado no rompe con posts sin imagen.
-- [ ] Enlace al post correcto.
+- [x] `index.php` muestra imagen, categoría, fecha, título, extracto y enlace.
+- [x] Paginación accesible.
+- [x] Estado vacío si no hay posts.
+- [x] El listado no rompe con posts sin imagen.
+- [x] Enlace al post correcto.
 
 ## Single
 
@@ -54,11 +54,13 @@
 
 ## SEO
 
-- [ ] Títulos y meta descriptions.
-- [ ] Canonical.
-- [ ] Open Graph.
-- [ ] Schema de artículo vía Yoast.
-- [ ] Sitemap incluye posts y categorías.
+- [x] Título SEO, meta description y frase clave de `/blog/` definidos en `docs/seo.md` y cargados en la página local ID `16`.
+- [x] Permalinks `/%year%/%monthnum%/%day%/%postname%/`.
+- [x] Redirecciones `/tag/*` y `/author/*` a `/blog/` implementadas en `inc/seo/redirects.php`.
+- [ ] Verificar en producción: `<title>`, meta description, canonical `/blog/` y Open Graph de Yoast sin duplicados del tema.
+- [ ] Verificar en producción que no se hereda el `noindex` local (`inc/seo/robots.php:31`).
+- [ ] Schema de artículo vía Yoast en entradas.
+- [ ] Sitemap incluye posts y categorías; revisar la exclusión por defecto de `page_for_posts` documentada en `docs/seo.md`.
 - [ ] Sin etiquetas ni autor en el sitemap.
 - [ ] Sin contenido duplicado.
 
@@ -88,6 +90,7 @@
 - Salida de axe.
 - JSON de Lighthouse.
 - Prueba de URLs de 10 posts.
+- 19/11/2026: `/blog/` responde 200, `h1` «Blog», tarjetas con URLs `/YYYY/MM/DD/slug/` y enlace del footer. `tests/e2e/blog.spec.js`: 4/4 superados.
 
 ## Firma
 

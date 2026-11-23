@@ -4,7 +4,7 @@ Manual operativo del tema clásico de SJProline. Describe cómo está construido
 
 ## 1. Qué es `sj-theme`
 
-Tema WordPress clásico, propio, sin constructor. Implementa la base del tema, la home, la navegación y los componentes ya construidos de la Fase 1; prevé las plantillas de proyectos, contacto, presupuesto, blog y legales para fases posteriores. No usa Divi, Elementor, WPBakery, ACF ni page builders. El contenido se edita con Gutenberg.
+Tema WordPress clásico, propio, sin constructor. Implementa la base del tema, la home, la navegación, Nosotros y Servicios; prevé las plantillas de proyectos, contacto, presupuesto, blog y legales para fases posteriores. No usa Divi, Elementor, WPBakery, ACF ni page builders. Las páginas públicas usan plantillas propias con el contenido en `template-parts/`; Gutenberg se usa para entradas.
 
 - Text domain: `sj-theme`.
 - Prefijo PHP: `sj_` para funciones, `SJ_` para constantes, `sj_` para hooks.
@@ -39,6 +39,8 @@ sj-theme/
 ├── index.php
 ├── front-page.php
 ├── page.php
+├── page-nosotros.php
+├── page-servicios.php
 ├── page-proyectos.php   # Prevista en Fase 4
 ├── page-contacto.php    # Prevista en fase posterior
 ├── page-presupuesto.php # Prevista en Fase 5
@@ -51,6 +53,8 @@ sj-theme/
 ├── footer.php
 ├── inc/
 │   ├── setup.php
+│   ├── media.php
+│   ├── servicios.php
 │   ├── assets.php
 │   ├── menus.php
 │   ├── template-tags.php
@@ -83,14 +87,22 @@ sj-theme/
 │   │   ├── posts.php
 │   │   └── cta.php
 │   ├── components/
+│   ├── servicios/
+│   │   ├── intro.php
+│   │   ├── cards.php
+│   │   └── cta.php
 │   ├── projects/
 │   └── forms/
 ├── assets/
 │   ├── css/
 │   │   ├── home.css
+│   │   ├── nosotros.css
+│   │   ├── servicios.css
 │   │   └── …
 │   ├── js/
 │   │   ├── home-intro.js
+│   │   ├── nosotros.js
+│   │   ├── servicios.js
 │   │   └── …
 │   ├── video/
 │   │   └── hero-sjproline.mp4
@@ -175,12 +187,12 @@ En portada, la intro ocupa dos viewports: el primero muestra la cortinilla y el 
 - El botón «Pide presupuesto» se convierte en una píldora azul de 44 × 44 px con un icono SVG de documento y una sombra sutil (`--sj-shadow-float`). El texto sigue en el DOM como nombre accesible; visualmente está oculto.
 - La barra sigue transparente. La detección de contraste por zonas continúa activa, así que el logo y los iconos cambian entre claro y oscuro según la sección bajo la cabecera.
 - Al volver arriba se retira `is-condensed` y regresan la navegación completa y el mismo contraste por zonas.
-- En el resto de páginas no hay intro, así que el compacto solo depende del ancho (≤1024 px). En móvil la cabecera nace compacta.
+- En el resto de páginas no hay intro: el estado compacto se decide con `data-header-collapse` de la plantilla (Nosotros `1`, genéricas/legales `0,25`) y con el ancho (≤1024 px). En móvil la cabecera nace compacta.
 
 **Cómo se consigue, por capas:**
 
-1. `header.php` mantiene una sola cabecera; no hay centinela ni marcado extra. La referencia es el bloque `[data-intro]` de `template-parts/home/intro.php`, que mide `220vh` (o `100svh` con movimiento reducido).
-2. `assets/js/header.js` observa ese bloque con `IntersectionObserver`. Cuando su borde inferior sube por encima del viewport, escribe la clase `is-condensed` en `.sj-header`. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
+1. `header.php` mantiene una sola cabecera; no hay centinela ni marcado extra. En portada, la referencia es el bloque `[data-intro]` de `template-parts/home/intro.php`, que mide `220vh` (o `100svh` con movimiento reducido). En el resto de plantillas, `page-nosotros.php`, `page-servicios.php` y `page-generica.php` declaran `data-header-collapse` con el número de viewports.
+2. `assets/js/header.js` observa `[data-intro]` con `IntersectionObserver` en la portada y lee `data-header-collapse` en el resto. Cuando el borde inferior del bloque equivalente sube por encima del viewport, escribe la clase `is-condensed` en `.sj-header`. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
 3. `assets/css/header.css` lee esa única clase y aplica las reglas de `.sj-header.is-condensed ...`. El azul del CTA viene de `.sj-btn--primary` en `components.css`; la sombra, de `--sj-shadow-float` en `base.css`.
 
 **Qué implica en WordPress al subir el tema:**
@@ -242,9 +254,9 @@ subirlos de nuevo; **no** se hacen desde el editor de menús:
 | Transparencia de la cabecera | `assets/css/header.css`: `.sj-js .sj-header__inner`; `.sj-header__inner` conserva el fondo de respaldo sin JS y hay una excepción para colores forzados. |
 | Aspecto del panel y enlaces móviles | `assets/css/header.css`: `.sj-mobile` y `.sj-mobile a`. |
 | Tamaño del logo de cabecera | `assets/css/header.css`: `.sj-brand img`, propiedad `height`. |
-| Dos imágenes del logo y su marcado | `inc/template-tags.php`, función `sj_site_logo()`, y archivos en `assets/img/`; ver sección 7. |
+| Dos imágenes del logo y su marcado | `inc/template-tags.php`, función `sj_site_logo()`, e IDs 6695/6696 de `inc/media.php`; ver sección 7. |
 | Detección de fondo y apertura del menú móvil | `assets/js/header.js`; aplica `is-light` según una muestra por zona, no por píxel. |
-| Umbral del estado compacto | `template-parts/home/intro.php` (`[data-intro]`) y `assets/js/header.js` (`IntersectionObserver` y `matchMedia`). El disparo es el final de la intro; cambiar la altura de `.sj-intro--active` en `home.css` cambia el momento del cambio. |
+| Umbral del estado compacto | `[data-intro]` en `template-parts/home/intro.php` y `data-header-collapse` en `page-nosotros.php`/`page-servicios.php`/`page-generica.php`; `assets/js/header.js` usa `IntersectionObserver` y `matchMedia`. El disparo es el final de la intro o el viewport declarado por la plantilla; cambiar la altura de `.sj-intro--active` en `home.css` cambia el momento en portada. |
 | Reglas del menú hamburguesa y del CTA flotante | `assets/css/header.css`, bloque `.sj-header.is-condensed ...`. |
 | Icono del CTA y sombra | SVG inline en `header.php` y `--sj-shadow-float` en `assets/css/base.css`. |
 | Estructura de cabecera, CTA y panel móvil | `header.php`. |
@@ -258,19 +270,23 @@ sobre vídeo, imágenes o fondos mixtos.
 
 ## 7. Logo, favicon y medios de marca
 
-| Uso | Archivo |
-|---|---|
-| Cabecera sobre oscuro | `logo-contraste-claro.png` |
-| Cabecera sobre claro | `logo-contraste-oscuro.png` |
-| Intro y otros fondos oscuros | `logo-sjproline-dark.png` |
-| Otros fondos claros | `logo-sjproline-light.png` |
-| Monograma | `monogram-sj.png` |
-| Favicon | `favicon-sjproline.png` |
+| Uso | ID | Respaldo en `assets/img/` |
+|---|---:|---|
+| Cabecera sobre oscuro | 6695 | `logo-contraste-claro.png` |
+| Cabecera sobre claro | 6696 | `logo-contraste-oscuro.png` |
+| Intro y otros fondos oscuros | 6697 | `logo-sjproline-dark.png` |
+| Otros fondos claros | 6698 | `logo-sjproline-light.png` |
+| Monograma | 6699 | `monogram-sj.png` |
+| Favicon | 6693 | `favicon-sjproline.png` |
+| Vídeo de la intro | 6700 | `../video/hero-sjproline.mp4` |
+| Póster de la intro | 6694 | `hero-sjproline-poster.webp` |
 
-- La cabecera usa las dos imágenes fijas en `assets/img/` y las alterna según el fondo detectado. El logo personalizado de WordPress no cambia estas imágenes.
+- `inc/media.php` guarda el mapa de IDs. `sj_media()` y `sj_media_url()` usan el adjunto y caen al respaldo de `assets/` si el ID no existe en esa instalación o su archivo no es legible.
+- La cabecera usa los IDs 6695 y 6696 y los alterna según el fondo detectado. El logo personalizado de WordPress no cambia estas imágenes.
 - No deformar, rotar, recolorear ni añadir sombras.
 - Espacio de respeto: mínimo la altura de la «S».
-- El favicon se sube en **Apariencia → Personalizar → Identidad del sitio**. Mientras no haya icono de sitio, el tema usa `assets/img/favicon-sjproline.png` como fallback.
+- El favicon se sube en **Apariencia → Personalizar → Identidad del sitio**. Mientras no haya icono de sitio, el tema usa el ID 6693 o su respaldo.
+- Para cambiar un medio fijo, sube el archivo nuevo a la Biblioteca y actualiza su ID en `sj_imagenes()`; no hace falta tocar las plantillas. Si el ID deja de existir o su archivo deja de ser legible, el tema sigue mostrando el archivo de respaldo.
 
 ## 8. Tipografía y tokens
 
@@ -305,8 +321,8 @@ sobre vídeo, imágenes o fondos mixtos.
 | Ruta | Plantilla |
 |---|---|
 | `/` | `front-page.php` |
-| `/nosotros/` | `page.php` |
-| `/servicios/` | `page.php` |
+| `/nosotros/` | `page-nosotros.php` |
+| `/servicios/` | `page-servicios.php` |
 | `/proyectos/` | `page.php` hasta Fase 4; `page-proyectos.php` prevista |
 | `/blog/` | `index.php` (no existe `home.php`) |
 | `/contacto/` | `page.php` hasta nueva plantilla; `page-contacto.php` prevista |
@@ -372,11 +388,11 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 - Viewport principal con la animación de cortina y el vídeo de marca debajo.
 - La frase «conecta con tus clientes» del título lleva fondo azul y texto tinta; se ajusta en `.sj-intro__title-highlight` de `assets/css/home.css`.
-- 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Tecnología.
+- 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Consultoría. Las anclas son `#diseno-web` y `#consultoria`; `#tecnologia` queda eliminado.
 - La home no carga el bloque de proyectos destacados; la plantilla `template-parts/home/projects.php` se conserva.
 - Proceso en 4 pasos sobre fondo hueso, con texto oscuro y acentos azules.
 - Prueba social con fondo hueso, texto tinta y acento azul profundo; solo datos reales.
-- Últimos 3 posts.
+- Blog solo se enlaza desde el footer: la home no carga `template-parts/home/posts.php` y el menú principal no incluye `/blog/`.
 - CTA final.
 - SEO on-page y schema Organization/WebSite vía Yoast.
 
@@ -388,8 +404,8 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 - `front-page.php` carga `template-parts/home/intro.php` antes del resto de secciones.
 - La escena mide `220vh`; dentro, un escenario `sticky` de `100svh` contiene dos cortinas, el logo SVG partido y la capa inferior con el vídeo. Son dos viewports: primero la cortinilla y después el vídeo. La cabecera se compacta al terminar la escena de `220vh`, no al cruzar el primer `100svh`.
-- La capa inferior es el vídeo `assets/video/hero-sjproline.mp4`, a pantalla completa con `object-fit: cover`. El `h1` visible contiene el logo corporativo y «La línea que te conecta con tus clientes», con «línea» contorneada en azul cuando el navegador lo permite.
-- El vídeo se reproduce en bucle, silenciado y con `playsinline`; no tiene controles. `home-intro.js` lo arranca en el primer scroll con `preload="none"`. El póster `assets/img/hero-sjproline-poster.webp` es el respaldo.
+- La capa inferior es el vídeo del ID 6700 (respaldo `assets/video/hero-sjproline.mp4`), a pantalla completa con `object-fit: cover`. El `h1` visible contiene el logo corporativo y «La línea que te conecta con tus clientes», con «línea» contorneada en azul cuando el navegador lo permite.
+- El vídeo se reproduce en bucle, silenciado y con `playsinline`; no tiene controles. `home-intro.js` lo arranca en el primer scroll con `preload="none"`. El póster del ID 6694 (respaldo `assets/img/hero-sjproline-poster.webp`) es el respaldo.
 - El vídeo se oscurece con `filter: brightness(0.25)` en `.sj-intro__video`; un valor mayor lo aclara. El filtro no se aplica al fondo de respaldo cuando el vídeo está oculto, por ejemplo con movimiento reducido. El antiguo velo `::after` está comentado.
 - Al pasar el cursor sobre el texto, una línea azul translúcida con punto y brillo cruza por detrás las letras. La animación no se activa con movimiento reducido ni en dispositivos sin hover.
 - Secuencia de scroll:
@@ -407,35 +423,41 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 ### Cómo editar la intro y los servicios de la home
 
 - El texto del título se modifica en `template-parts/home/intro.php`, dentro del `h1`. Sus fragmentos usan `esc_html_e()`; el `<span class="sj-intro__title-outline">` identifica la palabra contorneada.
-- El tamaño del título se ajusta en `.sj-intro__title`, en `assets/css/home.css`. Hay una regla para pantallas de hasta 1600 px y otra dentro de `@media (width <= 640px)` que reduce el tamaño y ajusta el espaciado para móvil. Esa misma sección ajusta el interlineado y el espaciado de los títulos de la home. En `.sj-intro__title-logo`, `width: min(440px, 75%, 48svh)` controla el tamaño según el espacio disponible y el segundo valor de `margin` la separación del borde derecho.
+- El tamaño del título se ajusta en `.sj-intro__title`, en `assets/css/home.css`. Hay una regla para pantallas de hasta 1600 px y otra dentro de `@media (width <= 640px)` que reduce el tamaño y ajusta el espaciado para móvil; por debajo de 360 px, `clamp(22px, 11vw, 35px)` evita que «con tus clientes» se parta. Esa misma sección ajusta el interlineado y el espaciado de los títulos de la home. En `.sj-intro__title-logo`, `width: min(440px, 75%, 48svh)` controla el tamaño según el espacio disponible y el segundo valor de `margin` la separación del borde derecho.
 - La transparencia de la navegación se ajusta en `.sj-js .sj-header__inner`, en `assets/css/header.css`. `assets/js/header.js` detecta el fondo por zonas; sobre imágenes usa texto claro, sin garantizar legibilidad en todos los casos.
-- El logo de la intro usa el archivo fijo `assets/img/logo-sjproline-dark.png` del tema, independiente de las dos variantes de la cabecera y del logo personalizado de WordPress.
+- El logo de la intro usa el ID 6697 (respaldo `assets/img/logo-sjproline-dark.png`), independiente de las dos variantes de la cabecera y del logo personalizado de WordPress.
 - El tamaño del logo, el oscurecimiento y los efectos están en `assets/css/home.css`; la apertura por scroll y el arranque del vídeo están en `assets/js/home-intro.js`.
-- Los títulos, descripciones y anclas de las ocho tarjetas de la home se modifican en el array de `template-parts/home/services.php`. No se editan desde Gutenberg.
+- Los títulos, descripciones, entregables y anclas de las ocho tarjetas de la home y de la página `/servicios/` se modifican en `inc/servicios.php`. No se editan desde Gutenberg.
 - Los cuatro pasos se editan en `template-parts/home/process.php` y sus bandas verticales a ancho completo y colores en `assets/css/home.css`. `assets/js/home-process.js` dibuja el recorrido SVG y sincroniza el punto con el scroll: cuando llega al borde inferior de cada banda, la clase `is-crossed` invierte sus colores, y al retroceder se elimina. Se recalcula al cambiar el tamaño. Sin JS o con movimiento reducido se muestra la lista clara y estática.
 - La línea continúa desde el último paso hacia confianza: la altura del espacio se ajusta en `.sj-process__bridge`, y la altura del giro y la longitud horizontal en `.sj-process__bridge-line`, en `assets/css/home.css`. Se han añadido 16 px tanto al final del proceso como al espacio superior de `.sj-process + .sj-proof`. El `height` del giro lo centra entre «Medimos» y «Confianza», teniendo en cuenta ese espacio superior; si lo cambias, ajusta también el cálculo. El punto y el dibujo se sincronizan con el scroll en `assets/js/home-process.js`; sin JS o con movimiento reducido, la conexión permanece visible y quieta. Para trasladar este cambio, sube también `template-parts/home/process.php`.
 - La frase «Una línea de proceso» del título se resalta con `.sj-process__heading-highlight`, que comparte los colores de selección con la intro y confianza en `assets/css/home.css`.
 - El texto del CTA final se edita en `template-parts/home/cta.php`; su frase resaltada usa fondo blanco y texto tinta en `.sj-home-cta__highlight`, dentro de `assets/css/home.css`.
-- El CTA usa `assets/img/monogram-sj.png` como monograma decorativo transparente. Su tamaño y disposición se ajustan en `.sj-home-cta__monogram-area` y `.sj-home-cta__inner` de `assets/css/home.css`. El filtro `brightness(0) invert(1)` de `.sj-home-cta__monogram` convierte en blanco tanto el símbolo como su contorno; al quitarlo se recuperan los colores originales del PNG. Se muestra a la derecha desde 768 px y debajo en móvil. Cambiar el favicon en WordPress no sustituye esta imagen fija; para cambiarla, edita `template-parts/home/cta.php`.
+- El CTA usa el ID 6699 (respaldo `assets/img/monogram-sj.png`) como monograma decorativo transparente. Su tamaño y disposición se ajustan en `.sj-home-cta__monogram-area` y `.sj-home-cta__inner` de `assets/css/home.css`. El filtro `brightness(0) invert(1)` de `.sj-home-cta__monogram` convierte en blanco tanto el símbolo como su contorno; al quitarlo se recuperan los colores originales del PNG. Se muestra a la derecha desde 768 px y debajo en móvil. Cambiar el favicon en WordPress no sustituye esta imagen; para cambiarla, actualiza el ID en `inc/media.php`.
 - Con JavaScript, el monograma sigue al cursor dentro de su área y se inclina en perspectiva; vuelve a su posición al salir. En `assets/js/home-cta.js`, los multiplicadores `24` y `18` controlan el desplazamiento máximo en píxeles y el giro máximo en grados; la duración de vuelta y seguimiento es de 180 ms y se ajusta con `transition` en `.sj-home-cta__monogram`, en `assets/css/home.css`. Sin JavaScript se conserva la elevación y giro anteriores al pasar el cursor. No se anima en dispositivos sin hover ni con movimiento reducido. Para trasladar este efecto a otra instalación, sube también el archivo JS y `inc/assets.php`, que lo carga en la portada.
 - El año del aviso del pie no se escribe manualmente: `footer.php` lo genera con la zona horaria de WordPress, configurada en **Ajustes → Generales**. `assets/js/footer.js` lo actualiza al cargar y mientras la página permanece abierta, usando el reloj del dispositivo y esa misma zona; sin JavaScript se mantiene el año calculado por WordPress. Para trasladarlo, sube `footer.php`, `assets/js/footer.js` e `inc/assets.php`.
 - En todas las páginas, al hacer clic con el ratón aparece un pulso breve de dos anillos; no cambia el cursor ni bloquea los controles. Se genera en `assets/js/click-pulse.js` y sus colores, tamaño y animación se ajustan en `.sj-click-pulse` y `@keyframes sj-click-pulse` de `assets/css/utilities.css`: `width` y `height` fijan el tamaño, y `600ms` la duración. El azul usa `--sj-color-blue` y el anillo interior es blanco. Sin JavaScript, con movimiento reducido o al tocar la pantalla no aparece. Para trasladarlo, sube ambos archivos e `inc/assets.php`.
 - Los nombres y textos de la prueba social se editan en `template-parts/home/proof.php`; el fondo, los colores y los separadores se ajustan en `.sj-proof` y `.sj-proof__list` de `assets/css/home.css`.
 - El fragmento resaltado del título usa `.sj-proof__title-highlight`, compartiendo los colores de selección con el título de la intro en `assets/css/home.css`.
-- El texto del botón «Ver más» se anima al pasar el cursor o enfocarlo con teclado; el tiempo y el recorrido se ajustan en `.sj-proof__button-text` y `@keyframes sj-proof-text-roll` de `assets/css/home.css`. Con movimiento reducido permanece estático.
-- Las tarjetas no tienen numeración: usan fondo azul, texto tinta, una línea hueso translúcida con punto detrás del título y un halo circular detrás de la flecha al pasar el cursor o enfocar el enlace. El foco es visible y la animación de la línea se desactiva con movimiento reducido. La página `/servicios/` es independiente de este bloque de la home.
+- «Ver más» es un `<a>` con UTM situado en `.sj-proof__actions`, dentro de `.sj-section-head` y antes de la lista: así queda junto al texto y visible en el bloque de la sección. No debe volver a ponerse como `<button>` hijo de `<ul>`. Su color por defecto es tinta sobre azul para cumplir contraste; el tiempo y el recorrido de la animación se ajustan en `.sj-proof__button-text` y `@keyframes sj-proof-text-roll` de `assets/css/home.css`. Con movimiento reducido permanece estático.
+- Las tarjetas no tienen numeración: usan fondo azul, título en tinta y descripción en blanco puro sin placa de fondo, en texto grande normal de 24 px / 400 para mantener contraste AA, además de una línea hueso translúcida con punto detrás del título y un halo circular detrás de la flecha al pasar el cursor o enfocar el enlace. `grid-auto-rows: 1fr` iguala la altura de todas las tarjetas, `.sj-service__title` reserva dos líneas para mantener el eje Y de los títulos y `.sj-service__text` crece con `flex: 1` para que los CTAs de cada fila compartan eje Y sin reservar un número fijo de líneas. El halo mide 18 px, usa `blur(2px)`, opacidad final 0,6 y una transición de 1,5 s con 0,1 s de retardo. El foco es visible y la animación de la línea se desactiva con movimiento reducido. La página `/servicios/` comparte estos textos con este bloque de la home mediante `inc/servicios.php`.
 
 ## 12. Nosotros y Servicios
 
 ### Nosotros
 
-- Hero, historia, valores, equipo, proceso y CTA.
-- Sin cifras inventadas.
-- Enlaces a servicios y proyectos.
+- Hero, enfoque, misión, servicios, proceso y CTA; sin bloque de equipo.
+- El hero reduce el `h1`, dibuja su línea de fondo en 2,6 s desde `transform-origin: top center` y al hover del acento «ideas, marca y tecnología.» aplica solo contorno azul e interior transparente; el `::before` de `assets/css/nosotros.css` es un `width: 3px` con `background` azul y `border-left: 0`, así que no se ve ningún recuadro, y los listeners `is-accent-hover` se retiraron de `assets/js/nosotros.js`.
+- El `#enfoque` invierte el contraste, apila las keywords en el centro vertical y mantiene una pausa antes del siguiente bloque. Cierra con el ID 6699 (respaldo `monogram-sj.png`) bajo «innovadoras», teñido con `filter: brightness(0)`, hasta 320 px, centrado con el bloque final de keywords mediante `--sj-logo-y`, que `measureLead()` calcula en `assets/js/nosotros.js`, y desplazado solo un 25 % a la izquierda; se ajusta en `.sj-nosotros__lead-cluster` de `assets/css/nosotros.css`. Dos reglas horizontales `.sj-nosotros__lead-rule` de 2 px en `--sj-color-blue-deep` enmarcan las keywords por encima y por debajo, comparten eje X, ancho y grosor, terminan en un nodo circular `.sj-nosotros__lead-rule::after` de 8 px del mismo color, crecen con `scaleX` desde la izquierda y comparten opacidad con el monograma. El párrafo de misión queda separado de la animación por el `gap` de `.sj-nosotros__mission-grid` (24–40 px). Sin iconos SVG en el cierre. El rail lateral se oculta por completo a ≤760 px, enlaza primero a «Enfoque» y coloca cinco marcadores `.sj-nosotros__rail-node` sobre la línea en `0/25/50/75/100 %`, nunca junto a los títulos; `.sj-nosotros__rail-line` mide `min(58vh, 520px)` y el nodo inicial deja Enfoque visible con la misma separación que los demás. Se retiró `.sj-nosotros__rail-dot`; `updateRail()` de `assets/js/nosotros.js` parte de `{ top: 0, fraction: 0 }` e interpola entre `section.offsetTop` y esos nodos para que el relleno pare exactamente al pulsar cada bloque, mientras `updateActiveRail()` arranca con `activeHref = null` para no iluminar Enfoque en el hero, ignora el nodo sin `data-rail-node` y limpia el estado al volver arriba. La cabecera muestra `logo-contraste-oscuro.png` sobre `#enfoque` y `#disciplinas` porque el punto de muestreo de contraste se sitúa a 120 px, fuera del rail.
+- La misión centra su composición, deja el eyebrow a la izquierda y sitúa `.sj-nosotros__quote-copy` antes del botón, visible desde el inicio y con `sj-nosotros__morph-wrap` agrupando botón y pista para conservar la alineación. Muestra `.sj-nosotros__morph-hint` como microcopia mono en hueso al 72 %, dentro del envoltorio pero fuera del botón y con `aria-hidden`: «Pasa el cursor» con hover y «Toca para revelar» sin hover. `dismissHint()` añade `has-interacted` en el primer hover, foco o clic y la pista se desvanece. El filtro líquido sigue en bucle durante 2,8 s sobre la frase inicial; `revealDelay` en `assets/js/nosotros.js` vale `1000` y la revelación de «realidades» en minúsculas llega 1 s después; `revealText()` añade `is-revealed` tanto al botón como a `.sj-nosotros__mission-grid`, así que el párrafo superior pasa a hueso y opacidad `1`. Debajo, `.sj-nosotros__stats-path` dibuja un SVG `pathLength="1"` y escalona cuatro nodos en cuanto el bloque entra en viewport —observador con `threshold: 0`—; el bloque no tiene divisor ni nota visible y conserva una etiqueta accesible de datos pendientes de validar.
+- Servicios usa un panel `--sj-color-blue` sobre blanco con tres trazos SVG sin nodos ni esferas en `.sj-nosotros__services-graphic`, revelados por `IntersectionObserver` con `is-visible`. El CTA blanco con flecha diagonal hacia `/servicios/` pasa a fondo tinta, texto hueso, kicker azul claro y flecha hueso al hover o foco, mientras el panel gana `is-cta-hover`. Ya no se usa el numeral `08`, la flecha circular, el bloque de disciplinas ni el enlace a proyectos desde esta página.
+- El grid del proceso se declara con `.sj-nosotros__proceso`: el título queda fijo a la izquierda, «Una dirección.» usa `.sj-nosotros__process-highlight` con fondo azul y texto tinta, y el paso activo usa fondo blanco con texto tinta. Se retiraron `.sj-nosotros__step-num` y los índices `01 —`, `02 —`, `03 —` de las etiquetas.
+- En el CTA final, `template-parts/nosotros/cta.php` mantiene los botones centrados en Y; `.sj-nosotros__cta .sj-btn--primary` invierte a fondo hueso y texto tinta al hover o foco, y `.sj-btn--ghost` pasa a fondo tinta, texto hueso y borde tinta.
+- Sin testimonios ni cifras presentadas como reales; las cifras visibles están marcadas como ejemplo.
 
 ### Servicios
 
-- Una página con 8 bloques y anclas:
+- Tres bloques visuales: `template-parts/servicios/intro.php` con el único `h1`, `template-parts/servicios/cards.php` con los 8 cuadros y su modal y `template-parts/servicios/cta.php`.
+- Anclas de servicio:
   - `#marketing-digital`
   - `#branding`
   - `#social-media`
@@ -443,10 +465,13 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
   - `#seo`
   - `#sem`
   - `#diseno-web`
-  - `#tecnologia`
-- Cada bloque: título, descripción, entregables y CTA.
-- Enlaces desde home y footer.
-- SEO on-page por servicio.
+  - `#consultoria`
+- Cada cuadro muestra el título; «Saber más» abre un `<dialog>` con descripción, tres entregables y CTA a `/presupuesto/`. Sin JS el detalle queda visible en el cuadro.
+- `inc/servicios.php` es la fuente única de títulos, descripciones, entregables, slugs y posiciones de capa; la home y la página de Servicios leen la misma lista.
+- `assets/css/servicios.css` y `assets/js/servicios.js` se encolan solo en `/servicios/`. Los cuadros usan posiciones y capas irregulares; hover, foco y hash los traen al frente y el modal se cierra con botón, fondo y ESC. A ≤980 px pasan a rejilla; sin JS los ocho servicios y su detalle quedan visibles y con movimiento reducido no hay transiciones.
+- Rail lateral con tres nodos y sin índices (Inicio, Servicios y Contacto) y estado activo por sección visible.
+- Enlaces desde las tarjetas de la home y desde el footer. Blog solo se enlaza desde el footer.
+- SEO on-page por servicio pendiente de Yoast en producción.
 
 ## 13. Proyectos: CPT, campos y admin
 
@@ -536,7 +561,7 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 ## 16. Blog, categorías y búsqueda
 
-- `home.php`/`index.php`: listado con imagen, categoría, fecha, título, extracto y enlace.
+- `index.php`: listado con imagen, categoría, fecha, título, extracto y enlace.
 - Paginación accesible.
 - `single.php`: título, meta, imagen, contenido, categorías, relacionados y CTA.
 - `category.php`: título y descripción.
@@ -544,6 +569,26 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 - Sin comentarios, etiquetas ni autor.
 - URLs de posts conservadas.
 - Plantilla editorial neutra hasta decisión posterior.
+
+### Publicación automática en `/blog/`
+
+- `/blog/` es la página de entradas (`page_for_posts`), no una página de contenido. En local es la ID `16`; en producción hay que crear una página con slug `blog` y asignarla en **Ajustes → Lectura → La página de entradas debe ser**.
+- No existe `home.php`: WordPress resuelve `/blog/` con `index.php`.
+- `index.php` usa el Loop principal (`have_posts()` / `the_post()`), sin consultas propias. Por eso, al publicar una entrada en **Entradas → Añadir nueva** con estado **Publicar**, aparece automáticamente en `/blog/`, ordenada por fecha y con paginación.
+- No aparecen borradores, entradas programadas ni privadas. Tampoco aparece nada si se pega contenido manualmente en la página Blog: esa página no muestra su contenido propio.
+- Cada tarjeta enlaza con `the_permalink()` a `/YYYY/MM/DD/slug/` (`template-parts/components/card-post.php`).
+
+### Qué debe tener en cuenta quien escribe
+
+- No borrar la página **Blog** ni cambiar su slug.
+- No pegar entradas en la página Blog ni en la home; el listado se genera solo.
+- Crear la entrada desde **Entradas → Añadir nueva** y elegir una de las 15 categorías existentes.
+- No crear etiquetas, no activar comentarios y no publicar bajo el archivo de autor.
+- Añadir imagen destacada y extracto de 1–2 frases.
+- En entradas migradas, no cambiar el slug ni la fecha salvo error documentado.
+- Revisar Yoast antes de publicar; ver §17.
+- Si el enlace del footer desaparece, avisar a desarrollo; debe apuntar a `/blog/`.
+- El paso a paso editorial está en `docs/guia-editor.md`, secciones «Entradas del blog» y «Portada `/blog/`».
 
 ## 17. SEO, redirecciones y robots
 
@@ -601,6 +646,22 @@ En producción:
   `noindex` de la configuración de local.
 - Verificar en el HTML publicado: un solo `<title>`, un canonical absoluto, una
   meta description y un `robots` sin `noindex`.
+
+#### Caso `/blog/`
+
+- La página **Blog** debe quedar indexable: sin `noindex`, con canonical
+  automático `/blog/` y sin metadatos duplicados por el tema.
+- Valores en Yoast: título `Blog — SJProline`, descripción `Ideas, criterio y
+  oficio sobre marketing digital, diseño y tecnología.` y frase clave
+  `blog de marketing digital`. En local ya están precargados como metadatos de
+  la página ID `16`; en producción hay que introducirlos en Yoast.
+- Yoast excluye por defecto la página asignada como `page_for_posts` del sitemap
+  de páginas; las entradas y categorías sí se incluyen. `/blog/` se indexa por
+  sus enlaces internos y su canonical. No forzar su inclusión salvo decisión
+  explícita y validación en GSC.
+- Tras publicar, comprobar en el HTML de `/blog/`: un `<title>`, una meta
+  description, canonical absoluto a `https://www.sjproline.com/blog/` y
+  `robots` sin `noindex`.
 
 ## 18. Accesibilidad
 

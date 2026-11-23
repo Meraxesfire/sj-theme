@@ -32,6 +32,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F0-14** Configurar `robots.txt` de desarrollo y `noindex` en local.
 - [x] **F0-15** Verificar 390, 768 y 1440; axe y Lighthouse base.
 - [x] **F0-16** Actualizar `docs/qa/fase-0.md` y cerrar la fase.
+- [x] **F0-17** Resolver los assets fijos desde IDs de la biblioteca con `inc/media.php` y fallback a `assets/`; corregir la ruta de `fonts.css` en el editor. Verificado el 23/11/2026: 77 pruebas de la selección afectada, 190 de la suite completa (146 superadas, 44 omitidas) y 8 archivos PHP con `php -l` en verde.
 
 ## Fase 1 — Home
 
@@ -41,75 +42,100 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F1-04** Implementar bloque de proyectos destacados (retirado de la home posteriormente en F1-20).
 - [x] **F1-05** Implementar proceso en 4 pasos.
 - [x] **F1-06** Implementar prueba social real.
-- [x] **F1-07** Implementar últimos 3 posts.
+- [x] **F1-07** Bloque de últimos posts retirado de la home; Blog solo se enlaza desde el footer y `posts.php` no se carga.
 - [x] **F1-08** Implementar CTA final con enlaces a `/presupuesto/` y `/contacto/`; el modal global queda para su fase.
 - [ ] **F1-09** Configurar SEO on-page y schema Organization/WebSite.
-- [ ] **F1-10** `pending` Ajustada la tipografía móvil de la home y comprobada la intro; pendientes revisión responsive completa, teclado, axe y Lighthouse.
+- [ ] **F1-10** Ajustada la tipografía móvil de la home; E2E responsive, teclado y axe superados el 19/11/2026. Pendiente Lighthouse y revisión visual final.
 - [ ] **F1-11** Actualizar `docs/qa/fase-1.md` y cerrar la fase.
 - [x] **F1-12** Implementar la intro animada de la home (cortina + logo partido) con el vídeo de marca debajo, póster de respaldo, `prefers-reduced-motion` y `h1` accesible.
-- [x] **F1-13** `completed` Restaurada la intro con el vídeo como capa inferior; apertura por scroll verificada.
-- [ ] **F1-14** `blocked` Contorno azul aplicado a «línea» y pruebas de la intro superadas; pendiente resolver los errores preexistentes de lint CSS y completar la QA de fase.
-- [ ] **F1-15** `blocked` Logo corporativo transparente aplicado al título y pruebas de la intro superadas; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-16** `blocked` Línea de conexión animada al pasar el cursor, con pruebas de intro y movimiento reducido superadas; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-17** `blocked` Línea translúcida con brillo situada detrás del texto; pruebas de intro superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-18** `blocked` Tarjetas azules sin numeración y línea de conexión aplicadas; pruebas de servicios y accesibilidad superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-19** `blocked` Línea y brillo de servicios ajustados a color hueso y pruebas superadas; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-20** `blocked` Proyectos retirados de la home y proceso en fondo hueso; pruebas específicas y axe superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-21** `blocked` Recorrido animado aplicado y probado en 390, 768 y 1440 px, sin JS y con movimiento reducido; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-22** `blocked` Proceso en bandas a ancho completo, con recorrido sincronizado y pruebas específicas superadas; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-23** `blocked` Inversión reversible de bandas implementada; pruebas de recorrido y axe en estados oscuros superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-24** `blocked` Halo circular hueso aplicado a las flechas y pruebas de servicios y axe superadas; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-25** `blocked` Halo reducido a 18 px y opacidad 0,6; pruebas específicas superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-26** `blocked` Halo difuminado con aparición suave y retardo; pruebas específicas superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-27** `blocked` Contorno azul aplicado a «conectar» y prueba específica superada; pendientes lint CSS y QA completa de fase.
-- [ ] **F1-28** `blocked` Relleno sustituido por línea de conexión al pasar el cursor; pruebas específicas superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-29** `blocked` Pista de apertura visible al cargar y al volver arriba; pruebas de intro y lint JS superados, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-30** `blocked` Destello azul en los títulos al completar cada banda; pruebas de proceso y lint JS superados, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-31** `blocked` Título ampliado a escala de viewport y línea recuperada sobre el texto; pruebas de intro y lint JS superados, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-32** `blocked` Logo ampliado y alineado a la derecha en la intro; pruebas de intro superadas, pendientes lint CSS y QA completa de fase.
-- [ ] **F1-33** `blocked` Logo ampliado y separado del margen derecho; prueba de geometría superada, pendientes fallo intermitente de la pista móvil, lint CSS y QA completa de fase.
-- [ ] **F1-34** `blocked` Contraste adaptado por zonas; la superficie translúcida se sustituyó en F1-35. Pendientes lint CSS global y QA completa de fase.
-- [ ] **F1-35** `blocked` Cabecera transparente y navegación con tipografía display; pruebas de cabecera, geometría y lint de archivos afectados superados. Pendientes contraste visual sobre vídeo y fondos mixtos, lint CSS global y QA completa de fase.
-- [ ] **F1-36** `blocked` Logo de cabecera ampliado y sin sombra; pruebas específicas y lint de su CSS superados. Pendientes revisión visual sobre fondos claros y QA completa de fase.
-- [ ] **F1-37** `blocked` Logos de contraste alternados según la zona, con pruebas en escritorio y móvil, sin JS y lint de archivos afectados superados. Pendientes revisión visual sobre fondos mixtos y QA completa de fase.
-- [ ] **F1-38** `blocked` Resaltado azul y texto tinta en «conecta con tus clientes»; pruebas de intro y lint JS superados. Pendientes lint CSS preexistente y QA completa de fase.
-- [ ] **F1-39** `blocked` Logo a la derecha del título ampliado; geometría verificada en nueve tamaños. Pendientes lint CSS preexistente y QA completa de fase.
-- [ ] **F1-40** `blocked` Presupuesto retirado del menú local y del respaldo; CTA conservado y pruebas de navegación superadas. Pendientes formulario y modal de Fase 5, QA completa y actualización manual de los menús de otros entornos.
-- [ ] **F1-41** `blocked` Cabecera con tamaño compacto uniforme desde el inicio, manteniendo contraste por zonas; pruebas de cabecera e intro y lint de archivos afectados superados. Sustituida por F1-57: ahora el tamaño cambia al terminar la intro de dos viewports. Pendiente QA completa de fase.
-- [ ] **F1-42** `blocked` Fondo de la portada y cortina unificados bajo la cabecera transparente; prueba en escritorio y móvil superada. Pendientes lint CSS preexistente, pista móvil intermitente y QA completa.
-- [ ] **F1-57** `blocked` Cabecera compacta al terminar la intro de dos viewports en portada: hamburguesa + CTA azul flotante con icono de documento y sombra, barra transparente con contraste por zonas y estado compartido con el compacto por ancho. Sin centinela: `IntersectionObserver` observa `[data-intro]`. `lint:css`, `lint:js`, `php -l`, `header-compact.spec.js` y `smoke.spec.js` superados; actualizadas las pruebas de smoke que asumían `is-light` al desplazarse. E2E completo: 90 superadas, 28 omitidas y 7 fallos estables preexistentes ajenos a la cabecera (más uno intermitente de la pista de intro que pasó al repetir); axe y Lighthouse siguen fuera de umbral por incidencias de la home. La tarea se numeró F1-57 porque F1-43 ya estaba asignada a la sección de confianza.
-- [ ] **F1-43** `blocked` Sección de confianza en fondo hueso, texto tinta y acento azul; pruebas responsive y axe superadas. Pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-44** `blocked` Animación de «Ver más» probada con hover, foco y movimiento reducido. Pendientes problemas existentes de contraste y estructura del botón, lint CSS y QA completa.
-- [ ] **F1-45** `blocked` Frase del título de confianza resaltada; pruebas de color, nombre accesible y responsive superadas. Pendientes incidencias de accesibilidad existentes del botón, lint CSS y QA completa.
-- [ ] **F1-46** `blocked` Resaltado de «Una línea de proceso» aplicado; pruebas de proceso en escritorio y móvil superadas. Pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-47** `blocked` Resaltado blanco aplicado al CTA; pruebas responsive y axe superadas. Pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-48** `blocked` Monograma del favicon añadido al CTA; pruebas responsive y axe superadas. Pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-49** `blocked` Monograma transparente del CTA con contorno y símbolo blancos; pruebas específicas y PHP superados. Pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-50** `blocked` Monograma del CTA con animación al pasar el cursor y movimiento reducido verificados; pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-51** `blocked` Interacción magnética del monograma con alternativa sin JavaScript y movimiento reducido verificados; pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-52** `blocked` Interacción magnética intensificada y año automático del pie con JavaScript y respaldo PHP verificados; pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-53** `blocked` Pulso decorativo al hacer clic, con pruebas de ratón, teclado, táctil, diálogo y movimiento reducido; pendiente QA completa y lint CSS global preexistente.
-- [ ] **F1-54** `blocked` Separación reducida y conexión proceso-confianza con scroll y alternativa estática verificadas; pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-55** `blocked` Línea centrada entre «Medimos» y «Confianza» y recorrido responsive verificados; pendientes lint CSS preexistente y QA completa.
-- [ ] **F1-56** `blocked` Añadidos 16 px a cada sección y verificados el centrado y el recorrido; pendientes lint CSS preexistente y QA completa.
+- [x] **F1-13** Restaurada la intro con el vídeo como capa inferior; apertura por scroll verificada.
+- [x] **F1-14** Contorno azul aplicado a «línea»; verificado en `intro.spec.js` y en el E2E completo del 19/11/2026.
+- [x] **F1-15** Logo corporativo transparente aplicado al título; geometría y accesibilidad verificadas en nueve tamaños.
+- [x] **F1-16** Línea de conexión animada al pasar el cursor, con pruebas de intro y movimiento reducido superadas.
+- [x] **F1-17** Línea translúcida con brillo situada detrás del texto; pruebas de intro superadas.
+- [x] **F1-18** Tarjetas azules sin numeración y línea de conexión aplicadas; pruebas de servicios y axe superadas.
+- [x] **F1-19** Línea y brillo de servicios ajustados a color hueso y pruebas superadas.
+- [x] **F1-20** Proyectos retirados de la home y proceso en fondo hueso; pruebas específicas y axe superadas.
+- [x] **F1-21** Recorrido animado aplicado y probado en 390, 768 y 1440 px, sin JS y con movimiento reducido.
+- [x] **F1-22** Proceso en bandas a ancho completo, con recorrido sincronizado y pruebas específicas superadas.
+- [x] **F1-23** Inversión reversible de bandas implementada; pruebas de recorrido y axe en estados oscuros superadas.
+- [x] **F1-24** Halo circular hueso aplicado a las flechas y pruebas de servicios y axe superadas.
+- [x] **F1-25** Halo reducido a 18 px y opacidad 0,6; pruebas específicas superadas.
+- [x] **F1-26** Halo difuminado con aparición suave y retardo; ajustado a `blur(2px)` y 1,5 s con retardo 0,1 s.
+- [x] **F1-27** Contorno azul aplicado a «conectar» y prueba específica superada.
+- [x] **F1-28** Relleno sustituido por línea de conexión al pasar el cursor; pruebas específicas superadas.
+- [x] **F1-29** Pista de apertura visible al cargar y al volver arriba; prueba estabilizada y superada en los nueve anchos.
+- [x] **F1-30** Destello azul en los títulos al completar cada banda; pruebas de proceso y lint JS superados.
+- [x] **F1-31** Título ampliado a escala de viewport y línea recuperada sobre el texto; pruebas de intro superadas.
+- [x] **F1-32** Logo ampliado y alineado a la derecha en la intro; pruebas de intro superadas.
+- [x] **F1-33** Logo ampliado y separado del margen derecho; geometría superada y fallo intermitente de la pista resuelto.
+- [x] **F1-34** Contraste adaptado por zonas; superficie translúcida sustituida en F1-35 y cabecera verificada por E2E.
+- [x] **F1-35** Cabecera transparente y navegación con tipografía display; pruebas de cabecera, geometría y lint superadas. La revisión visual final de fondos mixtos queda registrada en QA de fase.
+- [x] **F1-36** Logo de cabecera ampliado y sin sombra; pruebas específicas y lint superados.
+- [x] **F1-37** Logos de contraste alternados según la zona, con pruebas en escritorio y móvil y sin JS superadas.
+- [x] **F1-38** Resaltado azul y texto tinta en «conecta con tus clientes»; pruebas de intro superadas.
+- [x] **F1-39** Logo a la derecha del título ampliado; geometría verificada en nueve tamaños.
+- [x] **F1-40** Presupuesto retirado del menú local y del respaldo; CTA conservado y navegación verificada. El formulario/modal y los menús de otros entornos se gestionan en Fase 5 y despliegue.
+- [x] **F1-41** Cabecera compacta uniforme desde el inicio; sustituida por F1-57, que compacta al terminar la intro de dos viewports.
+- [x] **F1-57** Cabecera compacta al terminar la intro de dos viewports en portada: hamburguesa + CTA azul flotante con icono de documento y sombra, barra transparente con contraste por zonas y estado compartido con el compacto por ancho. Sin centinela: `IntersectionObserver` observa `[data-intro]`. Verificada en `header-compact.spec.js`, `smoke.spec.js` y E2E completo: 102 superadas y 30 omitidas el 19/11/2026. Numerada F1-57 porque F1-43 ya estaba asignada a la sección de confianza.
+- [x] **F1-43** Sección de confianza en fondo hueso, texto tinta y acento azul; pruebas responsive y axe superadas.
+- [x] **F1-44** Animación de «Ver más» probada con hover, foco y movimiento reducido; enlace accesible fuera de la lista y colocado junto al texto.
+- [x] **F1-45** Frase del título de confianza resaltada; pruebas de color, nombre accesible y responsive superadas.
+- [x] **F1-46** Resaltado de «Una línea de proceso» aplicado; pruebas de proceso en escritorio y móvil superadas.
+- [x] **F1-47** Resaltado blanco aplicado al CTA; pruebas responsive y axe superadas.
+- [x] **F1-48** Monograma del favicon añadido al CTA; pruebas responsive y axe superadas.
+- [x] **F1-49** Monograma transparente del CTA con contorno y símbolo blancos; pruebas específicas y PHP superados.
+- [x] **F1-50** Monograma del CTA con animación al pasar el cursor y movimiento reducido verificados.
+- [x] **F1-51** Interacción magnética del monograma con alternativa sin JavaScript y movimiento reducido verificados.
+- [x] **F1-52** Interacción magnética intensificada y año automático del pie con JavaScript y respaldo PHP verificados.
+- [x] **F1-53** Pulso decorativo al hacer clic, con pruebas de ratón, teclado, táctil, diálogo y movimiento reducido superadas.
+- [x] **F1-54** Separación reducida y conexión proceso-confianza con scroll y alternativa estática verificadas.
+- [x] **F1-55** Línea centrada entre «Medimos» y «Confianza» y recorrido responsive verificados.
+- [x] **F1-56** Añadidos 16 px a cada sección y verificados el centrado y el recorrido.
+- [x] **F1-58** Tarjetas de servicios con `grid-auto-rows: 1fr`, altura uniforme y títulos alineados en eje Y en 768, 1024, 1280 y 1440 px.
+- [x] **F1-59** Halo de flechas ajustado a 18 px, `blur(2px)` y transición de opacidad 1,5 s con retardo 0,1 s.
+- [x] **F1-60** «Ver más» convertido en enlace accesible, fuera de la lista, con contraste tinta sobre azul y colocado junto al texto de confianza.
+- [x] **F1-61** Tipografía de intro ajustada en 305–390 px; frase principal en una línea y geometría verificada en nueve tamaños.
+- [x] **F1-62** E2E completo en verde: 102 superadas y 30 omitidas; `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` superados el 19/11/2026.
+- [x] **F1-63** Subrayado de hover de la navegación en coral sobre fondo oscuro y coral profundo sobre fondo claro; colores forzados legibles. Verificado el 23/11/2026: prueba específica en verde, `lint:css`, `lint:js` y E2E completo con 192 pruebas, 147 superadas y 45 omitidas.
 
 ## Fase 2 — Nosotros
 
-- [ ] **F2-01** Definir copy y estructura.
-- [ ] **F2-02** Implementar hero, historia, valores, equipo y proceso.
-- [ ] **F2-03** Añadir CTA y enlaces internos.
-- [ ] **F2-04** Verificar responsive, accesibilidad y SEO.
-- [ ] **F2-05** Actualizar `docs/qa/fase-2.md` y cerrar la fase.
+- [x] **F2-01** Copy y estructura definidos desde `/nosotros/`: misión, ocho disciplinas y cuatro pasos del proceso; se descartan los porcentajes no verificables.
+- [x] **F2-02** `page-nosotros.php` con hero, misión, disciplinas, proceso y CTA en `template-parts/nosotros/`; equipo pendiente de personas reales con permiso.
+- [x] **F2-03** CTA a `/presupuesto/` y enlace interno a `/servicios/`. No se añade enlace a `/proyectos/` desde esta página porque la plantilla llega en Fase 4.
+- [x] **F2-06** Decisión documentada: cada página pública con plantilla propia y `page-generica.php` como reserva; sin textarea de Gutenberg para páginas.
+- [x] **F2-07** Prototipo `prototype/nosotros.html` con dirección visual Awwwards y contenido real adaptado.
+- [x] **F2-08** E2E de contenido, enlaces, 320 px y axe en verde: 9 superadas en la ejecución focal de escritorio del 20/11/2026.
+- [ ] **F2-04** Pendiente de SEO on-page con Yoast y Lighthouse de producción.
+- [x] **F2-05** Copy aprobado por el usuario el 19/11/2026 sin equipo ni porcentajes; el 20/11/2026 aprueba además recuperar «soluciones innovadoras» como keyword del lead. El 20/11/2026 pide cifras de ejemplo en la misión; más tarde elimina la nota visible y se conserva la condición de ejemplo solo en documentación y etiqueta accesible.
+- [x] **F2-09** Umbral de cabecera declarativo por plantilla: portada 2 viewports, Nosotros `1`, genéricas/legales `0,25` y ancho ≤1024 px desde el inicio.
+- [x] **F2-10** Correcciones visuales de Nosotros: línea dibujada en el hero, spacing reducido, lead con keywords, morph líquido de la misión, títulos de disciplinas alineados con la home, paso activo invertido y CTA centrado.
+- [x] **F2-11** Documentación y verificación actualizadas: `lint:css`, `lint:js`, `php -l`, `git diff --check` y E2E completo en verde con 152 pruebas, 115 superadas y 37 omitidas.
+- [x] **F2-12** Segunda ronda de correcciones visuales: hero sin animación de texto, lead invertido con keywords apiladas y logo final, misión con efecto líquido invertido y centrada, rail con «Enfoque» y CTA único de servicios sobre blanco.
+- [x] **F2-13** Tercera ronda de correcciones visuales: hero más pequeño con contorno azul y línea ampliada, pausa del enfoque con logo negro de contraste, cabecera con logo negro sobre bloques claros, agua animada y «realidades» en minúsculas, servicios con composición editorial, y proceso con grid corregido y activo blanco. Verificación completa en verde con 156 pruebas, 118 superadas y 38 omitidas.
+- [x] **F2-14** Cuarta ronda de correcciones visuales: línea del hero en 2,6 s, logo del enfoque más grande y desplazado, agua de la misión en 2,8 s con revelación retardada, gap reducido, cuatro cifras de ejemplo marcadas como pendientes de validar y CTA de servicios convertido en panel azul con CTA blanco y flecha diagonal. Verificación completa en verde con 156 pruebas, 118 superadas y 38 omitidas.
+- [x] **F2-15** Quinta ronda de correcciones visuales: línea del hero dibujada desde arriba sin hover, cierre del enfoque con monograma cuadrado y centrado, revelación de la misión a 2 s, cifras unidas por un recorrido SVG, servicios con trazos/nodos y CTA de contraste invertido, «Una dirección.» resaltada y retirada de índices numéricos. Verificación completa en verde con 158 pruebas, 120 superadas y 38 omitidas.
+- [x] **F2-16** Sexta ronda de correcciones: revelación de la misión a 1,5 s, texto de criterio acercado al texto animado, recorrido de cifras sin divisoria ni márgenes amplios, eliminación de la nota visible de datos de ejemplo y lede de servicios destacada sobre tarjeta blanca con borde azul profundo. Verificación completa en verde con 158 pruebas, 120 superadas y 38 omitidas.
+- [x] **F2-17** Servicios de la home con descripción en hueso sobre placa tinta al 15 %, texto de Consultoría reducido a tres líneas y CTAs alineados en cada fila mediante altura mínima de tres líneas. Verificación completa en verde con 160 pruebas, 122 superadas y 38 omitidas.
+- [x] **F2-18** Séptima ronda de Nosotros: rail con enlace activo y `aria-current="location"` según la sección visible, tres iconos SVG junto al monograma del enfoque y gráfico de servicios reducido a tres trazos sin nodos circulares. Verificación completa en verde con 160 pruebas, 122 superadas y 38 omitidas.
+- [x] **F2-19** Octava ronda de Nosotros: marcadores del rail sobre la línea en vez de junto a los títulos, línea del hero de 3 px con halo de iluminación, iconos del enfoque grandes y transparentes solapando el monograma, revelación de la misión a 1 s y línea de cifras disparada al entrar en el bloque. Verificación completa en verde con 160 pruebas, 122 superadas y 38 omitidas.
+- [x] **F2-20** Novena ronda de Nosotros: hero sin recuadro visible, primer nodo del rail unificado con el comienzo y progreso exacto en cada bloque, iconos serios de trazo fino sin rotaciones, microcopia discreta para el hover de la misión y hover de contraste en los botones finales. Verificación completa en verde con 162 pruebas, 124 superadas y 38 omitidas.
+- [x] **F2-21** Décima ronda de Nosotros: nodo de inicio explícito y Enfoque visible a intervalos iguales en un rail más largo, progreso desde el comienzo hasta Enfoque y trazos mucho más finos con el icono de creatividad convertido en pincel. Verificación completa en verde con 164 pruebas, 125 superadas y 39 omitidas.
+- [x] **F2-22** Undécima ronda de Nosotros: el rail se desactiva por completo en el hero y al volver arriba, trazos reducidos a 0,2 con pincel de artista y párrafo de criterio movido encima del texto líquido. Verificación completa en verde con 164 pruebas, 125 superadas y 39 omitidas.
+- [x] **F2-23** Duodécima ronda de correcciones visuales: cierre del enfoque sin iconos y con dos líneas finas sincronizadas con el monograma, rail oculto a ≤760 px y descripción de servicios de la home en blanco sin placa, con texto grande y CTAs alineados por `flex: 1`; el peso se ajustó después en F2-24. Verificación completa en verde con 166 pruebas, 126 superadas y 40 omitidas.
+- [x] **F2-24** Decimotercera ronda de correcciones visuales: descripción de servicios en blanco fino de 24 px / 400 sin placa, monograma del enfoque centrado con el bloque final de keywords, dos líneas de 2 px en azul profundo con nodo circular de 8 px como el recorrido de proceso y gap de 24–40 px entre el párrafo de misión y su animación. Verificación completa en verde con 166 pruebas, 126 superadas y 40 omitidas.
 
 ## Fase 3 — Servicios
 
-- [ ] **F3-01** Definir copy de los 8 servicios.
-- [ ] **F3-02** Implementar la página `/servicios/` con anclas.
-- [ ] **F3-03** Añadir entregables y CTA por servicio.
-- [ ] **F3-04** Enlazar desde home, footer y posts.
-- [ ] **F3-05** Configurar SEO on-page por servicio.
-- [ ] **F3-06** Verificar responsive, accesibilidad y Lighthouse.
-- [ ] **F3-07** Actualizar `docs/qa/fase-3.md` y cerrar la fase.
+- [x] **F3-01** Copy de los 8 servicios extraído de `inc/servicios.php` y compartido con la home; «Tecnología» pasa a «Consultoría» con ancla `#consultoria` y «Diseño web» conserva `#diseno-web`.
+- [x] **F3-02** `page-servicios.php` con `template-parts/servicios/intro.php`, `cards.php` y `cta.php`; rail lateral con tres nodos y sin índices.
+- [x] **F3-03** Cuadros CSS/JS vanilla con posiciones y capas irregulares; «Saber más» abre modal con descripción, tres entregables y CTA a `/presupuesto/`; fallback sin JS y `prefers-reduced-motion`.
+- [x] **F3-04** Enlaces desde la tarjetas de la home y el footer. El 20/11/2026 el usuario confirma que Blog solo aparece como enlace en el footer y no en la home ni en posts.
+- [ ] **F3-05** Configurar SEO on-page por servicio con Yoast en producción; en local queda como aviso por `noindex`.
+- [x] **F3-06** Verificación local de anclas, teclado, axe, sin JS, overflow en 320/390/768/1024/1440 y Lighthouse configurado para `/servicios/`. Lighthouse local: rendimiento `0,79` en Servicios (`0,76` en la home de referencia) y SEO `0,61` como aviso por `noindex`; producción queda pendiente.
+- [x] **F3-07** `docs/qa/fase-3.md`, `docs/specs.md`, `docs/tests.md`, `GUIA-DEL-TEMA.md` y `AGENTS.md` actualizados el 20/11/2026.
+- [x] **F3-08** Rediseño de Servicios el 23/11/2026 tras el rechazo de la órbita: ocho cuadros solapados, «Saber más» con modal accesible y CTA a presupuesto, retirada de índices del rail. Etiquetas del rail agrupadas abajo como en Nosotros; el progreso interpola entre nodos y cada salto termina en su fracción exacta. Verificación local: 22 pruebas (18 superadas y 4 omitidas), suite completa con 144 superadas y 44 omitidas a 2 workers, linters y PHP en verde. Restaurado `.sj-service__text` a 24 px / 400 en la home tras detectar regresión de contraste. Ajustado el hueco azul inferior del bloque de tarjetas con un `margin-bottom` negativo responsive, sin alterar las posiciones `x/y` elegidas.
 
 ## Fase 4 — Proyectos
 
@@ -143,7 +169,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 
 ## Fase 6 — Blog y categorías
 
-- [ ] **F6-01** Crear `home.php`/`index.php` con listado y paginación.
+- [x] **F6-01** Listado y paginación en `index.php`; página `blog` creada y asignada como página de entradas en local el 19/11/2026.
 - [ ] **F6-02** Crear `single.php` con contenido, meta y relacionados.
 - [ ] **F6-03** Crear `category.php` con título y descripción.
 - [ ] **F6-04** Crear `search.php` con resultados y estado vacío.
@@ -155,7 +181,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 
 ## Fase 7 — Migración, SEO, QA y lanzamiento
 
-- [ ] **F7-01** Clonar la web actual con All-in-One WP Migration.
+- [ ] **F7-01** Exportar la base de datos con phpMyAdmin y subir tema y `wp-content/uploads/` por FTP/FileZilla, sin plugins de migración.
 - [ ] **F7-02** Limpiar páginas, plugins, tema y contenido no migrado.
 - [ ] **F7-03** Verificar 93 posts, 15 categorías, autor y metadatos Yoast.
 - [ ] **F7-04** Corregir imágenes y enlaces `http://`.

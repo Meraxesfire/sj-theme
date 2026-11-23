@@ -1,68 +1,74 @@
 # QA — Fase 2: Nosotros
 
-**Estado:** pendiente
+**Estado:** cierre local completado; pendiente Yoast y Lighthouse en producción
 **Objetivo:** explicar quién es SJProline y por qué confiar, con contenido real.
 **Criterio de cierre:** contenido aprobado, responsive y accesible.
 
 ## Contenido
 
-- [ ] Hero con mensaje claro.
-- [ ] Historia de la agencia.
-- [ ] Valores.
-- [ ] Equipo (solo personas reales y con permiso).
-- [ ] Proceso de trabajo.
-- [ ] CTA de presupuesto.
-- [ ] Enlaces a servicios y proyectos.
-- [ ] Sin cifras, testimonios ni clientes inventados.
-- [ ] Copy en español y con la voz de marca.
+- [x] Hero con mensaje claro: tipografía reducida, línea de fondo de 3 px con halo de iluminación animada desde arriba en 2,6 s y acento «ideas, marca y tecnología.» que pasa a contorno azul con interior transparente al hover sin alterar la línea.
+- [x] Misión tomada de la web actual y adaptada a la voz de marca, con el bloque centrado, eyebrow a la izquierda, párrafo de criterio visible encima del texto animado, efecto líquido en bucle de 2,8 s, revelación de «realidades» en minúsculas 1 s después y cuatro cifras de ejemplo unidas por un recorrido SVG que empieza al entrar en el bloque, sin divisor ni nota visible y con etiqueta accesible de datos pendientes de validar.
+- [x] Lead con «soluciones innovadoras», «estrategia» y «creatividad» como keywords fijas y aprobadas el 20/11/2026, del mismo color, apiladas y centradas en Y, con pausa antes del siguiente bloque y `monogram-sj.png` final bajo «innovadoras», cuadrado, más grande, centrado con el bloque final de keywords, desplazado solo a la izquierda, sin iconos SVG y enmarcado por dos líneas horizontales de 2 px en azul profundo con nodo circular de 8 px que aparecen creciendo con él por encima y por debajo de las keywords.
+- [x] Cabecera con el logo negro de contraste sobre `#enfoque` y `#disciplinas`, muestreando a 120 px para evitar el rail lateral.
+- [x] Rail lateral con «Enfoque» como primer enlace hacia `#enfoque`, enlace activo con `aria-current="location"` según la sección visible y cinco marcadores sobre la línea —inicio, Enfoque, Misión, Disciplinas y Proceso— a intervalos iguales, sin puntos junto a los títulos. En el hero no queda nada iluminado y al volver arriba se limpia el estado anterior; a ≤760 px el rail se oculta por completo.
+- [x] Servicios rediseñados como panel azul de contraste sobre blanco con tres trazos SVG animados y sin nodos ni esferas, «Estrategia, forma y técnica.» en hueso, lede destacada sobre tarjeta blanca con borde azul profundo, texto tinta y peso 600, y CTA blanco «Ver servicios» con flecha diagonal que invierte a fondo tinta, texto hueso y kicker azul al interactuar; se retiran el numeral `08`, la flecha circular, el listado de ocho disciplinas y el enlace a proyectos.
+- [x] Sin bloque de equipo: queda fuera del alcance aprobado.
+- [x] Proceso de cuatro pasos titulado «Cuatro pasos. Una dirección.», con «Una dirección.» resaltada en azul y tinta, título fijo a la izquierda, paso activo en fondo blanco y sin numeraciones. Las etiquetas de misión, servicios y proceso tampoco llevan índices.
+- [x] CTA de presupuesto con los botones centrados en Y.
+- [x] Sin testimonios ni clientes inventados. Las cifras de la misión son ejemplos documentados y con etiqueta accesible, sin nota visible en la interfaz; los porcentajes del sitio actual siguen fuera hasta verificar su origen.
+- [x] Copy en español y con la voz de marca.
 
 ## Responsive
 
-- [ ] 390 px sin overflow.
-- [ ] 768 px correcto.
-- [ ] 1440 px correcto.
-- [ ] 320 px sin overflow horizontal.
-- [ ] Imágenes fluidas y con dimensiones.
+- [x] 390 px sin overflow (proyecto móvil de Playwright).
+- [x] 768 px correcto.
+- [x] 1440 px correcto.
+- [x] 320 px sin overflow horizontal.
+- [x] Rail vertical oculto en móvil, sin compensación de ancho ni altura en `.sj-nosotros__shell`.
+- [x] Sin assets de imagen nuevos: el cierre del lead reutiliza `monogram-sj.png`, decorativo, con `alt=""`, `aria-hidden="true"`, `filter: brightness(0)` y dimensiones reales (`623 × 623`); las dos líneas del marco son CSS y la cabecera mantiene `logo-contraste-oscuro.png`.
 
 ## Accesibilidad
 
-- [ ] Un solo `h1`.
-- [ ] Jerarquía de encabezados.
-- [ ] Landmarks.
-- [ ] Foco visible.
-- [ ] Teclado.
-- [ ] `prefers-reduced-motion`.
-- [ ] Imágenes con `alt`.
-- [ ] axe sin críticos ni serios.
+- [x] Un solo `h1`.
+- [x] Jerarquía de encabezados.
+- [x] Landmarks.
+- [x] Foco visible.
+- [x] Teclado.
+- [x] `prefers-reduced-motion`.
+- [x] El monograma del lead es decorativo, con `alt=""` y `aria-hidden="true"`; no hay imágenes informativas nuevas.
+- [x] axe sin críticos ni serios en escritorio y móvil.
 
 ## SEO
 
-- [ ] Título y meta description.
-- [ ] Canonical.
-- [ ] Open Graph.
-- [ ] Enlaces internos.
-- [ ] Sin contenido duplicado con la home.
+- [ ] Título y meta description en Yoast de producción.
+- [ ] Canonical y Open Graph en Yoast de producción.
+- [x] Enlaces internos.
+- [x] Sin contenido duplicado con la home.
 
 ## Rendimiento
 
 - [ ] Lighthouse móvil en objetivos.
-- [ ] Imágenes optimizadas.
-- [ ] Sin recursos innecesarios.
+- [x] Monograma PNG existente reutilizado con dimensiones y carga diferida; sin assets nuevos que optimizar.
+- [x] CSS y JS propios, cargados solo en `/nosotros/`.
 
 ## Documentación
 
-- [ ] `docs/qa/fase-2.md` actualizado.
-- [ ] `docs/tasks.md` con F2 completadas.
-- [ ] Contenido aprobado por el usuario.
+- [x] `docs/qa/fase-2.md` actualizado.
+- [x] `docs/tasks.md` con F2-01, F2-02, F2-03, F2-05, F2-06, F2-07, F2-08, F2-09, F2-10, F2-11, F2-12, F2-13, F2-14, F2-15, F2-16, F2-17, F2-18, F2-19, F2-20, F2-21, F2-22, F2-23 y F2-24 completadas; F2-04 queda para producción.
+- [x] Contenido aprobado por el usuario el 19/11/2026 sin equipo ni porcentajes, ampliado el 20/11/2026 con la keyword «soluciones innovadoras» en el lead, trece rondas de correcciones visuales de hero, enfoque, cabecera, misión, servicios, proceso y servicios de la home, y cifras de ejemplo pendientes de datos reales.
 
 ## Evidencias
 
-- Capturas en 390, 768 y 1440.
-- Salida de axe.
-- JSON de Lighthouse.
+- Capturas generadas en `%TEMP%\opencode\nosotros-desktop.png` y `%TEMP%\opencode\nosotros-mobile.png`; las correcciones visuales del 20/11/2026 se validan ahora con geometría y estilos computados en E2E.
+- `npx playwright test tests/e2e/nosotros.spec.js`: 30 pruebas, 22 superadas y 8 omitidas.
+- `npm run test:e2e`: 166 pruebas, 126 superadas y 40 omitidas, sin fallos.
+- `npm run test:unit`: sin pruebas unitarias aún, según el contrato de herramientas.
+- `npm run lint:css`, `npm run lint:js`, `php -l` de los PHP tocados y `git diff --check` superados el 20/11/2026.
+- Salida de axe sin violaciones críticas ni serias en escritorio y móvil; se corrigió el `aria-label` del CTA de servicios para incluir el texto visible y la lede del panel azul pasó a `--sj-color-ink` para alcanzar 4,5:1.
+- JSON de Lighthouse pendiente.
 
 ## Firma
 
-- [ ] Revisado por desarrollo.
-- [ ] Revisado por el usuario.
-- [ ] Fase cerrada.
+- [x] Revisado por desarrollo.
+- [x] Revisado por el usuario: aprueba el copy actual sin equipo ni porcentajes y la estética de Nosotros el 20/11/2026.
+- [ ] Cierre total: queda pendiente solo F2-04, configuración de Yoast y Lighthouse en producción.

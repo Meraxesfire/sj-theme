@@ -45,15 +45,16 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 | Ruta | Tipo | Plantilla | Notas |
 |---|---|---|---|
 | `/` | Página de inicio | `front-page.php` | Home canónica |
-| `/nosotros/` | Página | `page.php` | Historia, valores, equipo, proceso |
-| `/servicios/` | Página | `page.php` | 8 bloques de servicio con anclas |
-| `/proyectos/` | Página | `page.php` hasta Fase 4; `page-proyectos.php` prevista | Rejilla + modales |
+| `/nosotros/` | Página | `page-nosotros.php` | Hero, enfoque, misión, servicios, proceso y CTA |
+| `/servicios/` | Página | `page-servicios.php` (Fase 3) | 8 bloques de servicio con anclas |
+| `/proyectos/` | Página | `page-proyectos.php` (Fase 4) | Rejilla + modales |
 | `/blog/` | Página de entradas | `index.php` (`home.php` no existe) | Listado neutro |
-| `/contacto/` | Página | `page.php` hasta nueva plantilla; `page-contacto.php` prevista | Formulario de contacto |
-| `/presupuesto/` | Página | `page.php` hasta Fase 5; `page-presupuesto.php` prevista | Landing con formulario; modal global previsto en Fase 5 |
-| `/aviso-legal/` | Página | `page.php` | Legal |
-| `/politica-de-privacidad/` | Página | `page.php` | Legal |
-| `/politica-de-cookies/` | Página | `page.php` | Legal |
+| `/contacto/` | Página | `page-contacto.php` | Formulario de contacto |
+| `/presupuesto/` | Página | `page-presupuesto.php` (Fase 5) | Landing con formulario; modal global previsto en Fase 5 |
+| `/aviso-legal/` | Página | `page-generica.php` | Legal |
+| `/politica-de-privacidad/` | Página | `page-generica.php` | Legal |
+| `/politica-de-cookies/` | Página | `page-generica.php` | Legal |
+| Páginas simples nuevas | Página | `page-generica.php` | Plantilla de reserva elegible en el editor |
 | `/YYYY/MM/DD/slug/` | Entrada | `single.php` | URL heredada, se conserva |
 | `/category/{slug}/` | Archivo | `category.php` | 15 categorías |
 | `/search/` | Búsqueda | `search.php` | Búsqueda interna |
@@ -68,9 +69,10 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Páginas
 
-- Contenido Gutenberg con bloques permitidos: párrafo, título, imagen, lista, cita, columnas, botón, separador, grupo, HTML personalizado solo para el editor de confianza.
+- Cada página pública tiene su propia plantilla con `Template Name`; el contenido se estructura en `template-parts/` y lo mantiene desarrollo.
+- `page-generica.php` es la plantilla de reserva para páginas simples; no se usa el textarea de Gutenberg para el contenido de páginas.
+- Gutenberg sigue siendo el editor de entradas con bloques permitidos: párrafo, título, imagen, lista, cita, columnas, botón, separador, grupo, HTML personalizado solo para el editor de confianza.
 - Cada página tiene un `h1` único y una jerarquía de encabezados correcta.
-- Las plantillas del tema se asignan cuando corresponde; el resto es contenido editable.
 
 ### Entradas
 
@@ -105,7 +107,8 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - La navegación de escritorio usa la tipografía de títulos y adapta su color al fondo detectado por zonas, sin garantizar el contraste sobre imágenes o fondos mixtos.
 - Logo sin sombra: versión de contraste claro sobre fondos oscuros y de contraste oscuro sobre fondos claros, usando la misma detección por zonas de la navegación. Sin JS se muestra la versión clara sobre la superficie oscura.
 - Navegación principal y CTA.
-- En portada, al terminar la intro de dos viewports (cortinilla y vídeo, `220vh`) la cabecera pasa a estado compacto: navegación plegada en hamburguesa y CTA azul flotante de icono a su lado; la barra permanece transparente y mantiene la detección de contraste por zonas. Al volver arriba recupera la navegación completa. En el resto de páginas el estado compacto depende solo del ancho (≤1024 px). El CTA permanece visible en ambos estados.
+- En portada, al terminar la intro de dos viewports (cortinilla y vídeo, `220vh`) la cabecera pasa a estado compacto: navegación plegada en hamburguesa y CTA azul flotante de icono a su lado; la barra permanece transparente y mantiene la detección de contraste por zonas. Al volver arriba recupera la navegación completa.
+- En el resto de páginas el umbral se declara con `data-header-collapse`: Nosotros `1` y plantillas genéricas/legales `0,25`. A ≤1024 px la cabecera sigue compacta desde el inicio. El CTA permanece visible en todos los estados.
 - El color de texto y logo sigue adaptándose al fondo detectado por zonas tanto en estado normal como en compacto; no se fuerza la variante clara ni se añade un fondo sólido.
 - En móvil y en estado compacto: hamburguesa + CTA compacto tipo píldora con icono SVG de documento, fondo azul y sombra sutil (`--sj-shadow-float`). El nombre accesible del CTA es el texto «Pide presupuesto», oculto visualmente pero presente en el DOM.
 - El menú móvil es un panel accesible: `aria-expanded`, `aria-controls`, foco atrapado, ESC, retorno de foco y bloqueo de scroll.
@@ -119,30 +122,46 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Home
 
-**Estado de la Fase 1:** en curso. La estructura principal, la intro de dos viewports y la cabecera compacta al terminar la intro están implementadas; `lint:css`, `lint:js`, `test:unit` y `php -l` pasan. Siguen pendientes la aprobación del copy, el SEO, la revisión responsive y de teclado, los dos fallos de axe y los umbrales de Lighthouse. El E2E completo deja 7 fallos estables preexistentes ajenos a la cabecera y una prueba intermitente de la pista de intro que pasó al repetir.
+**Estado de Fase 1, Fase 2 y Fase 3:** cierre local completado. La home, Nosotros y Servicios están implementadas, con copy y estética aprobados por el usuario; `lint:css`, `lint:js`, `test:unit`, `php -l`, axe y el E2E completo pasan en local. Lighthouse local marca SEO como aviso por `noindex` y rendimiento por debajo del objetivo también en la home de referencia. Quedan pendientes F2-04 y F3-05: SEO on-page con Yoast y Lighthouse móvil en producción dentro de los objetivos.
 
 - Intro animada de apertura con cortina y logo; debajo, el vídeo de marca y un `h1` visible con el logo corporativo y «La línea que te conecta con tus clientes». La palabra «línea» lleva contorno azul cuando el navegador lo permite; «conecta con tus clientes» usa fondo azul y texto tinta. El claim general de marca sigue siendo «Traza la línea».
 - El vídeo se oscurece mediante CSS. El texto de la intro muestra una línea azul translúcida con punto y brillo detrás de las letras al pasar el cursor; sin animación con movimiento reducido.
-- Servicios: 8 bloques (Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Tecnología). Las tarjetas tienen fondo azul, texto oscuro y no llevan numeración; al pasar el cursor o enfocarlas aparece detrás del título una línea de conexión translúcida en color hueso y un halo circular hueso detrás de la flecha. La animación de la línea se desactiva con movimiento reducido.
+- Servicios: 8 bloques (Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Consultoría). Las tarjetas tienen fondo azul, títulos en tinta y descripción en blanco puro sin placa de fondo, con `24px` y peso `400` para cumplir contraste AA como texto grande; no llevan numeración. `.sj-service__text` crece con `flex: 1` para que los CTAs de cada fila compartan eje Y sin reservar un número fijo de líneas. El texto de Consultoría es «Desarrollo, integraciones y mantenimiento. La parte invisible que hace que todo funcione.». Al pasar el cursor o enfocarlas aparece detrás del título una línea de conexión translúcida en color hueso y un halo circular hueso detrás de la flecha. La animación de la línea se desactiva con movimiento reducido. Los anclas son `#diseno-web` y `#consultoria`; `#tecnologia` queda eliminado.
 - La home no muestra bloque de proyectos destacados; la página de proyectos mantiene su alcance propio.
 - Proceso: 4 pasos en bandas verticales a ancho completo sobre fondo hueso, con textos oscuros y acentos azules. El título resalta «Una línea de proceso» con fondo azul y texto tinta. Una línea y un punto recorren los pasos en orden con el scroll; al terminar de atravesar cada banda, esta pasa a fondo tinta con texto hueso y acentos azules, y recupera su estado al retroceder. Sin JavaScript o con movimiento reducido se conserva la presentación estática.
 - La línea del proceso continúa por una conexión vertical y horizontal hacia confianza, con menor separación entre ambas secciones. Se dibuja con el scroll y queda visible y estática sin JavaScript o con movimiento reducido.
 - Prueba social: fondo hueso, textos tinta, acento azul profundo y separadores oscuros; «una linea de conexión Pro» en el título lleva fondo azul y texto tinta. Solo datos y clientes reales, nada inventado.
-- Últimos posts: 3 entradas.
+- Blog solo aparece como enlace en el footer: ni la home ni los posts enlazan a `/blog/` desde el cuerpo ni desde el menú principal. `template-parts/home/posts.php` queda fuera de la home.
 - CTA final de presupuesto: «una línea que trazar» en el título lleva fondo blanco y texto tinta sobre el fondo azul de la sección; el monograma sin fondo, con símbolo y contorno blancos, acompaña al contenido a la derecha y se sitúa debajo en móvil.
 - El monograma sigue al cursor con un desplazamiento e inclinación suaves; sin JavaScript conserva la reacción anterior al hover y permanece estático con movimiento reducido o en dispositivos sin hover.
 - Al hacer clic con el ratón, un pulso temporal de anillos azul y blanco aparece en el punto de interacción sin sustituir el cursor ni bloquear controles; se desactiva con movimiento reducido y en dispositivos táctiles.
 
 ### Nosotros
 
-- Hero, historia, valores, equipo, proceso y CTA.
-- Sin cifras inventadas; las cifras deben ser verificables o no publicarse.
+- Hero, enfoque, misión, servicios, proceso y CTA; sin bloque de equipo.
+- El contenido toma como base la página actual de `/nosotros/`, sin duplicar párrafos y con la voz de marca.
+- El hero reduce la tipografía del `h1` y dibuja en 2,6 s desde el borde superior hacia abajo una línea de 3 px con halo azul difuso de iluminación, sin que el hover altere su recorrido. El `::before` es solo la línea: fondo azul, sin borde ni caja visible, para que no aparezca un recuadro. Al pasar el cursor por «ideas, marca y tecnología.», el texto cambia a contorno azul sobre interior transparente en lugar de subrayarse.
+- El lead invierte el contraste a fondo hueso y texto tinta y usa «soluciones innovadoras», «estrategia» y «creatividad» con el mismo color, sin desenfoque ni brillo. Al hacer scroll, las palabras normales se desvanecen y las tres keywords se apilan justificadas a la izquierda, centradas en el eje Y del viewport; la animación termina antes de que el bloque suelte la posición fija para mantener una pausa. Al completarse aparece bajo «innovadoras» el monograma cuadrado `monogram-sj.png`, teñido de tinta, con ancho de hasta 320 px, centrado en Y con el bloque final de keywords apiladas y desplazado un 25 % a la izquierda, sin desplazamiento vertical adicional. No se usan iconos decorativos alrededor del monograma. En su lugar, dos líneas horizontales de 2 px en azul profundo enmarcan el bloque de keywords apiladas: quedan justo por encima de la primera y por debajo de la última, comparten el mismo eje X, ancho y grosor, terminan en un nodo circular de 8 px del mismo color, y aparecen creciendo desde la izquierda con la misma opacidad y momento que el monograma, sin assets nuevos.
+- La tipografía inicial del lead es un 10–15 % más pequeña que en la versión anterior y el `h1` del hero un 15 % menor que en la versión anterior.
+- La misión mantiene el nombre accesible «Convertimos tus ideas en realidades», deja el eyebrow a la izquierda y coloca el párrafo de criterio «No prometemos ruido. Definimos el punto de partida, trazamos la línea y construimos con criterio hasta que la idea se puede ver, medir y sostener.» sobre el texto animado, visible desde el inicio y separado por un gap de 24–40 px. Una microcopia discreta dentro del envoltorio del botón —«Pasa el cursor» con hover, «Toca para revelar» sin hover— indica la interacción con hueso al 72 % de opacidad, sin formar parte del nombre accesible, y se desvanece en la primera interacción. El efecto líquido late en bucle durante 2,8 s sobre «Convertimos tus ideas en…» mientras dura el hover, el foco o el clic; la revelación de «realidades» en minúsculas se retrasa 1 s para acompasar el agua y entonces el párrafo de criterio gana énfasis.
+- Debajo del párrafo de misión se muestra un recorrido de línea con cuatro nodos de datos de ejemplo («50+», «120+», «35», «92%»), dibujado en cuanto el bloque entra en viewport —con umbral cero del observador, sin esperar a que una parte considerable esté visible— y con aparición escalonada. El bloque no lleva línea divisoria ni nota visible; mantiene una etiqueta accesible de datos pendientes de validar. No son cifras verificadas y deben reemplazarse por datos reales antes del lanzamiento.
+- El rail lateral añade «Enfoque» como primer enlace, antes de Misión, y apunta a `#enfoque`. Solo el enlace de la sección visible gana `.is-active` y `aria-current="location"`; en el hero no hay ningún enlace ni nodo activo, y al volver arriba después de recorrer la página se limpia el estado anterior. Cinco marcadores `.sj-nosotros__rail-node` se distribuyen a intervalos iguales en `0 %`, `25 %`, `50 %`, `75 %` y `100 %`: el primero marca el comienzo y nunca se ilumina, el segundo hace visible Enfoque con la misma separación que el resto, la línea mide `min(58vh, 520px)` y no hay punto móvil duplicado. El relleno arranca en `0` con `section.offsetTop` del inicio y interpola hasta Enfoque y los demás nodos, así que al pulsar un nombre el progreso para exactamente en su marcador. No hay puntos junto a los títulos. El rail se oculta por completo a `<= 760 px` y el contenido ocupa todo el ancho sin compensación de altura.
+- La cabecera detecta el fondo claro del enfoque y de servicios con un punto de muestreo a 120 px, fuera del rail lateral, y muestra `logo-contraste-oscuro.png` sobre esas zonas.
+- El bloque de servicios sustituye el listado de ocho disciplinas por un panel azul `--sj-color-blue` sobre la sección blanca, con tres trazos SVG sin nodos ni esferas que se dibujan al entrar en viewport, el título «Estrategia, forma y técnica.» en hueso y una lede destacada sobre tarjeta blanca con borde azul profundo, texto tinta y peso 600. Un único CTA blanco con flecha diagonal: «Explora el detalle» → «Ver servicios», enlazado a `/servicios/`. Al hover o foco del CTA, el panel acentúa el gráfico y el botón invierte a fondo tinta, texto hueso, kicker azul claro y flecha hueso. No se usa numeral `08` ni flecha circular.
+- El proceso se titula «Cuatro pasos. Una dirección.», con «Una dirección.» resaltada en azul y texto tinta como los resaltados de la home. Mantiene el título fijo a la izquierda y muestra el paso activo con fondo blanco y texto tinta, sin numeraciones en los pasos.
+- Las etiquetas de misión, servicios y proceso no llevan índices numéricos; solo el texto que las define.
+- Los botones finales del CTA quedan centrados en Y dentro del bloque azul. «Pide presupuesto» invierte a fondo hueso y texto tinta al hover o foco; «Habla con nosotros» pasa a fondo tinta, texto hueso y borde tinta.
+- Las cifras del sitio actual siguen fuera hasta que el usuario confirme su origen verificable; las de la misión son ejemplos documentados y con etiqueta accesible, sin nota visible en la interfaz.
+- Dirección visual: tipografía cinética y recorrido scroll con inspiración de Awwwards y del lead de Zoco; sin copiar piezas concretas.
 
 ### Servicios
 
-- Una página con 8 bloques y anclas (`#marketing-digital`, `#branding`, `#social-media`, `#creatividad`, `#seo`, `#sem`, `#diseno-web`, `#tecnologia`).
-- Cada bloque: título, descripción, entregables y CTA.
-- Enlaces internos desde la home y el footer.
+- Página con tres bloques visuales: un primer bloque con solo el `h1` «Servicios», un segundo bloque con ocho cuadros irregulares solapados y un tercer bloque de CTA de contacto como en la home y Nosotros.
+- Anclas de servicio (`#marketing-digital`, `#branding`, `#social-media`, `#creatividad`, `#seo`, `#sem`, `#diseno-web`, `#consultoria`). No se usa `#tecnologia`.
+- Cada servicio: título visible; «Saber más» abre un `<dialog>` con descripción, tres entregables y CTA a `/presupuesto/`. Sin JS el detalle permanece visible dentro del propio cuadro.
+- Rail lateral copiado del de Nosotros con tres nodos y sin índices: Inicio, Servicios y Contacto; las palabras se agrupan abajo y, al pulsarlas, el progreso para en la fracción exacta del nodo. El nodo y el enlace activos siguen la sección visible.
+- Cuadros construidos con CSS y JS vanilla: posiciones, rotaciones y capas distintas por servicio; hover, foco o hash los traen al frente y muestran «Saber más». El modal se cierra con botón, fondo y ESC, devuelve el foco y mantiene `aria-haspopup`/`aria-controls`. A ≤980 px pasan a rejilla; con movimiento reducido se eliminan las transiciones.
+- Enlaces internos desde las tarjetas de la home y desde el footer. Blog solo se enlaza desde el footer.
 
 ### Proyectos
 
@@ -315,7 +334,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| Pérdida de metadatos Yoast en la migración | SEO | Clonar la web completa con All-in-One; verificar 93 posts y metadatos |
+| Pérdida de metadatos Yoast en la migración | SEO | Migración manual con SQL y `wp-content/`; verificar 93 posts y metadatos |
 | Imágenes con `http://` o enlaces antiguos | Contenido mixto, SEO | Búsqueda/reemplazo a `https://` y revisión de enlaces |
 | Hosting sin WP-CLI | Operaciones manuales | Documentar pasos y usar FTP/FileZilla |
 | Plugins antiguos que rompen el clon | Migración | Limpiar plugins y tema tras el clonado |

@@ -6,9 +6,9 @@
 |---|---|---|---|
 | Previa | Decisiones, inventario y documentación | En revisión | — |
 | 0 | Fundaciones y esqueleto del tema | Completada técnicamente | Previa |
-| 1 | Home | En curso | 0 |
-| 2 | Nosotros | Pendiente | 0 |
-| 3 | Servicios | Pendiente | 0 |
+| 1 | Home | Completada en local | 0 |
+| 2 | Nosotros | Completada en local; solo F2-04 pendiente de producción | 0 |
+| 3 | Servicios | Completada en local; F3-05 y Lighthouse de producción pendientes | 0 |
 | 4 | Proyectos (CPT + rejilla + modal) | Pendiente | 0 |
 | 5 | Contacto y presupuesto | Pendiente | 0 |
 | 6 | Blog y categorías | Pendiente | 0 |
@@ -60,7 +60,7 @@
 - Sin bloque de proyectos destacados en la home; la página de proyectos sigue en Fase 4.
 - Proceso en 4 bandas verticales a ancho completo sobre fondo hueso y recorrido ligado al scroll.
 - Prueba social real.
-- Últimos 3 posts.
+- Sin bloque de últimos posts en la home; Blog solo se enlaza desde el footer y `template-parts/home/posts.php` no se carga.
 - CTA final.
 - SEO on-page y schema Organization/WebSite vía Yoast.
 
@@ -77,11 +77,13 @@
 
 **Entregables:**
 
-- Hero, historia, valores, equipo, proceso y CTA.
-- Contenido real; sin cifras ni testimonios inventados.
-- Enlaces internos a servicios y proyectos.
+- `page-nosotros.php` con hero, enfoque, misión, servicios, proceso y CTA; sin bloque de equipo.
+- Contenido real tomado de la web actual; sin cifras ni testimonios inventados.
+- Cabecera con umbral declarativo: portada 2 viewports, Nosotros 1 y genéricas/legales 0,25; a ≤1024 px sigue compacta desde el inicio.
+- Rail lateral con «Enfoque» y CTA único a `/servicios/`; se retira el enlace a proyectos de esta página.
+- Prototipo `prototype/nosotros.html` con dirección visual Awwwards para aprobación.
 
-**Criterio de cierre:** contenido aprobado, responsive y accesible.
+**Criterio de cierre:** contenido aprobado, responsive y accesible en local; F2-04 queda para producción (Yoast y Lighthouse).
 
 ## Fase 3 — Servicios
 
@@ -89,12 +91,14 @@
 
 **Entregables:**
 
-- Página `/servicios/` con 8 bloques y anclas: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Tecnología.
-- Cada bloque con descripción, entregables y CTA.
-- Enlaces desde home y footer.
-- SEO on-page por servicio.
+- Página `/servicios/` con tres bloques visuales: título único, ocho cuadros irregulares solapados y CTA final.
+- Anclas: `#marketing-digital`, `#branding`, `#social-media`, `#creatividad`, `#seo`, `#sem`, `#diseno-web`, `#consultoria`.
+- Cada servicio muestra título y un «Saber más» que abre un modal con descripción, tres entregables y CTA a `/presupuesto/`.
+- Rail lateral con tres nodos y sin índices, como en Nosotros.
+- Enlaces desde la home y el footer; Blog solo aparece como enlace en el footer.
+- SEO on-page por servicio en producción.
 
-**Criterio de cierre:** contenido aprobado, anclas funcionales, responsive y accesible.
+**Criterio de cierre:** contenido aprobado, anclas funcionales, responsive y accesible en local; SEO y Lighthouse de producción pendientes.
 
 ## Fase 4 — Proyectos
 
@@ -149,7 +153,7 @@
 - `category.php` con título y descripción.
 - `search.php` con resultados y estado vacío.
 - Sin comentarios, etiquetas ni autor.
-- Enlaces a posts desde home y footer.
+- Enlace al blog desde el footer; la home no muestra posts.
 
 **Criterio de cierre:**
 
@@ -164,7 +168,7 @@
 
 **Entregables:**
 
-- Clonado con All-in-One WP Migration y limpieza.
+- Migración manual: SQL por phpMyAdmin, tema y `wp-content/uploads/` por FTP/FileZilla, sin plugins de migración.
 - 93 posts, 15 categorías, autor y metadatos Yoast verificados.
 - Imágenes y enlaces `http://` corregidos.
 - 19 redirecciones 301 y reglas de etiquetas/autor.
