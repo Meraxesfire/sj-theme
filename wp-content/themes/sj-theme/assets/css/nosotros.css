@@ -28,7 +28,7 @@
 
 .sj-nosotros__rail-nav {
   position: absolute;
-  inset: auto 0 var(--sj-space-7);
+  inset: auto 0 var(--sj-space-3);
   display: grid;
   gap: var(--sj-space-2);
   text-align: center;
@@ -97,6 +97,7 @@
   position: relative;
   padding-block: clamp(48px, 7vw, 96px) clamp(56px, 9vw, 120px);
   overflow: hidden;
+  scroll-margin-top: 96px;
 }
 
 .sj-nosotros__hero::before {

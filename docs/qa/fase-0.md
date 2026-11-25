@@ -43,7 +43,7 @@
 - [x] Landmarks `header`, `nav`, `main`, `footer`.
 - [x] Un solo `h1` por página.
 - [x] Cabecera sticky.
-- [x] Estado compacto verificado en Fase 0 con histéresis cerca del umbral. Actualizado en Fase 1: en portada se compacta al terminar la intro de `220vh`; en Nosotros al viewport declarado (`1`), en genéricas/legales a `0,25` y a ≤1024 px también por ancho.
+- [x] Estado compacto verificado en Fase 0 con histéresis cerca del umbral. Actualizado en Fase 1: en portada se compacta al terminar la intro de `220vh`; en Nosotros al viewport declarado (`1`), en Servicios al borde superior de `#servicios-lista` cuando desaparece la franja tinta de 64 px, en genéricas/legales a `0,25` y a ≤1024 px también por ancho.
 - [x] CTA «Pide presupuesto» visible en cabecera.
 - [x] Menú móvil con `aria-expanded`, `aria-controls`, foco atrapado, ESC y retorno de foco.
 - [x] Bloqueo de scroll del body con el menú abierto.

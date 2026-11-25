@@ -88,8 +88,9 @@ sj-theme/
 │   │   └── cta.php
 │   ├── components/
 │   ├── servicios/
-│   │   ├── intro.php
+│   │   ├── intro.php (sin incluir)
 │   │   ├── cards.php
+│   │   ├── conexion.php
 │   │   └── cta.php
 │   ├── projects/
 │   └── forms/
@@ -184,15 +185,15 @@ cuando esté disponible. La página y el modal de presupuesto están pendientes 
 En portada, la intro ocupa dos viewports: el primero muestra la cortinilla y el segundo deja ver el vídeo de fondo. La cabecera pasa al estado `is-condensed` cuando termina esa intro, no al cruzar el primer viewport:
 
 - La navegación completa se oculta y aparece el botón de hamburguesa.
-- El botón «Pide presupuesto» se convierte en una píldora azul de 44 × 44 px con un icono SVG de documento y una sombra sutil (`--sj-shadow-float`). El texto sigue en el DOM como nombre accesible; visualmente está oculto.
+- El botón «Pide presupuesto» se convierte en una píldora azul flotante con el texto visible y una sombra sutil (`--sj-shadow-float`), sin icono SVG. Mantiene al menos 44 px de alto y ancho para área táctil.
 - La barra sigue transparente. La detección de contraste por zonas continúa activa, así que el logo y los iconos cambian entre claro y oscuro según la sección bajo la cabecera.
 - Al volver arriba se retira `is-condensed` y regresan la navegación completa y el mismo contraste por zonas.
-- En el resto de páginas no hay intro: el estado compacto se decide con `data-header-collapse` de la plantilla (Nosotros `1`, genéricas/legales `0,25`) y con el ancho (≤1024 px). En móvil la cabecera nace compacta.
+- En el resto de páginas no hay intro: el estado compacto se decide con `data-header-collapse` de la plantilla (Nosotros `1`, Servicios objetivo `#servicios-lista` con borde `top`, genéricas/legales `0,25`) y con el ancho (≤1024 px). En móvil la cabecera nace compacta.
 
 **Cómo se consigue, por capas:**
 
-1. `header.php` mantiene una sola cabecera; no hay centinela ni marcado extra. En portada, la referencia es el bloque `[data-intro]` de `template-parts/home/intro.php`, que mide `220vh` (o `100svh` con movimiento reducido). En el resto de plantillas, `page-nosotros.php`, `page-servicios.php` y `page-generica.php` declaran `data-header-collapse` con el número de viewports.
-2. `assets/js/header.js` observa `[data-intro]` con `IntersectionObserver` en la portada y lee `data-header-collapse` en el resto. Cuando el borde inferior del bloque equivalente sube por encima del viewport, escribe la clase `is-condensed` en `.sj-header`. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
+1. `header.php` mantiene una sola cabecera; no hay centinela ni marcado extra. En portada, la referencia es el bloque `[data-intro]` de `template-parts/home/intro.php`, que mide `220vh` (o `100svh` con movimiento reducido). En el resto de plantillas, `page-nosotros.php`, `page-servicios.php` y `page-generica.php` declaran `data-header-collapse`; Servicios añade `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"` para medir el borde superior del bloque azul.
+2. `assets/js/header.js` observa `[data-intro]` con `IntersectionObserver` en la portada y lee `data-header-collapse` en el resto. El disparo por viewport usa el borde inferior del bloque equivalente; cuando se declara un objetivo, mide `getBoundingClientRect()[edge] <= 0` y escribe la clase `is-condensed` en `.sj-header`. Con `edge="top"` la compactación ocurre al desaparecer la franja tinta de 64 px del nav, justo cuando empieza el bloque azul de Servicios. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
 3. `assets/css/header.css` lee esa única clase y aplica las reglas de `.sj-header.is-condensed ...`. El azul del CTA viene de `.sj-btn--primary` en `components.css`; la sombra, de `--sj-shadow-float` en `base.css`.
 
 **Qué implica en WordPress al subir el tema:**
@@ -200,7 +201,7 @@ En portada, la intro ocupa dos viewports: el primero muestra la cortinilla y el 
 - No hay que elegir un menú nuevo para la hamburguesa. `inc/setup.php` registra la ubicación `primary` e `inc/menus.php` la imprime dos veces: en `.sj-nav` de escritorio y en `#sj-mobile` del panel. Editando **Apariencia → Menús** se actualizan las dos vistas a la vez.
 - El botón de presupuesto tampoco es un elemento de menú: su texto y su enlace están en `header.php`. Si se añade «Presupuesto» al menú, aparecerá duplicado.
 - WordPress no añade un menú público superior por defecto. La barra gris que se ve al iniciar sesión es la barra de administración, ajena al tema; se oculta en **Perfil → Mostrar la barra de herramientas al visitar el sitio**.
-- Las envolturas del tema (`header.php`, CSS y JS) viajan al subir `sj-theme`; los enlaces y su asignación viven en la base de datos de cada instalación. Tras publicar, revisa la ubicación `primary`, purga la caché y comprueba el final de la intro de dos viewports en escritorio y el estado compacto inicial en móvil.
+- Las envolturas del tema (`header.php`, CSS y JS) viajan al subir `sj-theme`; los enlaces y su asignación viven en la base de datos de cada instalación. Tras publicar, revisa la ubicación `primary`, purga la caché y comprueba el final de la intro de dos viewports en escritorio, el borde superior de `#servicios-lista` en Servicios y el estado compacto inicial en móvil.
 
 ### Qué viaja al publicar y qué no
 
@@ -236,7 +237,7 @@ Actualizar el respaldo del tema no cambia los menús ya asignados.
    `localhost`. Tras una migración de dominio, cualquier sustitución de URLs
    debe planificarse, probarse y ejecutarse con una herramienta compatible con
    datos serializados de WordPress, después de hacer backup.
- 5. Revisa escritorio y móvil, apertura y cierre del menú, enlaces, botón de presupuesto, cambio de logo y contraste sobre las distintas secciones. En portada, desplázate hasta terminar la intro de dos viewports (cortinilla y vídeo, `220vh`): el menú debe plegarse en hamburguesa y el CTA azul con icono debe quedar a su lado, con la barra aún transparente; al volver arriba debe restaurarse la navegación completa. No hace falta asignar un segundo menú.
+ 5. Revisa escritorio y móvil, apertura y cierre del menú, enlaces, botón de presupuesto, cambio de logo y contraste sobre las distintas secciones. En portada, desplázate hasta terminar la intro de dos viewports (cortinilla y vídeo, `220vh`): el menú debe plegarse en hamburguesa y el CTA azul con el texto «Pide presupuesto» visible debe quedar a su lado, con la barra aún transparente; al volver arriba debe restaurarse la navegación completa. No hace falta asignar un segundo menú.
 
 
    Si no ves los cambios de archivos, purga la caché del sitio/hosting y
@@ -256,9 +257,9 @@ subirlos de nuevo; **no** se hacen desde el editor de menús:
 | Tamaño del logo de cabecera | `assets/css/header.css`: `.sj-brand img`, propiedad `height`. |
 | Dos imágenes del logo y su marcado | `inc/template-tags.php`, función `sj_site_logo()`, e IDs 6695/6696 de `inc/media.php`; ver sección 7. |
 | Detección de fondo y apertura del menú móvil | `assets/js/header.js`; aplica `is-light` según una muestra por zona, no por píxel. |
-| Umbral del estado compacto | `[data-intro]` en `template-parts/home/intro.php` y `data-header-collapse` en `page-nosotros.php`/`page-servicios.php`/`page-generica.php`; `assets/js/header.js` usa `IntersectionObserver` y `matchMedia`. El disparo es el final de la intro o el viewport declarado por la plantilla; cambiar la altura de `.sj-intro--active` en `home.css` cambia el momento en portada. |
+| Umbral del estado compacto | `[data-intro]` en `template-parts/home/intro.php`; `data-header-collapse`, `data-header-collapse-target` y `data-header-collapse-edge` en `page-nosotros.php`/`page-servicios.php`/`page-generica.php`; `assets/js/header.js` usa `IntersectionObserver`, `getBoundingClientRect()` y `matchMedia`. El disparo es el final de la intro, el viewport declarado o el borde `top` de `#servicios-lista`; cambiar la altura de `.sj-intro--active` en `home.css` cambia el momento en portada. |
 | Reglas del menú hamburguesa y del CTA flotante | `assets/css/header.css`, bloque `.sj-header.is-condensed ...`. |
-| Icono del CTA y sombra | SVG inline en `header.php` y `--sj-shadow-float` en `assets/css/base.css`. |
+| Texto visible del CTA y sombra | `.sj-header__cta-text` en `header.php` y `--sj-shadow-float` en `assets/css/base.css`; no hay SVG en el CTA. |
 | Estructura de cabecera, CTA y panel móvil | `header.php`. |
 | Ubicaciones y menú de respaldo | `inc/setup.php` registra las ubicaciones; `inc/menus.php` define las llamadas y los enlaces de respaldo. |
 
@@ -343,11 +344,11 @@ sobre vídeo, imágenes o fondos mixtos.
 - Los enlaces del menú de escritorio usan la fuente de títulos, `--sj-font-display`. El CSS está en `assets/css/header.css`, en `.sj-nav a`.
 - El logo de cabecera no tiene sombra y mide 32 px de alto; se ajusta en `assets/css/header.css`, en `.sj-brand img`.
 - El texto y el icono del menú cambian entre claro y oscuro según el fondo detectado por zonas; no hay inversión por píxel y el contraste sobre vídeo o fondos mixtos debe revisarse visualmente.
-- En portada, al terminar la intro de dos viewports se añade `is-condensed`: nav oculta, hamburguesa visible y CTA azul flotante con icono. La barra sigue transparente. Al subir se retira la clase y vuelve la navegación completa. El disparo lo mide `IntersectionObserver` sobre `[data-intro]`, no un listener de scroll nuevo.
+- En portada, al terminar la intro de dos viewports se añade `is-condensed`: nav oculta, hamburguesa visible y CTA azul flotante con el texto «Pide presupuesto» visible. La barra sigue transparente. Al subir se retira la clase y vuelve la navegación completa. El disparo lo mide `IntersectionObserver` sobre `[data-intro]`, no un listener de scroll nuevo.
 - `svh` es la altura del viewport pequeño: la que queda cuando los controles del navegador móvil están visibles. Se usa en lugar de `vh` porque `vh` puede cambiar al aparecer u ocultarse esos controles y provocar saltos; coincide con el escenario `sticky` de la intro en `home.css`.
 - El color sigue adaptándose por zonas también en estado compacto; no se fuerza el logo claro ni se suspende la detección.
 - El CTA «Pide presupuesto» enlaza con `/presupuesto/`; el modal global está pendiente de la fase 5.
-- En móvil (≤1024 px) la cabecera nace compacta: hamburguesa + CTA tipo píldora con SVG, fondo azul y sombra.
+- En móvil (≤1024 px) la cabecera nace compacta: hamburguesa + CTA tipo píldora con texto visible, fondo azul y sombra, sin SVG.
 - El menú móvil es un panel accesible:
   - `aria-expanded` en el botón.
   - `aria-controls` apunta al panel.
@@ -371,7 +372,7 @@ logo cambian con la misma clase `is-light`, calculada en
 El editor de menús de WordPress permite cambiar enlaces y orden, pero no
 ofrece controles específicos de este tema para el tamaño, la detección de
 fondo ni el umbral de compactado. Para cambiar cuándo se pliega el menú, toca
-la altura de `.sj-intro--active` en `home.css` y el observador en `header.js`; para cambiar cómo se ve plegado, toca el bloque
+la altura de `.sj-intro--active` en `home.css`, los atributos `data-header-collapse` de la plantilla y el observador en `header.js`; para cambiar cómo se ve plegado, toca el bloque
 `.sj-header.is-condensed` de `header.css`. Después edita y prueba los archivos
 del tema, súbelos y purga cachés siguiendo la sección 6. No basta con cambiar
 el menú en WordPress.
@@ -456,7 +457,7 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 ### Servicios
 
-- Tres bloques visuales: `template-parts/servicios/intro.php` con el único `h1`, `template-parts/servicios/cards.php` con los 8 cuadros y su modal y `template-parts/servicios/cta.php`.
+- Tres bloques visuales: `template-parts/servicios/cards.php` abre con el único `h1` «Ocho maneras de conectar.» y contiene los 8 cuadros y su modal, `template-parts/servicios/conexion.php` añade «Cómo se conecta.» con tres estaciones y `template-parts/servicios/cta.php` cierra la página. `template-parts/servicios/intro.php` queda en el tema pero no se incluye.
 - Anclas de servicio:
   - `#marketing-digital`
   - `#branding`
@@ -469,7 +470,9 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 - Cada cuadro muestra el título; «Saber más» abre un `<dialog>` con descripción, tres entregables y CTA a `/presupuesto/`. Sin JS el detalle queda visible en el cuadro.
 - `inc/servicios.php` es la fuente única de títulos, descripciones, entregables, slugs y posiciones de capa; la home y la página de Servicios leen la misma lista.
 - `assets/css/servicios.css` y `assets/js/servicios.js` se encolan solo en `/servicios/`. Los cuadros usan posiciones y capas irregulares; hover, foco y hash los traen al frente y el modal se cierra con botón, fondo y ESC. A ≤980 px pasan a rejilla; sin JS los ocho servicios y su detalle quedan visibles y con movimiento reducido no hay transiciones.
-- Rail lateral con tres nodos y sin índices (Inicio, Servicios y Contacto) y estado activo por sección visible.
+- El mapa de «Cómo se conecta.» agrupa los ocho enlaces en Pensar, Crear y Conectar. Hover, foco y estado activo rellenan solo el enlace apuntado con `--sj-color-blue-deep` y texto hueso; la estación correspondiente gana `.is-active` en su marcador, pero no añade fondo `::before` ni cambia el color de título, texto o índice.
+- Rail lateral con tres nodos y sin índices (Servicios, Conexión y Contacto) en `0/50/100 %` y estado activo por sección visible.
+- `page-servicios.php` declara `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"`: la cabecera se compacta al desaparecer la franja tinta de 64 px del nav, no al terminar un viewport ni al final del panel azul.
 - Enlaces desde las tarjetas de la home y desde el footer. Blog solo se enlaza desde el footer.
 - SEO on-page por servicio pendiente de Yoast en producción.
 

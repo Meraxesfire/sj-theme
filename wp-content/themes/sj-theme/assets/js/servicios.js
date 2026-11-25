@@ -16,6 +16,9 @@
   const rail = document.querySelector('.sj-servicios__rail-progress');
   const railLinks = Array.from(document.querySelectorAll('[data-rail-link]'));
   const railNodes = Array.from(document.querySelectorAll('[data-rail-node]'));
+  const map = document.querySelector('[data-servicios-map]');
+  const mapLinks = map ? Array.from(map.querySelectorAll('[data-servicios-map-link]')) : [];
+  const mapStations = Array.from(document.querySelectorAll('[data-servicios-station]'));
   let opener = null;
   let ticking = false;
 
@@ -24,6 +27,46 @@
   }
 
   cardsRoot.classList.add('has-cards');
+
+  function setMapState(activeLink) {
+    const phase = activeLink ? activeLink.getAttribute('data-servicios-phase') : '';
+
+    mapLinks.forEach(function (link) {
+      link.classList.toggle('is-active', link === activeLink);
+    });
+
+    mapStations.forEach(function (station) {
+      station.classList.toggle('is-active', station.getAttribute('data-servicios-station') === phase);
+    });
+  }
+
+  if (map) {
+    map.addEventListener('focusin', function (event) {
+      const link = event.target.closest('[data-servicios-map-link]');
+
+      if (link) {
+        setMapState(link);
+      }
+    });
+
+    map.addEventListener('focusout', function (event) {
+      if (!map.contains(event.relatedTarget)) {
+        setMapState(null);
+      }
+    });
+
+    map.addEventListener('pointerover', function (event) {
+      const link = event.target.closest('[data-servicios-map-link]');
+
+      if (link) {
+        setMapState(link);
+      }
+    });
+
+    map.addEventListener('pointerleave', function () {
+      setMapState(null);
+    });
+  }
 
   function setSelected(card) {
     cards.forEach(function (item) {

@@ -16,7 +16,7 @@ $sj_lead_parts = [
 $sj_word_index = 0;
 ?>
 
-<section class="sj-container sj-nosotros__hero" aria-labelledby="sj-nosotros-title">
+<section class="sj-container sj-nosotros__hero" id="inicio" aria-labelledby="sj-nosotros-title">
     <p class="sj-eyebrow"><?php esc_html_e('Nosotros', 'sj-theme'); ?></p>
     <h1 id="sj-nosotros-title">
         <?php esc_html_e('Somos la línea', 'sj-theme'); ?><br>

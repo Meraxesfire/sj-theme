@@ -8,7 +8,7 @@ async function scrollPastIntro(page) {
 }
 
 test.describe('cabecera compacta en escritorio', () => {
-  test('pliega el menú y convierte el CTA en icono al terminar la intro de dos viewports', async ({ page }) => {
+  test('pliega el menú y mantiene el CTA con texto al terminar la intro de dos viewports', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'El umbral de portada se prueba en escritorio.');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
@@ -22,8 +22,9 @@ test.describe('cabecera compacta en escritorio', () => {
     await expect(header).not.toHaveClass(/is-condensed/);
     await expect(nav).toBeVisible();
     await expect(burger).toBeHidden();
-    await expect(cta.locator('svg')).toBeHidden();
+    await expect(cta.locator('.sj-header__cta-text')).toBeVisible();
     await expect(cta).toHaveAccessibleName('Pide presupuesto');
+    const ctaLeft = (await cta.boundingBox()).x;
 
     await page.evaluate(() => window.scrollTo({ top: window.innerHeight + 40, behavior: 'instant' }));
 
@@ -35,9 +36,13 @@ test.describe('cabecera compacta en escritorio', () => {
     await expect(header).toHaveClass(/is-condensed/);
     await expect(nav).toBeHidden();
     await expect(burger).toBeVisible();
-    await expect(cta.locator('svg')).toBeVisible();
+    await expect(cta.locator('.sj-header__cta-text')).toBeVisible();
+    await expect(cta.locator('svg')).toHaveCount(0);
     await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(inner).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+    const compactCtaLeft = (await cta.boundingBox()).x;
+    expect(Math.abs(compactCtaLeft - ctaLeft)).toBeLessThanOrEqual(1);
 
     const styles = await cta.evaluate((element) => {
       const computed = getComputedStyle(element);
@@ -45,12 +50,14 @@ test.describe('cabecera compacta en escritorio', () => {
         background: computed.backgroundColor,
         boxShadow: computed.boxShadow,
         width: element.getBoundingClientRect().width,
+        height: element.getBoundingClientRect().height,
       };
     });
 
     expect(styles.background).toBe('rgb(55, 114, 255)');
     expect(styles.boxShadow).not.toBe('none');
-    expect(styles.width).toBe(44);
+    expect(styles.width).toBeGreaterThan(44);
+    expect(styles.height).toBeGreaterThanOrEqual(44);
     await expect(cta).toHaveAccessibleName('Pide presupuesto');
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
@@ -74,6 +81,37 @@ test.describe('cabecera compacta en escritorio', () => {
     await expect(header).not.toHaveClass(/is-condensed/);
 
     await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.1, behavior: 'instant' }));
+    await expect(header).toHaveClass(/is-condensed/);
+    await expect(page.locator('.sj-nav')).toBeHidden();
+    await expect(page.locator('.sj-burger')).toBeVisible();
+  });
+
+  test('compalta en Servicios al salir la franja tinta de 64 px del nav', async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'El umbral de portada se prueba en escritorio.');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/servicios/');
+
+    const header = page.locator('.sj-header');
+    const collapse = page.locator('[data-header-collapse]');
+    await expect(collapse).toHaveAttribute('data-header-collapse-target', '#servicios-lista');
+    await expect(collapse).toHaveAttribute('data-header-collapse-edge', 'top');
+    await expect(header).not.toHaveClass(/is-condensed/);
+
+    const bounds = await page.evaluate(() => {
+      const section = document.querySelector('#servicios-lista');
+      return {
+        top: section.getBoundingClientRect().top + window.scrollY,
+        viewport: window.innerHeight
+      };
+    });
+
+    expect(bounds.top).toBeLessThan(bounds.viewport);
+
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), bounds.top - 8);
+    await expect(header).not.toHaveClass(/is-condensed/);
+    await expect(page.locator('.sj-nav')).toBeVisible();
+
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), bounds.top + 8);
     await expect(header).toHaveClass(/is-condensed/);
     await expect(page.locator('.sj-nav')).toBeHidden();
     await expect(page.locator('.sj-burger')).toBeVisible();
@@ -116,7 +154,8 @@ test.describe('cabecera compacta en móvil', () => {
     await expect(header).toHaveClass(/is-condensed/);
     await expect(burger).toBeVisible();
     await expect(cta).toBeVisible();
-    await expect(cta.locator('svg')).toBeVisible();
+    await expect(cta.locator('.sj-header__cta-text')).toBeVisible();
+    await expect(cta.locator('svg')).toHaveCount(0);
     await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(inner).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 

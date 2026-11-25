@@ -2,6 +2,8 @@
 
 Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_progress` a la vez.
 
+**Estado global 25/11/2026:** fases 0–3 cerradas en local; home, Nosotros y Servicios aprobados. Última suite: 208 pruebas, 159 superadas y 49 omitidas; linters, PHP y `git diff --check` en verde. Quedan F2-04 y F3-05 para producción y las fases 4–7 pendientes. Sin commit ni despliegue.
+
 ## Fase Previa — Decisiones, inventario y documentación
 
 - [x] **PRE-01** Inventariar la web actual (posts, páginas, categorías, etiquetas, autor, medios).
@@ -12,7 +14,8 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **PRE-06** Crear `AGENTS.md`, `docs/specs.md`, `docs/plan.md`, `docs/tasks.md`.
 - [x] **PRE-07** Documentar el CPT, la migración, el SEO, el despliegue y la guía del editor.
 - [x] **PRE-08** Crear el prototipo de `/proyectos/` (rejilla + modal + cabecera responsive).
-- [ ] **PRE-09** Revisión final del usuario sobre la documentación, el manual y el prototipo.
+- [x] **PRE-09** Revisión final del usuario sobre la documentación, el manual y el prototipo; documentación y manual vigentes según `AGENTS.md`.
+- [x] **PRE-10** Auditoría documental del 25/11/2026: estados de fases, umbrales de cabecera, hover del mapa, recuentos E2E y guías operativas reconciliados con el código y las decisiones aprobadas.
 
 ## Fase 0 — Fundaciones y esqueleto del tema
 
@@ -36,7 +39,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 
 ## Fase 1 — Home
 
-- [ ] **F1-01** Definir la estructura de secciones y el copy aprobado.
+- [x] **F1-01** Definir la estructura de secciones y el copy aprobado.
 - [x] **F1-02** Crear `front-page.php` con el viewport principal y el `h1` accesible.
 - [x] **F1-03** Implementar bloque de servicios (8).
 - [x] **F1-04** Implementar bloque de proyectos destacados (retirado de la home posteriormente en F1-20).
@@ -45,8 +48,8 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F1-07** Bloque de últimos posts retirado de la home; Blog solo se enlaza desde el footer y `posts.php` no se carga.
 - [x] **F1-08** Implementar CTA final con enlaces a `/presupuesto/` y `/contacto/`; el modal global queda para su fase.
 - [ ] **F1-09** Configurar SEO on-page y schema Organization/WebSite.
-- [ ] **F1-10** Ajustada la tipografía móvil de la home; E2E responsive, teclado y axe superados el 19/11/2026. Pendiente Lighthouse y revisión visual final.
-- [ ] **F1-11** Actualizar `docs/qa/fase-1.md` y cerrar la fase.
+- [x] **F1-10** Ajustada la tipografía móvil de la home; E2E responsive, teclado y axe superados el 19/11/2026. Revisión visual aprobada; Lighthouse de producción sigue pendiente.
+- [x] **F1-11** Actualizar `docs/qa/fase-1.md` y cerrar la fase en local; Yoast y Lighthouse de producción quedan como avisos.
 - [x] **F1-12** Implementar la intro animada de la home (cortina + logo partido) con el vídeo de marca debajo, póster de respaldo, `prefers-reduced-motion` y `h1` accesible.
 - [x] **F1-13** Restaurada la intro con el vídeo como capa inferior; apertura por scroll verificada.
 - [x] **F1-14** Contorno azul aplicado a «línea»; verificado en `intro.spec.js` y en el E2E completo del 19/11/2026.
@@ -77,7 +80,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F1-39** Logo a la derecha del título ampliado; geometría verificada en nueve tamaños.
 - [x] **F1-40** Presupuesto retirado del menú local y del respaldo; CTA conservado y navegación verificada. El formulario/modal y los menús de otros entornos se gestionan en Fase 5 y despliegue.
 - [x] **F1-41** Cabecera compacta uniforme desde el inicio; sustituida por F1-57, que compacta al terminar la intro de dos viewports.
-- [x] **F1-57** Cabecera compacta al terminar la intro de dos viewports en portada: hamburguesa + CTA azul flotante con icono de documento y sombra, barra transparente con contraste por zonas y estado compartido con el compacto por ancho. Sin centinela: `IntersectionObserver` observa `[data-intro]`. Verificada en `header-compact.spec.js`, `smoke.spec.js` y E2E completo: 102 superadas y 30 omitidas el 19/11/2026. Numerada F1-57 porque F1-43 ya estaba asignada a la sección de confianza.
+- [x] **F1-57** Cabecera compacta al terminar la intro de dos viewports en portada: hamburguesa + CTA azul flotante con el texto «Pide presupuesto», sombra, compensación de posición para evitar el salto al aparecer la hamburguesa, barra transparente con contraste por zonas y estado compartido con el compacto por ancho. Sin centinela: `IntersectionObserver` observa `[data-intro]`. Verificada en `header-compact.spec.js`, `smoke.spec.js` y E2E completo: 146 superadas y 46 omitidas el 24/11/2026. Numerada F1-57 porque F1-43 ya estaba asignada a la sección de confianza.
 - [x] **F1-43** Sección de confianza en fondo hueso, texto tinta y acento azul; pruebas responsive y axe superadas.
 - [x] **F1-44** Animación de «Ver más» probada con hover, foco y movimiento reducido; enlace accesible fuera de la lista y colocado junto al texto.
 - [x] **F1-45** Frase del título de confianza resaltada; pruebas de color, nombre accesible y responsive superadas.
@@ -109,7 +112,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F2-08** E2E de contenido, enlaces, 320 px y axe en verde: 9 superadas en la ejecución focal de escritorio del 20/11/2026.
 - [ ] **F2-04** Pendiente de SEO on-page con Yoast y Lighthouse de producción.
 - [x] **F2-05** Copy aprobado por el usuario el 19/11/2026 sin equipo ni porcentajes; el 20/11/2026 aprueba además recuperar «soluciones innovadoras» como keyword del lead. El 20/11/2026 pide cifras de ejemplo en la misión; más tarde elimina la nota visible y se conserva la condición de ejemplo solo en documentación y etiqueta accesible.
-- [x] **F2-09** Umbral de cabecera declarativo por plantilla: portada 2 viewports, Nosotros `1`, genéricas/legales `0,25` y ancho ≤1024 px desde el inicio.
+- [x] **F2-09** Umbral de cabecera declarativo por plantilla: portada 2 viewports, Nosotros `1`, Servicios borde superior de `#servicios-lista` al desaparecer la franja tinta de 64 px, genéricas/legales `0,25` y ancho ≤1024 px desde el inicio.
 - [x] **F2-10** Correcciones visuales de Nosotros: línea dibujada en el hero, spacing reducido, lead con keywords, morph líquido de la misión, títulos de disciplinas alineados con la home, paso activo invertido y CTA centrado.
 - [x] **F2-11** Documentación y verificación actualizadas: `lint:css`, `lint:js`, `php -l`, `git diff --check` y E2E completo en verde con 152 pruebas, 115 superadas y 37 omitidas.
 - [x] **F2-12** Segunda ronda de correcciones visuales: hero sin animación de texto, lead invertido con keywords apiladas y logo final, misión con efecto líquido invertido y centrada, rail con «Enfoque» y CTA único de servicios sobre blanco.
@@ -125,6 +128,8 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F2-22** Undécima ronda de Nosotros: el rail se desactiva por completo en el hero y al volver arriba, trazos reducidos a 0,2 con pincel de artista y párrafo de criterio movido encima del texto líquido. Verificación completa en verde con 164 pruebas, 125 superadas y 39 omitidas.
 - [x] **F2-23** Duodécima ronda de correcciones visuales: cierre del enfoque sin iconos y con dos líneas finas sincronizadas con el monograma, rail oculto a ≤760 px y descripción de servicios de la home en blanco sin placa, con texto grande y CTAs alineados por `flex: 1`; el peso se ajustó después en F2-24. Verificación completa en verde con 166 pruebas, 126 superadas y 40 omitidas.
 - [x] **F2-24** Decimotercera ronda de correcciones visuales: descripción de servicios en blanco fino de 24 px / 400 sin placa, monograma del enfoque centrado con el bloque final de keywords, dos líneas de 2 px en azul profundo con nodo circular de 8 px como el recorrido de proceso y gap de 24–40 px entre el párrafo de misión y su animación. Verificación completa en verde con 166 pruebas, 126 superadas y 40 omitidas.
+- [x] **F2-25** Rail de Nosotros con «Inicio» como primer enlace hacia `#inicio`, nodo de comienzo con el mismo estado blanco del resto, activo en el hero y al volver arriba. Verificación completa en verde el 24/11/2026 con 198 pruebas, 151 superadas y 47 omitidas a 2 workers.
+- [x] **F2-26** Corrección del menú del rail de Nosotros: bajado a 12 px del borde inferior para no solapar la línea a 1280 × 720, con prueba de geometría dedicada. Verificación completa en verde el 24/11/2026 con 202 pruebas, 154 superadas y 48 omitidas a 2 workers.
 
 ## Fase 3 — Servicios
 
@@ -136,6 +141,11 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F3-06** Verificación local de anclas, teclado, axe, sin JS, overflow en 320/390/768/1024/1440 y Lighthouse configurado para `/servicios/`. Lighthouse local: rendimiento `0,79` en Servicios (`0,76` en la home de referencia) y SEO `0,61` como aviso por `noindex`; producción queda pendiente.
 - [x] **F3-07** `docs/qa/fase-3.md`, `docs/specs.md`, `docs/tests.md`, `GUIA-DEL-TEMA.md` y `AGENTS.md` actualizados el 20/11/2026.
 - [x] **F3-08** Rediseño de Servicios el 23/11/2026 tras el rechazo de la órbita: ocho cuadros solapados, «Saber más» con modal accesible y CTA a presupuesto, retirada de índices del rail. Etiquetas del rail agrupadas abajo como en Nosotros; el progreso interpola entre nodos y cada salto termina en su fracción exacta. Verificación local: 22 pruebas (18 superadas y 4 omitidas), suite completa con 144 superadas y 44 omitidas a 2 workers, linters y PHP en verde. Restaurado `.sj-service__text` a 24 px / 400 en la home tras detectar regresión de contraste. Ajustado el hueco azul inferior del bloque de tarjetas con un `margin-bottom` negativo responsive, sin alterar las posiciones `x/y` elegidas.
+- [x] **F3-09** Nuevo inicio de Servicios el 24/11/2026: se retira el include de `intro.php`, el panel azul abre con el `h1` «Ocho maneras de conectar.», se añade `#servicios-conexion` con línea SVG y tres estaciones alimentadas por el campo `fase` de `sj_get_services()`, y el rail pasa a Servicios/Conexión/Contacto en `0/50/100 %`. Verificación completa en verde con 198 pruebas, 151 superadas y 47 omitidas a 2 workers, linters, PHP y `git diff --check`.
+- [x] **F3-10** Correcciones visuales de Servicios el 24/11/2026: «maneras de conectar.» en tinta, padding inferior azul reducido a 24–40 px, eyebrow «Una sola línea que lo conecta todo», lede «Estrategia, forma y técnica en una misma línea.» sobre azul eléctrico con texto blanco de 24 px y hover/foco/activo del mapa con fondo azul profundo y texto blanco. Verificación completa en verde con 202 pruebas, 154 superadas y 48 omitidas a 2 workers, linters, PHP y `git diff --check`.
+- [x] **F3-11** Ajustes finales de Servicios el 24/11/2026: hueco azul recortado con `margin-bottom` negativo sin acercar las tarjetas (40–160 px en escritorio, 24 px a ≤980 px), hover/foco individual del mapa con relleno de izquierda a derecha en `--sj-color-blue` y texto `--sj-color-ink`, corregido en F3-12 a `--sj-color-blue-deep` con texto hueso, y «línea» en tinta dentro de la lede. El test de geometría espera `document.fonts.ready` para evitar mediciones antes de cargar la fuente. Verificación completa en verde con 204 pruebas, 156 superadas y 48 omitidas a 2 workers, linters, PHP y `git diff --check`.
+- [x] **F3-12** Corrección de hover del mapa el 24/11/2026: se retira el fondo cuadrado añadido a Pensar, Crear y Conectar; solo los enlaces del mapa vuelven a rellenarse de izquierda a derecha con `--sj-color-blue-deep` y su texto pasa a blanco hueso en hover, foco y activo. Las estaciones conservan el color de título, texto e índice y solo actualizan su marcador con `.is-active`. El test de geometría mide la posición sin transformar de las tarjetas para evitar variaciones por rotación y rejilla móvil. Verificación completa en verde con 206 pruebas, 158 superadas y 48 omitidas a 2 workers, linters, PHP y `git diff --check`.
+- [x] **F3-13** Umbral de cabecera en Servicios el 24/11/2026: al haberse eliminado el primer viewport, la cabecera ya no compacta al cumplir `innerHeight`. Tras corregir la interpretación, `data-header-collapse-target="#servicios-lista"` con `data-header-collapse-edge="top"` compacta cuando desaparece la franja tinta de 64 px del nav y el bloque azul llega al borde superior. Verificado en `header-compact.spec.js` junto a portada, Nosotros, genéricas, móvil y sin JS; suite completa con 208 pruebas, 159 superadas y 49 omitidas a 2 workers, linters, PHP y `git diff --check`.
 
 ## Fase 4 — Proyectos
 
@@ -169,7 +179,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 
 ## Fase 6 — Blog y categorías
 
-- [x] **F6-01** Listado y paginación en `index.php`; página `blog` creada y asignada como página de entradas en local el 19/11/2026.
+- [x] **F6-01** Listado y paginación en `index.php`; página `blog` creada y asignada como página de entradas en local el 19/11/2026. Trabajo adelantado; la Fase 6 sigue pendiente en el estado global.
 - [ ] **F6-02** Crear `single.php` con contenido, meta y relacionados.
 - [ ] **F6-03** Crear `category.php` con título y descripción.
 - [ ] **F6-04** Crear `search.php` con resultados y estado vacío.

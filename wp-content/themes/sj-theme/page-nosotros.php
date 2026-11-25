@@ -10,14 +10,15 @@ get_header();
 <aside class="sj-nosotros__rail" aria-label="<?php esc_attr_e('Progreso de lectura', 'sj-theme'); ?>">
     <div class="sj-nosotros__rail-line" aria-hidden="true">
         <span class="sj-nosotros__rail-progress"></span>
-        <span class="sj-nosotros__rail-node sj-nosotros__rail-node--start"></span>
+        <span class="sj-nosotros__rail-node sj-nosotros__rail-node--start" data-rail-node="#inicio"></span>
         <span class="sj-nosotros__rail-node sj-nosotros__rail-node--enfoque" data-rail-node="#enfoque"></span>
         <span class="sj-nosotros__rail-node sj-nosotros__rail-node--mision" data-rail-node="#mision"></span>
         <span class="sj-nosotros__rail-node sj-nosotros__rail-node--disciplinas" data-rail-node="#disciplinas"></span>
         <span class="sj-nosotros__rail-node sj-nosotros__rail-node--proceso" data-rail-node="#proceso"></span>
     </div>
     <nav class="sj-nosotros__rail-nav" aria-label="<?php esc_attr_e('Secciones de la página', 'sj-theme'); ?>">
-        <a class="is-active" href="#enfoque" aria-current="location"><?php esc_html_e('Enfoque', 'sj-theme'); ?></a>
+        <a class="is-active" href="#inicio" aria-current="location"><?php esc_html_e('Inicio', 'sj-theme'); ?></a>
+        <a href="#enfoque"><?php esc_html_e('Enfoque', 'sj-theme'); ?></a>
         <a href="#mision"><?php esc_html_e('Misión', 'sj-theme'); ?></a>
         <a href="#disciplinas"><?php esc_html_e('Disciplinas', 'sj-theme'); ?></a>
         <a href="#proceso"><?php esc_html_e('Proceso', 'sj-theme'); ?></a>

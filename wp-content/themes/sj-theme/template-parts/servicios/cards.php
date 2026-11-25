@@ -5,12 +5,13 @@ $sj_services = sj_get_services();
 ?>
 <section class="sj-servicios__cards-section" id="servicios-lista" data-rail-section aria-labelledby="sj-servicios-cards-title">
     <div class="sj-container">
-        <h2 class="sj-servicios__cards-title" id="sj-servicios-cards-title">
-            <?php esc_html_e('Ocho maneras de conectar.', 'sj-theme'); ?>
-        </h2>
-        <h3 class="sj-servicios__cards-subtitle" id="sj-servicios-cards-subtitle">
+        <h1 class="sj-servicios__cards-title" id="sj-servicios-cards-title">
+            <?php esc_html_e('Ocho', 'sj-theme'); ?>
+            <span class="sj-servicios__cards-title-accent"><?php esc_html_e('maneras de conectar.', 'sj-theme'); ?></span>
+        </h1>
+        <p class="sj-servicios__cards-subtitle" id="sj-servicios-cards-subtitle">
             <?php esc_html_e('Con tus clientes y contigo.', 'sj-theme'); ?>
-        </h3>
+        </p>
 
         <div class="sj-servicios__cards" data-servicios-cards>
             <?php foreach ($sj_services as $sj_service) : ?>

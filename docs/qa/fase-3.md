@@ -21,7 +21,44 @@
 - [x] Blog solo como enlace del footer; ausente en home y menú principal.
 - [x] Copy en español y con la voz de marca.
 - [x] Sin promesas ni cifras inventadas.
-- [x] Rail lateral con tres nodos y sin índices: Inicio, Servicios y Contacto.
+- [x] Rail lateral con tres nodos y sin índices: Servicios, Conexión y Contacto en `0/50/100 %`, con «Servicios» activo arriba.
+
+## Apertura y conexión — 24/11/2026
+
+- [x] No queda el bloque de título independiente: `template-parts/servicios/intro.php` no se incluye y el panel azul abre con el `h1` «Ocho maneras de conectar.».
+- [x] `#servicios-conexion` muestra «Cómo se conecta.», tres estaciones Pensar/Crear/Conectar, ocho enlaces reales y una línea SVG decorativa oculta a lectores de pantalla.
+- [x] Los servicios declaran `fase`; hover o foco ilumina el enlace apuntado y marca su estación, sin JS la línea y los ocho enlaces siguen visibles.
+- [x] `npx playwright test tests/e2e/page-servicios.spec.js tests/e2e/nosotros.spec.js --workers=2`: 60 pruebas, 45 superadas y 15 omitidas.
+- [x] Suite completa: 198 pruebas, 151 superadas y 47 omitidas; linters, PHP y `git diff --check` en verde.
+
+## Correcciones visuales — 24/11/2026
+
+- [x] El `h1` mantiene «Ocho» en hueso y pone «maneras de conectar.» en tinta (`rgb(11, 15, 26)`).
+- [x] El padding inferior del panel azul baja a 24–40 px y el cierre se recorta con `margin-bottom` negativo sin alterar las posiciones de las tarjetas; el hueco final es de 114 px a 1440 px, 108 px a 981 px y 24–25 px a 980 px o menos.
+- [x] El eyebrow de Conexión dice «Una sola línea que lo conecta todo» y la lede «Estrategia, forma y técnica en una misma línea.» usa fondo `rgb(55, 114, 255)` con texto blanco de 24 px y «línea» en `rgb(11, 15, 26)`, sin violaciones de contraste en axe.
+- [x] Hover, foco y estado activo rellenan solo el enlace apuntado; la estación correspondiente marca su nodo con `.is-active`, pero no añade `::before` ni cambia título, texto o índice. En esta corrección un `::before` del enlace rellenaba `rgb(55, 114, 255)` de izquierda a derecha con texto `rgb(11, 15, 26)`, después ajustado a fondo profundo y texto hueso en F3-12; antes el `a:hover` global dejaba las letras en hueso y el fondo no era legible.
+- [x] `npx playwright test tests/e2e/page-servicios.spec.js tests/e2e/nosotros.spec.js --workers=2`: 64 pruebas, 48 superadas y 16 omitidas; suite completa con 202 pruebas, 154 superadas y 48 omitidas; `npm run lint:css`, `npm run lint:js`, `npm run test:unit`, PHP y `git diff --check` en verde.
+
+## Ajustes finales — 24/11/2026
+
+- [x] El remate azul baja sin mover las tarjetas: `margin-bottom: calc(-1 * clamp(96px, calc(23vw - 132px), 240px))` en escritorio y `0` a ≤980 px; hueco medido de 114 px a 1440 px, 108 px a 981 px y 24–25 px a 980 px.
+- [x] El test de geometría espera `document.fonts.ready` y mide la posición sin transformar de las tarjetas; con `getBoundingClientRect` la rotación y la rejilla móvil daban lecturas erráticas de 34,8 px y 1090 px.
+- [x] Hover y foco del mapa son individuales, con relleno `scaleX(0)` → `scaleX(1)` de izquierda a derecha; «línea» usa tinta dentro de la lede.
+- [x] Suite completa: 204 pruebas, 156 superadas y 48 omitidas; `npm run lint:css`, `npm run lint:js`, `npm run test:unit`, `php -l`, `git diff --check` en verde.
+
+## Corrección de hover del mapa — 24/11/2026
+
+- [x] Pensar, Crear y Conectar no añaden fondo cuadrado al hover: su `::before` no existe y título, texto e índice conservan `rgb(11, 15, 26)` y `rgb(36, 86, 214)`.
+- [x] Solo el enlace apuntado del mapa rellena `rgb(36, 86, 214)` de izquierda a derecha y cambia su texto a `rgb(247, 247, 247)` en hover, foco y activo; el fondo se oscurece respecto a `rgb(55, 114, 255)` para que el blanco tenga contraste.
+- [x] Al hacer hover en un enlace dentro de una estación, el texto de la estación no cambia y axe no reporta violaciones críticas ni serias.
+- [x] Suite completa: 206 pruebas, 158 superadas y 48 omitidas; `npm run lint:css`, `npm run lint:js`, `npm run test:unit`, `php -l`, `git diff --check` en verde.
+
+## Umbral de cabecera en Servicios — 24/11/2026
+
+- [x] `page-servicios.php` declara `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"` además de `data-header-collapse="1"`; `header.js` usa el borde superior del objetivo cuando el borde es `top`.
+- [x] A 1440 × 900 el bloque azul empieza en y=64, justo tras la franja tinta del nav; la cabecera sigue completa en `top - 8`, se compacta en `top + 8`, con `.sj-nav` oculta y `.sj-burger` visible.
+- [x] No cambian el umbral de dos viewports de portada, el de un viewport de Nosotros, el de `0,25` de plantillas genéricas ni el compacto por ancho en móvil.
+- [x] Verificación en `header-compact.spec.js`: 14 pruebas, 8 superadas y 6 omitidas; suite completa con 208 pruebas, 159 superadas y 49 omitidas; `npm run lint:css`, `npm run lint:js`, `npm run test:unit`, `php -l`, `git diff --check` en verde.
 
 ## Navegación
 
@@ -87,4 +124,5 @@
 ## Firma
 
 - [x] Revisado por desarrollo.
-- [ ] Revisado por el usuario.
+- [x] Revisado por el usuario.
+- [x] Fase cerrada en local; F3-05 y Lighthouse de producción permanecen como avisos.

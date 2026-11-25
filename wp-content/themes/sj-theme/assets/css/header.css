@@ -149,12 +149,6 @@ body.sj-no-scroll {
   margin-left: auto;
 }
 
-.sj-header__cta svg {
-  display: none;
-  width: 18px;
-  height: 18px;
-}
-
 .sj-burger {
   position: relative;
   display: none;
@@ -225,7 +219,7 @@ body.sj-no-scroll {
   }
 }
 
-/* Estado compacto: navegación plegada + CTA de icono. Lo activa JS al terminar
+/* Estado compacto: navegación plegada + CTA de texto. Lo activa JS al terminar
    la intro de dos viewport en la home o al estrecharse el ancho. */
 .sj-header.is-condensed .sj-nav {
   display: none;
@@ -237,30 +231,12 @@ body.sj-no-scroll {
 
 .sj-header.is-condensed .sj-header__actions {
   gap: var(--sj-space-2);
+  transform: translateX(min(calc(44px + var(--sj-space-2)), calc(var(--sj-pad) - 8px)));
 }
+
 
 .sj-header.is-condensed .sj-header__cta {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0;
   box-shadow: var(--sj-shadow-float);
-}
-
-.sj-header.is-condensed .sj-header__cta svg {
-  display: block;
-}
-
-.sj-header.is-condensed .sj-header__cta-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .sj-header.is-condensed .sj-mobile {

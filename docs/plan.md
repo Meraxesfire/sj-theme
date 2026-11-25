@@ -4,15 +4,17 @@
 
 | Fase | Nombre | Estado | Depende de |
 |---|---|---|---|
-| Previa | Decisiones, inventario y documentación | En revisión | — |
+| Previa | Decisiones, inventario y documentación | Completada | — |
 | 0 | Fundaciones y esqueleto del tema | Completada técnicamente | Previa |
 | 1 | Home | Completada en local | 0 |
 | 2 | Nosotros | Completada en local; solo F2-04 pendiente de producción | 0 |
 | 3 | Servicios | Completada en local; F3-05 y Lighthouse de producción pendientes | 0 |
 | 4 | Proyectos (CPT + rejilla + modal) | Pendiente | 0 |
 | 5 | Contacto y presupuesto | Pendiente | 0 |
-| 6 | Blog y categorías | Pendiente | 0 |
+| 6 | Blog y categorías | Pendiente; F6-01 avanzado en local | 0 |
 | 7 | Migración, SEO, QA y lanzamiento | Pendiente | 1–6 |
+
+**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. Última verificación: 208 pruebas E2E (159 superadas y 49 omitidas), linters, PHP y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, las fases 4–7 y todo despliegue en cdmon. Sin commit ni publicación.
 
 ## Fase Previa — Decisiones, inventario y documentación
 
@@ -79,7 +81,7 @@
 
 - `page-nosotros.php` con hero, enfoque, misión, servicios, proceso y CTA; sin bloque de equipo.
 - Contenido real tomado de la web actual; sin cifras ni testimonios inventados.
-- Cabecera con umbral declarativo: portada 2 viewports, Nosotros 1 y genéricas/legales 0,25; a ≤1024 px sigue compacta desde el inicio.
+- Cabecera con umbral declarativo: portada 2 viewports, Nosotros 1, Servicios al desaparecer la franja tinta de 64 px del nav y genéricas/legales 0,25; a ≤1024 px sigue compacta desde el inicio.
 - Rail lateral con «Enfoque» y CTA único a `/servicios/`; se retira el enlace a proyectos de esta página.
 - Prototipo `prototype/nosotros.html` con dirección visual Awwwards para aprobación.
 

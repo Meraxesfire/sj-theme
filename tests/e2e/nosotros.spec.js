@@ -12,10 +12,11 @@ test('la página Nosotros usa el contenido real y el rail con Enfoque', async ({
   await expect(page.locator('.sj-nosotros__morph-stage')).toContainText('realidades');
   await expect(page.locator('.sj-nosotros__kw')).toHaveCount(3);
   await expect(page.locator('#enfoque')).toHaveCount(1);
-  await expect(page.locator('.sj-nosotros__rail-nav a')).toHaveCount(4);
+  await expect(page.locator('.sj-nosotros__rail-nav a')).toHaveCount(5);
+  await expect(page.locator('.sj-nosotros__rail-nav a[href="#inicio"]')).toHaveCount(1);
   await expect(page.locator('.sj-nosotros__rail-nav a[href="#enfoque"]')).toHaveCount(1);
-  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveCount(0);
-  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveCount(0);
+  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveText('Inicio');
+  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveAttribute('data-rail-node', '#inicio');
   await expect(page.locator('.sj-nosotros__rail-nav a[href="#enfoque"]')).not.toHaveAttribute('aria-current', 'location');
   await expect(page.locator('.sj-nosotros__disciplina')).toHaveCount(0);
   await expect(page.locator('.sj-nosotros__services-panel')).toHaveCount(1);
@@ -55,14 +56,17 @@ test('el rail ilumina el enlace de la sección visible', async ({ page }) => {
 
   await expect(page.locator('.sj-nosotros__rail-node')).toHaveCount(5);
   await expect(page.locator('.sj-nosotros__rail-dot')).toHaveCount(0);
+  await expect(page.locator('.sj-nosotros__rail-nav a')).toHaveText(['Inicio', 'Enfoque', 'Misión', 'Disciplinas', 'Proceso']);
   const navDot = await page.locator('.sj-nosotros__rail-nav a').first().evaluate((element) => getComputedStyle(element, '::before').content);
   expect(navDot).toBe('none');
   const fractions = await page.locator('.sj-nosotros__rail-node').evaluateAll((elements) => elements.map((element) => Number.parseFloat(getComputedStyle(element).getPropertyValue('--sj-rail-node'))));
   expect(fractions).toEqual([0, 25, 50, 75, 100]);
+  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveText('Inicio');
+  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveAttribute('data-rail-node', '#inicio');
   const initialProgress = await page.locator('.sj-nosotros__rail-progress').evaluate((element) => Number(element.style.getPropertyValue('--sj-scroll')));
   expect(initialProgress).toBe(0);
 
-  for (const id of ['#enfoque', '#mision', '#disciplinas', '#proceso']) {
+  for (const id of ['#inicio', '#enfoque', '#mision', '#disciplinas', '#proceso']) {
     await page.evaluate((target) => {
       document.querySelector(target).scrollIntoView({ block: 'start', behavior: 'instant' });
     }, id);
@@ -87,9 +91,9 @@ test('el rail ilumina el enlace de la sección visible', async ({ page }) => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
 
-  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveCount(0);
-  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveCount(0);
-  await expect(page.locator('.sj-nosotros__rail-nav a[aria-current]')).toHaveCount(0);
+  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveText('Inicio');
+  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveAttribute('data-rail-node', '#inicio');
+  await expect(page.locator('.sj-nosotros__rail-nav a[aria-current]')).toHaveText('Inicio');
   await expect.poll(async () => page.locator('.sj-nosotros__rail-progress').evaluate((element) => Number(element.style.getPropertyValue('--sj-scroll')))).toBe(0);
 });
 
@@ -108,6 +112,37 @@ test('el rail separa por igual inicio, Enfoque y el resto de nodos', async ({ pa
 
   const lineHeight = await page.locator('.sj-nosotros__rail-line').evaluate((element) => element.getBoundingClientRect().height);
   expect(lineHeight).toBeGreaterThan(420);
+});
+
+test('el menú del rail baja sin solapar la línea en viewports cortos', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'La geometría del rail vertical se mide en escritorio.');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/nosotros/');
+
+  const layout = await page.evaluate(() => {
+    const line = document.querySelector('.sj-nosotros__rail-line').getBoundingClientRect();
+    const nav = document.querySelector('.sj-nosotros__rail-nav').getBoundingClientRect();
+
+    return { gap: nav.top - line.bottom, bottom: nav.bottom };
+  });
+
+  expect(layout.gap).toBeGreaterThanOrEqual(16);
+  expect(layout.bottom).toBeLessThanOrEqual(720);
+});
+
+test('el enlace Inicio del rail vuelve al hero', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'El rail solo se muestra en escritorio.');
+  await page.goto('/nosotros/');
+  await page.evaluate(() => {
+    const target = document.querySelector('#proceso');
+    window.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+  });
+
+  await page.locator('.sj-nosotros__rail-nav a[href="#inicio"]').click();
+
+  await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect(page.locator('.sj-nosotros__rail-nav a.is-active')).toHaveText('Inicio');
+  await expect(page.locator('.sj-nosotros__rail-node.is-active')).toHaveAttribute('data-rail-node', '#inicio');
 });
 
 test('el hero reduce tamaño, dibuja la línea desde arriba y resalta con contorno azul', async ({ page }) => {
@@ -252,6 +287,7 @@ test('el enfoque apila keywords, cierra con el monograma y enmarca con dos líne
 });
 
 test('la cabecera cambia al logo negro sobre los bloques claros de Nosotros', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'El muestreo de contraste se comprueba en escritorio.');
   await page.goto('/nosotros/');
 
   for (const selector of ['#enfoque', '#disciplinas']) {

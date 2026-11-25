@@ -150,7 +150,7 @@ docker compose down
 11. **robots.txt:** permitir público, bloquear admin, incluir sitemap.
 12. **GSC:** verificar propiedad y enviar `sitemap_index.xml`.
 13. **Caché:** purgar la caché del hosting y del navegador.
-14. **Cabecera compacta:** comprobar en portada que, al terminar la intro de dos viewports (cortinilla y vídeo), el menú se pliega en hamburguesa y el CTA azul con icono aparece a su lado, con la barra aún transparente; al volver arriba debe recuperarse la navegación completa. No hace falta crear un segundo menú: la hamburguesa muestra el mismo menú `primary`.
+14. **Cabecera compacta:** comprobar en portada que, al terminar la intro de dos viewports (cortinilla y vídeo), el menú se pliega en hamburguesa y el CTA azul con el texto «Pide presupuesto» aparece a su lado sin saltar de posición, con la barra aún transparente; al volver arriba debe recuperarse la navegación completa. En Servicios el cambio debe ocurrir al desaparecer la franja tinta de 64 px del nav, justo cuando empieza el bloque azul, no al cumplir un viewport. No hace falta crear un segundo menú: la hamburguesa muestra el mismo menú `primary`.
 15. **Backup:** crear uno posterior al lanzamiento.
 
 ### `wp-config.php` en producción

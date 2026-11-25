@@ -6,6 +6,9 @@
   const mobile = document.getElementById('sj-mobile');
   const intro = document.querySelector('[data-intro]');
   const collapseTrigger = document.querySelector('[data-header-collapse]');
+  const collapseTargetSelector = collapseTrigger ? collapseTrigger.dataset.headerCollapseTarget : null;
+  const collapseTarget = collapseTargetSelector ? document.querySelector(collapseTargetSelector) : null;
+  const collapseEdge = collapseTrigger && collapseTrigger.dataset.headerCollapseEdge === 'top' ? 'top' : 'bottom';
 
   if (!header) {
     return;
@@ -18,7 +21,15 @@
   let ticking = false;
 
   function isPastCollapse() {
-    return intro ? pastHero : window.scrollY >= window.innerHeight * collapseThreshold;
+    if (intro) {
+      return pastHero;
+    }
+
+    if (collapseTarget) {
+      return collapseTarget.getBoundingClientRect()[collapseEdge] <= 0;
+    }
+
+    return window.scrollY >= window.innerHeight * collapseThreshold;
   }
 
   function isCompact() {

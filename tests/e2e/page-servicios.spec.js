@@ -1,16 +1,66 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('la plantilla Servicios tiene un único h1 y un rail sin índices', async ({ page }) => {
+test('la plantilla Servicios abre en el bloque azul y tiene un rail sin índices', async ({ page }) => {
   await page.goto('/servicios/');
 
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveAccessibleName('Servicios');
+  await expect(page.locator('h1')).toHaveAccessibleName('Ocho maneras de conectar.');
+  await expect(page.locator('.sj-servicios__cards-title-accent')).toHaveText('maneras de conectar.');
+  const accentColor = await page.locator('.sj-servicios__cards-title-accent').evaluate((element) => getComputedStyle(element).color);
+  expect(accentColor).toBe('rgb(11, 15, 26)');
+  await expect(page.locator('.sj-servicios__intro')).toHaveCount(0);
+  await expect(page.locator('#servicios-inicio')).toHaveCount(0);
   await expect(page.locator('.sj-servicios__rail-node')).toHaveCount(3);
   await expect(page.locator('.sj-servicios__rail-index')).toHaveCount(0);
-  await expect(page.locator('.sj-servicios__rail-nav a')).toHaveText(['Inicio', 'Servicios', 'Contacto']);
+  await expect(page.locator('.sj-servicios__rail-nav a')).toHaveText(['Servicios', 'Conexión', 'Contacto']);
   await expect(page.locator('[data-rail-section]')).toHaveCount(3);
-  await expect(page.locator('.sj-servicios__rail-nav a[aria-current="location"]')).toHaveText('Inicio');
+
+  const sectionIds = await page.locator('[data-rail-section]').evaluateAll((elements) => elements.map((element) => element.id));
+  expect(sectionIds).toEqual(['servicios-lista', 'servicios-conexion', 'servicios-cta']);
+  await expect(page.locator('.sj-servicios__rail-nav a[aria-current="location"]')).toHaveText('Servicios');
+});
+
+test('el bloque azul deja un remate inferior contenido sin acercar las tarjetas', async ({ page }) => {
+  await page.goto('/servicios/');
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+
+  const measureGap = () => page.evaluate(() => {
+    const section = document.querySelector('.sj-servicios__cards-section').getBoundingClientRect();
+    const container = document.querySelector('[data-servicios-cards]');
+    const containerRect = container.getBoundingClientRect();
+    const cardBottom = Math.max(...Array.from(container.querySelectorAll('[data-servicio-card]')).map((card) => {
+      const style = getComputedStyle(card);
+
+      return style.position === 'absolute'
+        ? Number.parseFloat(style.top) + card.offsetHeight / 2
+        : card.offsetTop + card.offsetHeight;
+    }));
+
+    return section.bottom - (containerRect.top + cardBottom);
+  });
+
+  const spacing = await page.evaluate(() => ({
+    padding: Number.parseFloat(getComputedStyle(document.querySelector('.sj-servicios__cards-section')).paddingBottom),
+    margin: Number.parseFloat(getComputedStyle(document.querySelector('[data-servicios-cards]')).marginBottom)
+  }));
+  const gap = await measureGap();
+
+  expect(spacing.padding).toBeLessThanOrEqual(40);
+
+  if (test.info().project.name === 'mobile') {
+    expect(spacing.margin).toBe(0);
+    expect(gap).toBeLessThanOrEqual(40);
+  } else {
+    expect(spacing.margin).toBeLessThan(0);
+    expect(gap).toBeGreaterThanOrEqual(40);
+    expect(gap).toBeLessThanOrEqual(160);
+
+    await page.setViewportSize({ width: 981, height: 900 });
+    const narrowGap = await measureGap();
+    expect(narrowGap).toBeGreaterThanOrEqual(40);
+    expect(narrowGap).toBeLessThanOrEqual(160);
+  }
 });
 
 test('las etiquetas del rail llevan exactamente al nodo', async ({ page }) => {
@@ -45,6 +95,118 @@ test('las etiquetas del rail llevan exactamente al nodo', async ({ page }) => {
     expect(state.activeNode).toBe(href);
     expect(state.activeLink).toBe(href);
   }
+});
+
+test('el bloque Cómo se conecta reparte los ocho servicios en tres estaciones', async ({ page }) => {
+  await page.goto('/servicios/');
+
+  const section = page.locator('#servicios-conexion');
+  await expect(section).toBeVisible();
+  await expect(section.locator('.sj-eyebrow')).toHaveText('Una sola línea que lo conecta todo');
+  await expect(section.locator('h2')).toHaveAccessibleName('Cómo se conecta.');
+  await expect(section.locator('.sj-servicios__conexion-lede')).toHaveText('Estrategia, forma y técnica en una misma línea.');
+  const ledeStyle = await section.locator('.sj-servicios__conexion-lede').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { background: style.backgroundColor, color: style.color };
+  });
+  expect(ledeStyle.background).toBe('rgb(55, 114, 255)');
+  expect(ledeStyle.color).toBe('rgb(255, 255, 255)');
+  await expect(section.locator('.sj-servicios__conexion-lede-accent')).toHaveText('línea');
+  const accentColor = await section.locator('.sj-servicios__conexion-lede-accent').evaluate((element) => getComputedStyle(element).color);
+  expect(accentColor).toBe('rgb(11, 15, 26)');
+  await expect(section.locator('[data-servicios-station]')).toHaveCount(3);
+  await expect(section.locator('[data-servicios-station] h3')).toHaveText(['Pensar', 'Crear', 'Conectar']);
+  await expect(section.locator('[data-servicios-map-link]')).toHaveCount(8);
+
+  const hrefs = await section.locator('[data-servicios-map-link]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(8);
+  await expect(section.locator('.sj-servicios__map-line')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('el hover del mapa rellena solo el enlace apuntado de izquierda a derecha', async ({ page }) => {
+  await page.goto('/servicios/');
+
+  const links = page.locator('[data-servicios-map-link]');
+  const link = links.nth(0);
+  const fill = () => link.evaluate((element) => {
+    const pseudo = getComputedStyle(element, '::before');
+    const computed = getComputedStyle(element);
+
+    return {
+      transform: pseudo.transform,
+      background: pseudo.backgroundColor,
+      color: computed.color
+    };
+  });
+
+  expect(await fill()).toMatchObject({ transform: 'matrix(0, 0, 0, 1, 0, 0)' });
+
+  await link.hover();
+  await expect(link).toHaveClass(/is-active/);
+  await expect(page.locator('[data-servicios-map-link].is-active')).toHaveCount(1);
+  await expect(links.nth(4)).not.toHaveClass(/is-active/);
+  await expect(page.locator('[data-servicios-station="pensar"]')).toHaveClass(/is-active/);
+  await expect.poll(fill).toEqual({
+    transform: 'matrix(1, 0, 0, 1, 0, 0)',
+    background: 'rgb(36, 86, 214)',
+    color: 'rgb(247, 247, 247)'
+  });
+});
+
+test('al enfocar un servicio del mapa se ilumina solo ese enlace y su estación', async ({ page }) => {
+  await page.goto('/servicios/');
+
+  const link = page.locator('[data-servicios-map-link][href="#seo"]');
+  await link.focus();
+
+  await expect(link).toHaveClass(/is-active/);
+  await expect(page.locator('[data-servicios-map-link].is-active')).toHaveCount(1);
+  await expect(page.locator('[data-servicios-station="pensar"]')).toHaveClass(/is-active/);
+  await expect(page.locator('[data-servicios-station="crear"]')).not.toHaveClass(/is-active/);
+  await expect(page.locator('[data-servicios-station="conectar"]')).not.toHaveClass(/is-active/);
+});
+
+test('el hover de la estación no añade fondo ni cambia el texto de Pensar, Crear y Conectar', async ({ page }) => {
+  await page.goto('/servicios/');
+
+  const station = page.locator('[data-servicios-station="crear"]');
+  const stationColors = () => station.evaluate((element) => {
+    const pseudo = getComputedStyle(element, '::before');
+
+    return {
+      content: pseudo.content,
+      title: getComputedStyle(element.querySelector('.sj-servicios__station-title')).color,
+      text: getComputedStyle(element.querySelector('.sj-servicios__station-text')).color,
+      index: getComputedStyle(element.querySelector('.sj-servicios__station-index')).color
+    };
+  });
+
+  expect(await stationColors()).toEqual({
+    content: 'none',
+    title: 'rgb(11, 15, 26)',
+    text: 'rgb(11, 15, 26)',
+    index: 'rgb(36, 86, 214)'
+  });
+
+  await station.hover();
+  await expect.poll(stationColors).toEqual({
+    content: 'none',
+    title: 'rgb(11, 15, 26)',
+    text: 'rgb(11, 15, 26)',
+    index: 'rgb(36, 86, 214)'
+  });
+
+  const link = station.locator('[data-servicios-map-link]').first();
+  await link.hover();
+  await expect(link).toHaveCSS('color', 'rgb(247, 247, 247)');
+  await expect.poll(stationColors).toMatchObject({
+    content: 'none',
+    title: 'rgb(11, 15, 26)',
+    text: 'rgb(11, 15, 26)'
+  });
+
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact))).toEqual([]);
 });
 
 test('los ocho cuadros se reparten en capas irregulares y solapadas', async ({ page }) => {
@@ -152,6 +314,7 @@ test('sin JavaScript los ocho servicios y su detalle siguen visibles', async ({ 
   await expect(page.locator('[data-servicio-card]:visible')).toHaveCount(8);
   await expect(page.locator('.sj-servicio-card__detail:visible')).toHaveCount(8);
   await expect(page.locator('[data-service-more]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-servicios-map-link]:visible')).toHaveCount(8);
   await expect(page.locator('[data-servicio-dialog]')).toBeHidden();
   await context.close();
 });

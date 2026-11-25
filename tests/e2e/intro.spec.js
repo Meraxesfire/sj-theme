@@ -259,7 +259,8 @@ test('al hacer scroll se abre la cortina y queda visible el video', async ({ pag
     const right = document.querySelector('[data-intro-curtain="right"]');
     const hint = document.querySelector('[data-intro-hint]');
     const video = document.querySelector('.sj-intro__video');
-    const maxScroll = intro.offsetHeight - window.innerHeight;
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const maxScroll = intro.offsetTop + intro.offsetHeight - viewportHeight;
 
     window.scrollTo({ top: maxScroll, behavior: 'instant' });
     await new Promise((resolve) => setTimeout(resolve, 1000));

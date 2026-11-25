@@ -7,6 +7,7 @@ function sj_get_services(): array
         [
             'slug' => 'marketing-digital',
             'title' => 'Marketing digital',
+            'fase' => 'pensar',
             'text' => 'Estrategia, campañas y medición. Cada acción con una razón y un resultado que se pueda leer.',
             'entregables' => [
                 'Estrategia y campañas',
@@ -22,6 +23,7 @@ function sj_get_services(): array
         [
             'slug' => 'branding',
             'title' => 'Branding',
+            'fase' => 'crear',
             'text' => 'Identidad, relato y sistema visual. Una marca que se reconoce y se sostiene en cualquier soporte.',
             'entregables' => [
                 'Identidad visual',
@@ -37,6 +39,7 @@ function sj_get_services(): array
         [
             'slug' => 'social-media',
             'title' => 'Social media',
+            'fase' => 'conectar',
             'text' => 'Contenido y comunidad con criterio. Menos ruido, más conversación útil.',
             'entregables' => [
                 'Calendario editorial',
@@ -52,6 +55,7 @@ function sj_get_services(): array
         [
             'slug' => 'creatividad',
             'title' => 'Creatividad',
+            'fase' => 'crear',
             'text' => 'Ideas, dirección de arte y piezas que no se olvidan. Creatividad al servicio del objetivo.',
             'entregables' => [
                 'Concepto creativo',
@@ -67,6 +71,7 @@ function sj_get_services(): array
         [
             'slug' => 'seo',
             'title' => 'SEO',
+            'fase' => 'pensar',
             'text' => 'Arquitectura, contenido y técnica. Para que te encuentren quienes ya están buscando.',
             'entregables' => [
                 'Arquitectura',
@@ -82,6 +87,7 @@ function sj_get_services(): array
         [
             'slug' => 'sem',
             'title' => 'SEM',
+            'fase' => 'conectar',
             'text' => 'Campañas de pago con intención. Inversión medida y decisiones con datos.',
             'entregables' => [
                 'Campañas de pago',
@@ -97,6 +103,7 @@ function sj_get_services(): array
         [
             'slug' => 'diseno-web',
             'title' => 'Diseño web',
+            'fase' => 'crear',
             'text' => 'Experiencias claras, rápidas y accesibles. Diseño que también funciona sin adornos.',
             'entregables' => [
                 'Experiencia de uso',
@@ -112,6 +119,7 @@ function sj_get_services(): array
         [
             'slug' => 'consultoria',
             'title' => 'Consultoría',
+            'fase' => 'pensar',
             'text' => 'Desarrollo, integraciones y mantenimiento. La parte invisible que hace que todo funcione.',
             'entregables' => [
                 'Desarrollo',

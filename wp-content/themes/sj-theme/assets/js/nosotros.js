@@ -10,7 +10,7 @@
   const rail = document.querySelector('.sj-nosotros__rail-progress');
   const railLinks = Array.from(document.querySelectorAll('.sj-nosotros__rail-nav a'));
   const railNodes = Array.from(document.querySelectorAll('.sj-nosotros__rail-node'));
-  const railSections = ['#enfoque', '#mision', '#disciplinas', '#proceso'];
+  const railSections = ['#inicio', '#enfoque', '#mision', '#disciplinas', '#proceso'];
 
   function railFraction(node) {
     const raw = getComputedStyle(node).getPropertyValue('--sj-rail-node').trim();
@@ -34,7 +34,7 @@
 
       return { top: section.offsetTop, fraction: railFraction(node) };
     }).filter(Boolean);
-    const anchors = [{ top: 0, fraction: 0 }].concat(anchorNodes);
+    const anchors = anchorNodes;
 
     if (!anchors.length) {
       return;

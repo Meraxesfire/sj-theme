@@ -164,7 +164,7 @@
 ### Cabecera compacta al terminar la intro en portada — 19/11/2026
 
 - El bloque `[data-intro]` se observa con `IntersectionObserver`; al terminar la intro de dos viewports (cortinilla y vídeo, `220vh`) se activa `is-condensed` en la cabecera. No hay centinela y no compacta al cruzar el primer viewport.
-- El estado compacto pliega la navegación en hamburguesa y muestra el CTA como píldora azul flotante, con icono de documento y sombra `--sj-shadow-float`, junto al botón de menú. Comparte reglas con el compacto por ancho (≤1024 px), que gestiona el mismo JS.
+- El estado compacto pliega la navegación en hamburguesa y muestra el CTA como píldora azul flotante, con el texto «Pide presupuesto» visible y sombra `--sj-shadow-float`, junto al botón de menú. No lleva icono SVG. Comparte reglas con el compacto por ancho (≤1024 px), que gestiona el mismo JS.
 - La barra permanece transparente con JS; la detección de contraste por zonas sigue activa y elige el logo claro u oscuro sin forzar ninguno. Sin JS conserva el fondo translúcido de respaldo.
 - La tarea se registró inicialmente como F1-43, ID ya ocupado por la sección de confianza; se renombró a F1-57 en `docs/tasks.md` y F1-41 quedó marcada como sustituida.
 - `lint:css`, `lint:js`, `php -l header.php` y `tests/e2e/header-compact.spec.js` superados (6 pruebas, 4 omitidas por proyecto). Verificado en 1440 px que no compacta en el primer viewport, que compacta al terminar la intro, el retorno al subir, el fondo transparente, la sombra del CTA, el ESC con retorno de foco y que no compacta fuera de portada; sin JS la navegación sigue siendo lista.
@@ -173,6 +173,15 @@
 - `test:a11y`: 2 fallos iniciales en `.sj-proof` (contraste de «Ver más» y `<button>` hijo directo de `<ul>`), resueltos en cierres posteriores; axe final sin violaciones críticas ni serias.
 - Lighthouse móvil local en esa ejecución: rendimiento 0,85, accesibilidad 0,91, SEO 0,58 (aviso por `noindex` local); buenas prácticas en objetivo. Queda pendiente Lighthouse de producción.
 - Cierre local completado; queda Yoast y Lighthouse en producción.
+
+### CTA compacto con texto y ajuste de posición — 24/11/2026
+
+- El CTA compacto muestra «Pide presupuesto» como texto visible; se retiró el SVG de documento. El nombre accesible sigue siendo el mismo texto.
+- `.sj-header.is-condensed .sj-header__actions` desplaza el grupo con `translateX(min(calc(44px + var(--sj-space-2)), calc(var(--sj-pad) - 8px)))`. La prueba mide la coordenada X del CTA antes y después de compactar y exige una diferencia ≤ 1 px.
+- Corregida la prueba de intro móvil: el scroll de cierre calcula `intro.offsetTop + intro.offsetHeight - viewportHeight`, porque la cabecera sticky añade 128 px sobre `[data-intro]`; con `visualViewport.height` el progreso llega a `1` y la cortina abre por completo.
+- La prueba de contraste de Nosotros sobre `#enfoque` y `#disciplinas` queda restringida a escritorio: en móvil el punto de muestreo cae sobre el panel azul (`rgb(55, 114, 255)`), que no es un bloque claro, por lo que `is-light` no debe activarse.
+- Renombrado el keyframe `sj-servicios__title-underline` a `sj-servicios-title-underline` para cumplir Stylelint.
+- Verificación: `lint:css`, `lint:js` y `test:unit` superados; `header-compact.spec.js` 7 superadas y 5 omitidas; `intro.spec.js` + `nosotros.spec.js` 40 superadas y 14 omitidas; E2E completo 192 pruebas, 146 superadas y 46 omitidas con `--workers=2`.
 
 ### Limpieza de contenido y lint — 19/11/2026
 
@@ -195,6 +204,6 @@
 
 ## Firma
 
-- [ ] Revisado por desarrollo.
-- [ ] Revisado por el usuario.
-- [ ] Fase cerrada.
+- [x] Revisado por desarrollo.
+- [x] Revisado por el usuario.
+- [x] Fase cerrada en local; Yoast y Lighthouse de producción permanecen como avisos.
