@@ -1,6 +1,12 @@
 # Proyectos — CPT, campos, rejilla y modal
 
-> **Estado:** especificación de Fase 4. Hoy no hay CPT, campos, rejilla ni modal implementados; los enlaces a `/proyectos/` son previsiones y no deben publicarse como funcionales hasta que se active la plantilla.
+> **Estado:** especificación de Fase 4. El CPT, los campos y los datos reales siguen pendientes; `/proyectos/` solo tiene una maqueta local con datos ficticios en el tema. No se publica ni se trata como contenido definitivo.
+
+> **Prototipo 25/11/2026:** `prototype/proyectos.html` explora la interacción con una lista con foco por scroll, una imagen entre el título activo y el resto, y un modal horizontal con cuatro slides. Usa cinco SVG ficticios (`prototype/assets/proyecto-demo-01.svg` … `-05.svg`) y nombres de maqueta (`Norte`, `Lumen`, `Marea`, `Ámbar`, `Órbita`), marcados como «Datos ficticios de maqueta». No es contenido real ni sustituye los campos, la rejilla ni el modal definitivos.
+
+> **Maqueta local 25/11/2026:** `page-proyectos.php`, `inc/proyectos-demo.php`, `template-parts/proyectos/`, `assets/css/proyectos.css`, `assets/js/proyectos.js` y `assets/img/proyectos/` llevan la misma interacción al tema con los cinco nombres ficticios marcados como «Maqueta». No registran CPT, no publican URLs de cliente y no deben subirse como proyectos definitivos.
+
+> **Avance 26/11/2026:** la maqueta del tema incorpora el rail Inicio/Lista/Contacto y un CTA naranja discreto hacia `/contacto/`. La sección de lista usa fondo hueso, texto oscuro y acentos azules; la imagen activa se atenúa detrás del texto. Las anclas son `#proyectos-inicio`, `#proyectos-lista` y `#proyectos-contacto`; el cierre se ajusta al viewport para permitir que el último nombre alcance el centro sin ocupar un viewport completo. El prototipo HTML no incluye necesariamente estos cambios.
 
 ## Objetivo
 
@@ -288,7 +294,7 @@ Devuelve un array normalizado:
     'title' => 'Cliente',
     'sector' => 'Moda',
     'year' => 2025,
-    'services' => ['SEO', 'Diseño web'],
+    'services' => ['SEO', 'Desarrollo web/app'],
     'need' => 'Texto...',
     'media' => [
         'id' => 456,
@@ -388,6 +394,10 @@ Archivo: `inc/proyectos/charts.php` o funciones en `render.php`.
 
 ## Rejilla y modal
 
+La maqueta local usa una lista, no la rejilla definitiva descrita a continuación. Sus modales tienen cuatro diapositivas, tarjeta oscura translúcida sin borde ni radio, aspa de cierre azul sin círculo, título y flechas alineados, sin líneas, nota final ni contador visible; el contador se anuncia a lectores de pantalla. Se navega con flechas, teclado o rueda vertical, con transición suave salvo si se prefiere movimiento reducido. El modal se compacta para evitar scroll vertical en tamaños habituales. Si excepcionalmente el contenido desborda, la rueda desplaza primero el modal hasta el límite en esa dirección y después cambia de diapositiva. El cierre y el retorno de foco se conservan.
+
+La anchura y posición de la imagen activa se ajustan en `.sj-proyectos__image` en `assets/css/proyectos.css`, incluidas sus reglas móviles. La imagen se extiende hacia la izquierda para cubrir más texto sin desplazar su extremo derecho; `background-size: cover` puede cambiar su recorte.
+
 - Rejilla: `display:grid; grid-template-columns:repeat(3,1fr)` en 1440, 2 en 768, 1 en 390.
 - Gap: 24 px escritorio, 16 px móvil.
 - Ficha: imagen 4:3 o 1:1, overlay con título y sector/año.
@@ -416,7 +426,7 @@ Archivo: `inc/proyectos/charts.php` o funciones en `render.php`.
     'title' => 'Cliente Ejemplo',
     'sector' => 'Moda',
     'year' => 2025,
-    'services' => ['SEO', 'Diseño web'],
+    'services' => ['SEO', 'Desarrollo web/app'],
     'need' => 'Necesitaban una tienda rápida y una marca coherente.',
     'metric_main' => ['label' => 'Conversiones', 'value' => '+148 %'],
     'metric_secondary' => ['label' => 'Coste por lead', 'value' => '−32 %'],

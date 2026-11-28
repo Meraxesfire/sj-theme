@@ -73,7 +73,7 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 ### Cabecera
 
 - Con JavaScript la cabecera es transparente y los enlaces de escritorio usan Clash Display. El color del texto y del icono se adapta al fondo detectado por zonas; sobre imágenes o fondos no identificables se usa la variante clara. No se aplica inversión por píxel y no se garantiza el contraste sobre vídeo o fondos mixtos. El enlace activo se distingue con subrayado y el subrayado de hover usa `--sj-color-coral` sobre fondo oscuro y `--sj-color-coral-deep` sobre fondo claro; el panel móvil conserva su fondo oscuro sólido y sin JavaScript la cabecera usa un fondo oscuro translúcido.
-- Estado compacto: en portada, al terminar la intro de dos viewports (cortinilla y vídeo), la navegación se pliega en hamburguesa y el CTA queda a su lado como píldora azul flotante, con el texto visible «Pide presupuesto» y sombra `--sj-shadow-float`. La barra permanece transparente y la detección de contraste por zonas sigue activa, sin forzar el logo claro. Nosotros usa `data-header-collapse="1"`, Servicios compacta al desaparecer la franja tinta de 64 px del nav con `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"` y las plantillas genéricas/legales usan `0,25`; a ≤1024 px el estado compacto sigue respondiendo solo al ancho. El grupo de acciones se desplaza a la derecha para compensar la aparición de la hamburguesa sin desplazar el CTA; no se usa icono SVG.
+- Estado compacto: en portada, al terminar la intro de dos viewports (cortinilla y vídeo), la navegación se pliega en hamburguesa y el CTA queda a su lado como píldora azul flotante, con el texto visible «Pide presupuesto» y sombra `--sj-shadow-float`. La barra permanece transparente y la detección de contraste por zonas sigue activa, sin forzar el logo claro. Nosotros usa `data-header-collapse="1"`, Servicios compacta al desaparecer la franja tinta de 64 px del nav con `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"` y las plantillas genéricas/legales usan `0,25`; a ≤1024 px el estado compacto sigue respondiendo solo al ancho. El grupo de acciones se desplaza a la derecha para compensar la aparición de la hamburguesa sin desplazar el CTA; no se usa icono SVG. En móvil estrecho el CTA reduce el padding y la tipografía con `clamp()` y el gap baja a `clamp(4px, 1.6vw, 32px)`, sin tocar el tamaño del logo.
 
 ### Botones
 
@@ -125,12 +125,23 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - La página de Servicios abre directamente en el panel azul con el `h1` «Ocho maneras de conectar.», con «Ocho» en hueso y «maneras de conectar.» en tinta, recorta el padding inferior azul a 24–40 px y compensa el sobrante con un `margin-bottom` negativo sin mover las tarjetas. Sigue con un bloque hueso «Cómo se conecta.» cuyo eyebrow dice «Una sola línea que lo conecta todo» y cuya lede «Estrategia, forma y técnica en una misma línea.» va sobre `--sj-color-blue` con texto blanco de 24 px y «línea» en tinta. El bloque dibuja una línea azul de 2 px con tres estaciones —Pensar, Crear y Conectar— y ocho enlaces reales a las tarjetas; hover, foco y estado activo rellenan solo el enlace apuntado con `--sj-color-blue-deep` de izquierda a derecha y texto blanco hueso; la estación correspondiente marca su nodo con `.is-active`, pero no añade fondo `::before` ni cambia el color de título, texto o índice, sin stock, cifras ni carruseles. El rail usa tres nodos sin índices —Servicios, Conexión y Contacto— en `0/50/100 %`, con «Servicios» activo arriba.
 - El proceso mantiene el título fijo a la izquierda, resalta «Una dirección.» en azul con texto tinta y el paso activo pasa a fondo blanco con texto tinta; no hay numeraciones en los pasos. Las etiquetas de misión, servicios y proceso tampoco llevan índices.
 
+### Proyectos (maqueta local)
+
+- La lista contrasta con el hero y el cierre oscuros: fondo hueso, nombres gris oscuro que pasan a tinta al activarse, numeración y etiqueta en azul profundo. La imagen activa queda al 25 % de opacidad detrás del texto para mantenerlo legible.
+
 ### Formularios
 
-- Fondo tinta, borde `--sj-color-line-strong`, radio 12 px.
-- `label` visible; placeholder no sustituye al label.
+- Contacto y presupuesto comparten escenario tinta y panel transparente; en ambos el campo es transparente con una sola línea inferior y no hay cajones ni radios.
+- Sin `label` visible: el `placeholder` en mayúsculas indica cada campo y el `label` `.sj-sr-only` solo existe para lectores de pantalla.
+- Sin título dentro del panel: la sección y el `form` se nombran con `aria-label`.
 - Error en coral con texto claro; éxito en azul.
 - Foco visible y mensajes con `aria-live`.
+- Contacto: escenario tinta sin listado lateral, fase ni línea azul sobre el formulario; el `h1` se forma letra a letra con `sj-letter-drop`, el panel es transparente, las líneas y placeholders son blancos y el texto escrito va en blanco bold.
+- Presupuesto: mismo escenario tinta, panel transparente, título de letras que caen y texto blanco bold que contacto; conserva su subtítulo lateral con la lista a 8 px.
+- Ninguno de los dos usa fases, pasos ni contadores.
+- Los selects y sus opciones comparten familia, tamaño, peso e interlineado de los campos de texto; el desplegable mantiene fondo blanco y texto tinta para leerse.
+- Los mensajes de error reservan su hueco desde el inicio con `.sj-form__error` de altura fija de 40 px, sin desplazar los campos al validar.
+- Las letras caen con retrasos y desplazamientos laterales discretos, solo con `transform` y sin `opacity`, para mantener el contraste AA; el movimiento reducido desactiva títulos y mensajes.
 
 ### Modales
 

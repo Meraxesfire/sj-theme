@@ -5,6 +5,9 @@ add_action('wp_enqueue_scripts', 'sj_enqueue_assets');
 
 function sj_enqueue_assets(): void
 {
+    $is_form_page = is_page(['contacto', 'presupuesto']);
+    $is_legal_page = is_page_template('page-legal.php');
+    $is_blog_view = (is_home() && !is_front_page()) || is_singular('post') || is_category() || is_search();
     $styles = [
         'sj-fonts' => 'assets/fonts/fonts.css',
         'sj-base' => 'assets/css/base.css',
@@ -25,6 +28,22 @@ function sj_enqueue_assets(): void
 
     if (is_page('servicios')) {
         $styles['sj-servicios'] = 'assets/css/servicios.css';
+    }
+
+    if (is_page('proyectos')) {
+        $styles['sj-proyectos'] = 'assets/css/proyectos.css';
+    }
+
+    if ($is_form_page) {
+        $styles['sj-forms'] = 'assets/css/forms.css';
+    }
+
+    if ($is_legal_page) {
+        $styles['sj-legal'] = 'assets/css/legal.css';
+    }
+
+    if ($is_blog_view) {
+        $styles['sj-blog'] = 'assets/css/blog.css';
     }
 
     foreach ($styles as $handle => $path) {
@@ -69,6 +88,22 @@ function sj_enqueue_assets(): void
         if (file_exists($servicios_script)) {
             wp_enqueue_script('sj-servicios', SJ_THEME_URI . '/assets/js/servicios.js', [], (string) filemtime($servicios_script), true);
             wp_script_add_data('sj-servicios', 'strategy', 'defer');
+        }
+    }
+
+    if (is_page('proyectos')) {
+        $proyectos_script = SJ_THEME_DIR . '/assets/js/proyectos.js';
+        if (file_exists($proyectos_script)) {
+            wp_enqueue_script('sj-proyectos', SJ_THEME_URI . '/assets/js/proyectos.js', [], (string) filemtime($proyectos_script), true);
+            wp_script_add_data('sj-proyectos', 'strategy', 'defer');
+        }
+    }
+
+    if ($is_form_page) {
+        $form_script = SJ_THEME_DIR . '/assets/js/forms.js';
+        if (file_exists($form_script)) {
+            wp_enqueue_script('sj-forms', SJ_THEME_URI . '/assets/js/forms.js', [], (string) filemtime($form_script), true);
+            wp_script_add_data('sj-forms', 'strategy', 'defer');
         }
     }
 

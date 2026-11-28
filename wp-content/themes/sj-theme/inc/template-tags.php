@@ -77,3 +77,134 @@ function sj_the_content(): void
         'after' => '</nav>',
     ]);
 }
+
+function sj_legal_wrap_sections(string $html): string
+{
+    if (!class_exists('DOMDocument') || trim($html) === '') {
+        return $html;
+    }
+
+    $document = new DOMDocument();
+    $previous_errors = libxml_use_internal_errors(true);
+    $loaded = $document->loadHTML(
+        '<?xml encoding="UTF-8"><div id="sj-legal-content">' . $html . '</div>',
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous_errors);
+
+    if (!$loaded) {
+        return $html;
+    }
+
+    $root = null;
+    foreach ($document->childNodes as $node) {
+        if ($node instanceof DOMElement && $node->tagName === 'div' && $node->getAttribute('id') === 'sj-legal-content') {
+            $root = $node;
+            break;
+        }
+    }
+
+    if (!$root) {
+        return $html;
+    }
+
+    $nodes = [];
+    foreach ($root->childNodes as $node) {
+        $nodes[] = $node;
+    }
+
+    $details = null;
+    $body = null;
+
+    foreach ($nodes as $node) {
+        $is_heading = $node instanceof DOMElement && in_array(strtolower($node->tagName), ['h1', 'h2'], true);
+
+        if ($is_heading) {
+            $heading = $document->createElement('h2');
+            foreach ($node->attributes as $attribute) {
+                if (in_array($attribute->name, ['class', 'id'], true)) {
+                    $heading->setAttribute($attribute->name, $attribute->value);
+                }
+            }
+            while ($node->firstChild) {
+                $heading->appendChild($node->firstChild);
+            }
+
+            $summary = $document->createElement('summary');
+            $summary->setAttribute('class', 'sj-legal__summary');
+            $summary->appendChild($heading);
+
+            $details = $document->createElement('details');
+            $details->setAttribute('class', 'sj-legal__item');
+
+            $body = $document->createElement('div');
+            $body->setAttribute('class', 'sj-legal__body');
+
+            $root->insertBefore($details, $node);
+            $details->appendChild($summary);
+            $details->appendChild($body);
+            $root->removeChild($node);
+            continue;
+        }
+
+        if ($details && $body) {
+            $body->appendChild($node);
+        }
+    }
+
+    $empty_items = [];
+    foreach ($root->childNodes as $item) {
+        if (!$item instanceof DOMElement || $item->tagName !== 'details') {
+            continue;
+        }
+
+        $has_content = false;
+        foreach ($item->childNodes as $child) {
+            if ($child instanceof DOMElement && $child->getAttribute('class') === 'sj-legal__body') {
+                foreach ($child->childNodes as $node) {
+                    if ($node instanceof DOMElement || trim($node->textContent) !== '') {
+                        $has_content = true;
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        if (!$has_content) {
+            $empty_items[] = $item;
+        }
+    }
+
+    foreach ($empty_items as $item) {
+        $root->removeChild($item);
+    }
+
+    foreach ($root->childNodes as $item) {
+        if ($item instanceof DOMElement && $item->tagName === 'details') {
+            $item->setAttribute('open', 'open');
+            break;
+        }
+    }
+
+    $output = '';
+    foreach ($root->childNodes as $node) {
+        $output .= $document->saveHTML($node);
+    }
+
+    return $output;
+}
+
+function sj_legal_content(): void
+{
+    ob_start();
+    the_content();
+    $content = ob_get_clean();
+
+    echo sj_legal_wrap_sections($content);
+
+    wp_link_pages([
+        'before' => '<nav class="sj-page-links" aria-label="' . esc_attr__('Páginas', 'sj-theme') . '">',
+        'after' => '</nav>',
+    ]);
+}

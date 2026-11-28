@@ -9,12 +9,12 @@
 | 1 | Home | Completada en local | 0 |
 | 2 | Nosotros | Completada en local; solo F2-04 pendiente de producción | 0 |
 | 3 | Servicios | Completada en local; F3-05 y Lighthouse de producción pendientes | 0 |
-| 4 | Proyectos (CPT + rejilla + modal) | Pendiente | 0 |
-| 5 | Contacto y presupuesto | Pendiente | 0 |
-| 6 | Blog y categorías | Pendiente; F6-01 avanzado en local | 0 |
-| 7 | Migración, SEO, QA y lanzamiento | Pendiente | 1–6 |
+| 5 | Contacto y presupuesto | Adelantada en local: landing y formularios funcionando; modal global y SMTP de producción pendientes | 0 |
+| 4 | Proyectos (CPT + rejilla + modal) | Pendiente; prototipo visual con datos ficticios creado | 0 |
+| 6 | Blog y categorías | Plantillas neutras implementadas en local; contenido desde 0 pendiente | 0 |
+| 7 | Migración, SEO, QA y lanzamiento | Pendiente; legales publicadas en producción con plantilla, títulos y acordeón verificados; queda QA final y SMTP | 1–6 |
 
-**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. Última verificación: 208 pruebas E2E (159 superadas y 49 omitidas), linters, PHP y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, las fases 4–7 y todo despliegue en cdmon. Sin commit ni publicación.
+**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado: `/contacto/` y `/presupuesto/` funcionan en local con tres destinatarios, MailHog y axe limpio. Última verificación: 248 pruebas E2E (199 superadas y 49 omitidas) tras las letras que caen, el formulario limpio y la corrección final de contacto —sin fases ni línea azul, con panel transparente y texto blanco bold—, el mismo formato en presupuesto con su lista lateral, los huecos de error reservados y «Desarrollo web/app» en home y Servicios, con `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, F5-02 (modal global), F5-09/F5-10 en producción, la Fase 4 definitiva y todo despliegue en cdmon. Hay un commit previo (`c73243d`) de fases 0–3; el trabajo de Fase 5 y del prototipo sigue sin commitear ni publicar.
 
 ## Fase Previa — Decisiones, inventario y documentación
 
@@ -22,8 +22,8 @@
 
 **Entregables:**
 
-- Inventario de la web actual (93 posts, 27 páginas, 15 categorías, 17 etiquetas usadas, 1 autor, 552 medios).
-- Decisiones cerradas: solo se migran posts; CPT `proyecto`; rejilla + modal; cabecera sticky con CTA; 19 redirecciones; sin GA4; blog en footer; sin comentarios/etiquetas/autor.
+- Inventario histórico de la web actual (93 posts, 27 páginas, 15 categorías, 17 etiquetas usadas, 1 autor, 552 medios).
+- Decisiones cerradas: CPT `proyecto`; rejilla + modal; cabecera sticky con CTA; 19 redirecciones; sin GA4; blog en footer; sin comentarios/etiquetas/autor; blog nuevo desde 0 sin migrar posts.
 - Manual de marca en oscuro y PDF de 24 páginas.
 - `AGENTS.md`, `GUIA-DEL-TEMA.md` y `docs/*`.
 
@@ -106,6 +106,14 @@
 
 **Objetivo:** mostrar los trabajos reales sin exponer URLs de clientes.
 
+**Estado 25/11/2026:** `prototype/proyectos.html` y la maqueta local de `page-proyectos.php` muestran una lista con foco por scroll y un modal horizontal con cinco SVG ficticios marcados como maqueta. La plantilla, los datos estáticos, el CSS y el JS ya viven en el tema y la página `/proyectos/` existe en local; no hay CPT, campos ni datos reales, así que la Fase 4 definitiva sigue pendiente hasta que el usuario aporte el contenido.
+
+**Avance 26/11/2026:** la maqueta del tema añade un rail Inicio/Lista/Contacto y un cierre compacto con botón naranja hacia `/contacto/`. La lista invierte el contraste con fondo hueso, texto tinta y acentos azules, manteniendo el hero y cierre oscuros; la imagen activa queda atenuada detrás del texto. El espacio del cierre permite centrar el último nombre; los enlaces y nodos usan las anclas de las secciones. Pendiente de revisión del usuario y no sustituye los entregables definitivos.
+
+La maqueta simplifica el modal: título y flechas alineados, sin contador visible ni líneas o nota al pie, tarjeta sin borde ni radio, fondo translúcido y cierre azul sin círculo. La navegación entre diapositivas es suave, salvo con movimiento reducido. La rueda vertical cambia de diapositiva; el contenido se compacta para evitar scroll vertical en tamaños habituales, manteniéndolo como alternativa cuando excepcionalmente no cabe. Pendiente de revisión visual y QA de fase.
+
+La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las tres páginas la cabecera de escritorio compacta antes de que el primer texto alcance su borde inferior.
+
 **Entregables:**
 
 - CPT `proyecto` privado.
@@ -116,6 +124,7 @@
 - Modales `<dialog>` con título, necesidad, media, gráfico, logo y enlace externo opcional.
 - Orden por campo `orden`.
 - Fallback sin JS.
+- Rail de navegación por secciones y CTA de contacto, manteniendo el acceso al último proyecto.
 
 **Criterio de cierre:**
 
@@ -128,25 +137,30 @@
 
 **Objetivo:** captar solicitudes cualificadas con formularios propios.
 
+**Estado 25/11/2026:** fase adelantada respecto a Proyectos. Las dos landing pages y sus formularios funcionan en local con envío real a MailHog, validación servidor, nonce, honeypot, trampa de tiempo, límite de frecuencia, respaldo sin JS y estados `aria-live`. Quedan pendientes el modal global (`F5-02`) y el SMTP real de producción (`F5-09`/`F5-10`).
+
 **Entregables:**
 
-- Formulario de contacto en `/contacto/`.
-- Modal global de presupuesto y landing `/presupuesto/`.
-- Validación servidor, nonce, honeypot, trampa de tiempo y límite de frecuencia.
-- Envío a `info@sjproline.com` y `julio.cacela@sjproline.com`.
+- Formulario de contacto en `/contacto/` con plantilla `page-contacto.php` y parte `template-parts/forms/contacto.php`.
+- Landing `/presupuesto/` con plantilla `page-presupuesto.php` y parte `template-parts/forms/presupuesto.php`.
+- Rediseño propio de ambas landings con letras que caen desde arriba, formulario limpio y alternativa estática con movimiento reducido; sin fases en ninguno y con contacto sin listado lateral ni línea azul sobre el formulario.
+- Modal global de presupuesto pendiente; mientras tanto, el CTA de cabecera y los CTAs internos enlazan con `/presupuesto/`.
+- Validación servidor, nonce, honeypot, trampa de tiempo y límite de frecuencia por IP+email.
+- Envío de ambos formularios a `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`, configurables en `contact_emails` y `budget_emails`.
 - `Reply-To`, asunto `[Web]`, estados de éxito/error con `aria-live`.
-- SMTP documentado y probado.
+- SMTP local documentado y probado con MailHog; SMTP de producción pendiente.
 
 **Criterio de cierre:**
 
-- Ambos formularios envían correo real.
+- Ambos formularios envían correo real en producción.
 - Funcionan sin JS y con JS.
 - Errores y éxitos accesibles.
 - No se guardan datos en la base de datos.
+- El modal global se abre desde el CTA y los CTAs de la web, con `/presupuesto/` como respaldo.
 
 ## Fase 6 — Blog y categorías
 
-**Objetivo:** conservar el blog y su SEO con una plantilla neutra.
+**Objetivo:** dejar el blog nuevo con una plantilla neutra, accesible y preparada para contenido propio.
 
 **Entregables:**
 
@@ -159,8 +173,8 @@
 
 **Criterio de cierre:**
 
-- 93 posts visibles con su URL.
-- Categorías y búsqueda funcionan.
+- Listado, entradas, categorías y búsqueda funcionan con las URLs previstas.
+- El contenido del blog se crea desde 0; no se migran los 93 posts antiguos.
 - Sin comentarios/etiquetas/autor.
 - axe y Lighthouse en objetivos.
 
@@ -170,6 +184,7 @@
 
 **Entregables:**
 
+- Plantilla común «Páginas legales» implementada y publicada en producción el 27/11/2026 en `/aviso-legal/`, `/politica-de-privacidad/` y `/politica-de-cookies/`, con títulos corregidos, contenido real y acordeón H2 verificado; queda el QA final de Fase 7.
 - Migración manual: SQL por phpMyAdmin, tema y `wp-content/uploads/` por FTP/FileZilla, sin plugins de migración.
 - 93 posts, 15 categorías, autor y metadatos Yoast verificados.
 - Imágenes y enlaces `http://` corregidos.
@@ -185,12 +200,13 @@
 - Sin errores 404 no intencionados.
 - Sitemap enviado y sin bloqueos.
 - Formularios y SMTP funcionando en producción.
+- Las tres páginas legales usan la plantilla común y contienen textos reales revisados y actualizados.
 - Backup y rollback documentados.
 
 ## Dependencias críticas
 
 - El CPT y los campos deben estar cerrados antes de la rejilla y los modales.
-- La cabecera con CTA a `/presupuesto/` debe estar antes de la home; el modal global se implementa en Fase 5.
+- La cabecera con CTA a `/presupuesto/` debe estar antes de la home; el modal global sigue pendiente dentro de la Fase 5, adelantada antes que Fase 4.
 - La migración del blog debe hacerse con el tema y los permalinks ya configurados.
 - Las redirecciones se activan al final, después de verificar las URLs nuevas.
 - El SMTP debe probarse antes del lanzamiento.
@@ -199,7 +215,7 @@
 
 1. **Hito 0:** WordPress local + tema activo + documentación base.
 2. **Hito 1:** Home, Nosotros y Servicios publicables.
-3. **Hito 2:** Proyectos y formularios funcionando.
+3. **Hito 2:** Formularios de contacto y presupuesto funcionando en local; Proyectos pendiente de datos reales.
 4. **Hito 3:** Blog migrado y SEO técnico cerrado.
 5. **Hito 4:** Lanzamiento en cdmon con backup y QA final.
 

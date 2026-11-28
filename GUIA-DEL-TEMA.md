@@ -4,7 +4,7 @@ Manual operativo del tema clásico de SJProline. Describe cómo está construido
 
 ## 1. Qué es `sj-theme`
 
-Tema WordPress clásico, propio, sin constructor. Implementa la base del tema, la home, la navegación, Nosotros y Servicios; prevé las plantillas de proyectos, contacto, presupuesto, blog y legales para fases posteriores. No usa Divi, Elementor, WPBakery, ACF ni page builders. Las páginas públicas usan plantillas propias con el contenido en `template-parts/`; Gutenberg se usa para entradas.
+Tema WordPress clásico, propio, sin constructor. Implementa la base del tema, la home, la navegación, Nosotros, Servicios, Contacto, Presupuesto y una plantilla común para páginas legales; incluye la maqueta local de proyectos y un listado de blog neutro. No usa Divi, Elementor, WPBakery, ACF ni page builders. Las páginas usan plantillas del tema; Gutenberg se usa para entradas y para el título y contenido de las páginas legales.
 
 - Text domain: `sj-theme`.
 - Prefijo PHP: `sj_` para funciones, `SJ_` para constantes, `sj_` para hooks.
@@ -41,9 +41,10 @@ sj-theme/
 ├── page.php
 ├── page-nosotros.php
 ├── page-servicios.php
-├── page-proyectos.php   # Prevista en Fase 4
-├── page-contacto.php    # Prevista en fase posterior
-├── page-presupuesto.php # Prevista en Fase 5
+├── page-proyectos.php   # Maqueta local; Fase 4 real pendiente
+├── page-contacto.php    # Fase 5 implementada
+├── page-presupuesto.php # Fase 5 implementada
+├── page-legal.php       # Plantilla común de páginas legales
 ├── single.php
 ├── archive.php
 ├── category.php
@@ -55,15 +56,13 @@ sj-theme/
 │   ├── setup.php
 │   ├── media.php
 │   ├── servicios.php
+│   ├── proyectos-demo.php
 │   ├── assets.php
 │   ├── menus.php
 │   ├── template-tags.php
 │   ├── settings.php
+│   ├── forms.php
 │   ├── security.php
-│   ├── forms/
-│   │   ├── handler.php
-│   │   ├── contact.php
-│   │   └── budget.php
 │   ├── proyectos/
 │   │   ├── post-type.php
 │   │   ├── campos.php
@@ -92,18 +91,31 @@ sj-theme/
 │   │   ├── cards.php
 │   │   ├── conexion.php
 │   │   └── cta.php
-│   ├── projects/
+│   ├── proyectos/
+│   │   ├── hero.php
+│   │   ├── lista.php
+│   │   ├── cta.php
+│   │   ├── dialog.php
+│   │   └── ficha.php
 │   └── forms/
+│       ├── contacto.php
+│       └── presupuesto.php
 ├── assets/
 │   ├── css/
 │   │   ├── home.css
 │   │   ├── nosotros.css
 │   │   ├── servicios.css
+│   │   ├── proyectos.css
+│   │   ├── forms.css
+│   │   ├── legal.css
+│   │   ├── blog.css
 │   │   └── …
 │   ├── js/
 │   │   ├── home-intro.js
 │   │   ├── nosotros.js
 │   │   ├── servicios.js
+│   │   ├── proyectos.js
+│   │   ├── forms.js
 │   │   └── …
 │   ├── video/
 │   │   └── hero-sjproline.mp4
@@ -115,6 +127,7 @@ sj-theme/
 - `functions.php` solo carga `inc/` y define constantes; no mete lógica de negocio.
 - Cada archivo de `inc/` tiene una responsabilidad.
 - Las plantillas llaman a funciones y partes; no duplican markup.
+- `/proyectos/` usa datos estáticos de `inc/proyectos-demo.php` hasta que exista el CPT; no son contenido real.
 
 ## 4. Instalación local
 
@@ -124,7 +137,7 @@ sj-theme/
 4. Instalar WordPress con WP-CLI.
 5. Activar `sj-theme`.
 6. Instalar Yoast y WP Mail SMTP.
-7. Configurar MailHog para correo local.
+7. MailHog queda configurado por `wp-content/mu-plugins/sj-mailhog.php` cuando el entorno es local; comprueba los mensajes en `http://localhost:8025`.
 8. Importar contenido de prueba si hace falta.
 
 ```powershell
@@ -178,7 +191,7 @@ El botón **«Pide presupuesto»** de la cabecera es independiente del menú.
 Su texto y enlace están en `header.php`, también para su
 versión móvil; no se editan desde Apariencia → Menús. El enlace apunta a
 `/presupuesto/` como alternativa sin JavaScript y se usa para abrir el modal
-cuando esté disponible. La página y el modal de presupuesto están pendientes de la fase 5; en el estado local actual el enlace todavía no conduce a un formulario.
+cuando esté disponible. La página `/presupuesto/` ya existe y el enlace conduce al formulario; el modal global sigue pendiente.
 
 ### Cabecera compacta: hamburguesa y CTA flotante
 
@@ -189,11 +202,12 @@ En portada, la intro ocupa dos viewports: el primero muestra la cortinilla y el 
 - La barra sigue transparente. La detección de contraste por zonas continúa activa, así que el logo y los iconos cambian entre claro y oscuro según la sección bajo la cabecera.
 - Al volver arriba se retira `is-condensed` y regresan la navegación completa y el mismo contraste por zonas.
 - En el resto de páginas no hay intro: el estado compacto se decide con `data-header-collapse` de la plantilla (Nosotros `1`, Servicios objetivo `#servicios-lista` con borde `top`, genéricas/legales `0,25`) y con el ancho (≤1024 px). En móvil la cabecera nace compacta.
+- En Contacto, Proyectos y Presupuesto, la referencia es el primer texto del bloque inicial: el menú se compacta al llegar al borde inferior de la cabecera y se despliega al retroceder. El espacio superior de estas páginas se comparte mediante `--sj-space-page-hero` en `assets/css/base.css`.
 
 **Cómo se consigue, por capas:**
 
 1. `header.php` mantiene una sola cabecera; no hay centinela ni marcado extra. En portada, la referencia es el bloque `[data-intro]` de `template-parts/home/intro.php`, que mide `220vh` (o `100svh` con movimiento reducido). En el resto de plantillas, `page-nosotros.php`, `page-servicios.php` y `page-generica.php` declaran `data-header-collapse`; Servicios añade `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"` para medir el borde superior del bloque azul.
-2. `assets/js/header.js` observa `[data-intro]` con `IntersectionObserver` en la portada y lee `data-header-collapse` en el resto. El disparo por viewport usa el borde inferior del bloque equivalente; cuando se declara un objetivo, mide `getBoundingClientRect()[edge] <= 0` y escribe la clase `is-condensed` en `.sj-header`. Con `edge="top"` la compactación ocurre al desaparecer la franja tinta de 64 px del nav, justo cuando empieza el bloque azul de Servicios. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
+2. `assets/js/header.js` observa `[data-intro]` con `IntersectionObserver` en la portada y lee `data-header-collapse` en el resto. El disparo por viewport usa el borde inferior del bloque equivalente; cuando se declara un objetivo, compara `getBoundingClientRect()[edge]` con cero y escribe la clase `is-condensed` en `.sj-header`. Con `data-header-collapse-offset="header"`, usado en Contacto, Proyectos y Presupuesto, compara en cambio con el borde inferior de `.sj-header__inner`. En Servicios `edge="top"` compacta al desaparecer la franja tinta de 64 px del nav. El mismo estado lo activa `matchMedia('(max-width: 1024px)')`. Sin `IntersectionObserver`, la comprobación cae al listener de scroll existente. No se sustituye un header por otro.
 3. `assets/css/header.css` lee esa única clase y aplica las reglas de `.sj-header.is-condensed ...`. El azul del CTA viene de `.sj-btn--primary` en `components.css`; la sombra, de `--sj-shadow-float` en `base.css`.
 
 **Qué implica en WordPress al subir el tema:**
@@ -257,8 +271,8 @@ subirlos de nuevo; **no** se hacen desde el editor de menús:
 | Tamaño del logo de cabecera | `assets/css/header.css`: `.sj-brand img`, propiedad `height`. |
 | Dos imágenes del logo y su marcado | `inc/template-tags.php`, función `sj_site_logo()`, e IDs 6695/6696 de `inc/media.php`; ver sección 7. |
 | Detección de fondo y apertura del menú móvil | `assets/js/header.js`; aplica `is-light` según una muestra por zona, no por píxel. |
-| Umbral del estado compacto | `[data-intro]` en `template-parts/home/intro.php`; `data-header-collapse`, `data-header-collapse-target` y `data-header-collapse-edge` en `page-nosotros.php`/`page-servicios.php`/`page-generica.php`; `assets/js/header.js` usa `IntersectionObserver`, `getBoundingClientRect()` y `matchMedia`. El disparo es el final de la intro, el viewport declarado o el borde `top` de `#servicios-lista`; cambiar la altura de `.sj-intro--active` en `home.css` cambia el momento en portada. |
-| Reglas del menú hamburguesa y del CTA flotante | `assets/css/header.css`, bloque `.sj-header.is-condensed ...`. |
+| Umbral del estado compacto | `[data-intro]` en `template-parts/home/intro.php`; `data-header-collapse`, `data-header-collapse-target`, `data-header-collapse-edge` y `data-header-collapse-offset` en las plantillas; `assets/js/header.js` usa `IntersectionObserver`, `getBoundingClientRect()` y `matchMedia`. Contacto, Proyectos y Presupuesto miden el primer texto respecto al borde inferior de la cabecera; Servicios mide el borde `top` de `#servicios-lista`. Cambiar `.sj-intro--active` en `home.css` cambia el momento en portada. |
+| Reglas del menú hamburguesa y del CTA flotante | `assets/css/header.css`, bloque `.sj-header.is-condensed ...`; en móvil estrecho, `gap`, padding y tipografía del CTA con `clamp()` para mantener una sola fila. |
 | Texto visible del CTA y sombra | `.sj-header__cta-text` en `header.php` y `--sj-shadow-float` en `assets/css/base.css`; no hay SVG en el CTA. |
 | Estructura de cabecera, CTA y panel móvil | `header.php`. |
 | Ubicaciones y menú de respaldo | `inc/setup.php` registra las ubicaciones; `inc/menus.php` define las llamadas y los enlaces de respaldo. |
@@ -324,11 +338,11 @@ sobre vídeo, imágenes o fondos mixtos.
 | `/` | `front-page.php` |
 | `/nosotros/` | `page-nosotros.php` |
 | `/servicios/` | `page-servicios.php` |
-| `/proyectos/` | `page.php` hasta Fase 4; `page-proyectos.php` prevista |
+| `/proyectos/` | `page-proyectos.php` (maqueta local; Fase 4 real pendiente) |
 | `/blog/` | `index.php` (no existe `home.php`) |
-| `/contacto/` | `page.php` hasta nueva plantilla; `page-contacto.php` prevista |
-| `/presupuesto/` | `page.php` hasta Fase 5; `page-presupuesto.php` prevista |
-| Legales | `page.php` |
+| `/contacto/` | `page-contacto.php` (Fase 5) |
+| `/presupuesto/` | `page-presupuesto.php` (Fase 5); modal global pendiente |
+| Legales | `page-legal.php` |
 | Entrada | `single.php` |
 | Categoría | `category.php` |
 | Búsqueda | `search.php` |
@@ -385,11 +399,51 @@ ajustan juntos. Esta hoja solo se carga en portada; las otras páginas
 conservan su fondo habitual. Sin JavaScript se mantiene la superficie oscura
 de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
+### Páginas legales: edición, plantilla y mantenimiento
+
+Las tres páginas legales comparten la plantilla seleccionable **Páginas legales** (`page-legal.php`). La plantilla aporta la cabecera, el footer, un único `h1` con `the_title()` y el contenedor de lectura `.sj-content`; el título y el texto de cada página viven en la base de datos de esa instalación. No hay un generador de textos legales ni páginas automáticas: si la página no existe allí, hay que crearla.
+
+**Estado en producción (27/11/2026):** `/aviso-legal/` (ID `28`), `/politica-de-privacidad/` (ID `36`) y `/politica-de-cookies/` (ID `40`) están publicadas con `page-legal.php`, títulos corregidos y contenido real. El HTML genera `4`, `11` y `8` filas `<details>` respectivamente, con una abierta por página. Los enlaces del footer, contacto y presupuesto están comprobados. No importes la base de datos local para «copiar» estas páginas: cada instalación mantiene su propio contenido.
+
+#### Para administradores y editores de contenido
+
+1. En **Páginas → Todas las páginas**, abre «Aviso legal», «Política de privacidad» o «Política de cookies». Si no existe, créala con el slug `aviso-legal`, `politica-de-privacidad` o `politica-de-cookies`.
+2. En los ajustes de la página selecciona **Plantilla → Páginas legales**; según el editor puede aparecer como **Atributos de página → Plantilla**. Si no aparece la opción, confirma que `sj-theme` está activo y actualizado.
+3. Escribe el título oficial en el campo **Título**. La plantilla ya lo imprime como `h1`; no añadas otro H1 dentro del contenido.
+4. Escribe el texto revisado con bloques normales de Gutenberg: párrafos, listas, enlaces, imágenes con `alt`, citas y separadores. Usa **H2** para cada apartado principal y **H3** para subapartados. Evita texto suelto antes del primer H2: quedaría fuera del acordeón. Tampoco conviene meter los H2 dentro de bloques Grupo o Columnas, porque la plantilla solo convierte los encabezados que son hijos directos del contenido.
+5. No pegues HTML manualmente salvo que seas editor de confianza y el bloque esté justificado. No hace falta shortcode, JavaScript ni clases especiales para crear el acordeón.
+6. Revisa **Vista previa** en escritorio y móvil, abre y cierra varias filas con teclado y pulsa **Actualizar** o **Publicar**. Comprueba después la URL, los enlaces del footer y el enlace a privacidad de los formularios.
+7. Revisa Yoast en esa página: título, meta description y canonical deben ser propios de la legal; el tema no imprime esas etiquetas. Si se añade una cookie o un servicio externo, actualiza la política de cookies.
+8. Si solo cambia el texto o el título, no hace falta subir el tema. Si no ves el cambio en producción, purga la caché del hosting antes de revisar de nuevo.
+
+Cada H2 de nivel superior se convierte en una fila del acordeón y el contenido que le sigue queda dentro de esa fila hasta el siguiente H2. Un H1 escrito por error en el contenido se baja automáticamente a H2. Las filas vacías se descartan y la primera fila con contenido se abre al cargar; ese estado no se recuerda entre recargas. Si necesitas otro comportamiento, es un cambio de tema, no una opción del editor.
+
+#### Qué hace el tema, para desarrollo
+
+- `page-legal.php` es la única plantilla legal. Declara el nombre «Páginas legales», imprime `the_title()` en el único `h1`, aplica `data-header-collapse="0.25"` al artículo y llama a `sj_legal_content()` dentro de `.sj-content`. No crear plantillas duplicadas por página.
+- `sj_legal_content()`, en `inc/template-tags.php`, captura `the_content()`, aplica la transformación del acordeón y añade `wp_link_pages()` al final. Por eso se respetan los filtros de contenido de WordPress y la paginación de `<!--nextpage-->` si se usa.
+- `sj_legal_wrap_sections()`, en el mismo archivo, usa `DOMDocument`. Convierte cada H1/H2 hijo directo en un `<h2>` dentro de `<summary class="sj-legal__summary">`, envuelve el bloque siguiente en `<div class="sj-legal__body">` y ambos en `<details class="sj-legal__item">`. Conserva solo `class` e `id` del encabezado original; el resto de bloques, incluidos los H3, siguen dentro del cuerpo. Elimina filas sin contenido y marca `open` la primera.
+- Si `DOMDocument` no está disponible o el contenido está vacío, la función devuelve el HTML sin transformar: la página sigue siendo legible, pero sin acordeón. El acordeón es HTML nativo: funciona sin JavaScript, con teclado y con `prefers-reduced-motion`. No añadir JS para este fin.
+- `inc/assets.php` carga `assets/css/legal.css` solo cuando `is_page_template('page-legal.php')`. Los estilos se aplican dentro de `.sj-content`: `.sj-legal__item` para separadores, `.sj-legal__summary` para la fila y la flecha, `.sj-legal__body` para el texto, `:focus-visible` para el foco y `@media (width <= 480px)` para móvil. La transición de la flecha se desactiva con movimiento reducido.
+- Los enlaces del pie se gestionan en el menú `footer` de cada instalación; el respaldo del tema está en `inc/menus.php`. Los enlaces a privacidad de los formularios están en `template-parts/forms/contacto.php` y `template-parts/forms/presupuesto.php`. Si cambia una URL legal, revisa esos tres sitios y la base de datos de cada entorno.
+
+| Necesidad | Dónde se cambia | Quién lo cambia |
+|---|---|---|
+| Título, texto, apartados y enlaces de una legal | Editor de WordPress de esa página | Administración o edición |
+| Título SEO, descripción y canonical | Yoast en esa página | Administración o edición |
+| Estructura común, `h1`, contenedor y umbral de cabecera | `page-legal.php` | Desarrollo |
+| Reglas del acordeón, H1→H2, fila abierta y paginación | `inc/template-tags.php` | Desarrollo |
+| Estilos del acordeón y responsive | `assets/css/legal.css` | Desarrollo |
+| Carga condicional del CSS | `inc/assets.php` | Desarrollo |
+| Enlaces fijos del footer y formularios | `inc/menus.php` y `template-parts/forms/*.php` | Desarrollo |
+
+Tras cambiar PHP o CSS, ejecuta `npm run lint:css`, `npm run test:unit`, la prueba de integración `tests/integration/legal-template.php`, el E2E y axe de esas rutas, además de `git diff --check`. Si cambia el comportamiento, actualiza `docs/tests.md` y `docs/qa/fase-7.md`. Para trasladarlo, sube la carpeta completa `sj-theme`, activa el tema si hace falta, purga la caché y verifica las tres URLs en producción.
+
 ## 11. Home
 
 - Viewport principal con la animación de cortina y el vídeo de marca debajo.
 - La frase «conecta con tus clientes» del título lleva fondo azul y texto tinta; se ajusta en `.sj-intro__title-highlight` de `assets/css/home.css`.
-- 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Consultoría. Las anclas son `#diseno-web` y `#consultoria`; `#tecnologia` queda eliminado.
+- 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Desarrollo web/app, Consultoría. Las anclas son `#diseno-web` y `#consultoria`; `#tecnologia` queda eliminado.
 - La home no carga el bloque de proyectos destacados; la plantilla `template-parts/home/projects.php` se conserva.
 - Proceso en 4 pasos sobre fondo hueso, con texto oscuro y acentos azules.
 - Prueba social con fondo hueso, texto tinta y acento azul profundo; solo datos reales.
@@ -397,7 +451,7 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 - CTA final.
 - SEO on-page y schema Organization/WebSite vía Yoast.
 
-- El contenido editable va en Gutenberg; las secciones fijas en `front-page.php` y partes.
+- El contenido de la portada se mantiene en `front-page.php` y sus partes, no en Gutenberg.
 - No inventar cifras, testimonios ni clientes.
 - No usar carruseles automáticos.
 
@@ -478,6 +532,12 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 ## 13. Proyectos: CPT, campos y admin
 
+La maqueta local del tema tiene un rail lateral con enlaces Inicio, Lista y Contacto. Las anclas se definen en `template-parts/proyectos/hero.php`, `lista.php` y `cta.php`; la estructura del rail está en `page-proyectos.php`, sus estilos en `assets/css/proyectos.css` y la sincronización en `assets/js/proyectos.js`. Los nodos se sitúan en 0 %, 50 % y 100 %, y el progreso llega a cada nodo al alcanzar el ancla o, si la última no puede alinearse, el máximo scroll. El rail se oculta a 760 px o menos.
+
+La lista usa fondo hueso a todo el ancho disponible, nombres en gris oscuro o tinta cuando están activos y acentos azul profundo. La imagen del nombre activo se muestra al 25 % de opacidad detrás del texto para conservar la lectura; estos estilos están en `assets/css/proyectos.css`. La cabecera detecta el fondo claro y cambia al logo oscuro; el hero y el cierre siguen oscuros.
+
+El cierre `template-parts/proyectos/cta.php` contiene «¿Tienes un proyecto en mente?» y el botón naranja «Contacta con nosotros», que enlaza a `/contacto/` también sin JS. Su altura mínima en `assets/css/proyectos.css` depende de medio viewport, de la altura mínima de la fila y de la separación mínima del footer. Al cambiar las filas, el cierre o el footer hay que comprobar que el último nombre sigue llegando al centro en distintas alturas de pantalla. Estos cambios pertenecen a la maqueta: el CPT y los datos definitivos siguen pendientes.
+
 - Post type `proyecto`.
 - Privado: `public => false`, `show_ui => true`, `show_in_rest => true`, `has_archive => false`, `rewrite => false`.
 - Sin single ni archivo público.
@@ -513,6 +573,8 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 
 ## 14. Proyectos: rejilla y modal
 
+La página actual es una maqueta; el CPT y la rejilla descritos a continuación aún no están implementados. En sus modales se cambia de diapositiva con las flechas, el teclado o la rueda vertical, con transición suave salvo con movimiento reducido. Los modales se compactan para evitar scroll vertical en tamaños habituales; si excepcionalmente el contenido no cabe, la rueda lo desplaza primero y cambia de diapositiva al llegar al extremo. El aspa azul cierra el modal y el contador solo se anuncia a lectores de pantalla. Los cambios de estructura y presentación de la maqueta se mantienen en desarrollo.
+
 - `/proyectos/` consulta proyectos publicados.
 - Orden por `_sj_order` ascendente; fallback por fecha.
 - Rejilla 3/2/1 columnas.
@@ -541,12 +603,12 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 ### Contacto
 
 - Nombre, email, teléfono opcional, asunto, mensaje, acepto privacidad.
-- Destinatario: `info@sjproline.com`.
+- Destinatarios: `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`.
 
 ### Presupuesto
 
 - Nombre, empresa opcional, email, teléfono opcional, servicio, presupuesto estimado, plazo, descripción, acepto privacidad.
-- Destinatario: `julio.cacela@sjproline.com`.
+- Destinatarios: `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`.
 
 ### Reglas
 
@@ -558,9 +620,16 @@ de respaldo de la cabecera, y el panel desplegable móvil conserva su fondo.
 - `Reply-To` con el email del usuario.
 - Asunto con prefijo `[Web]`.
 - Sin persistencia en base de datos.
-- `wp_mail` con SMTP configurado.
+- `wp_mail` con SMTP configurado. En local lo fija `wp-content/mu-plugins/sj-mailhog.php`; en staging/producción se usa WP Mail SMTP.
+- Los correos se editan en **Apariencia → Ajustes SJProline** (`contact_emails`, `budget_emails`); separados por comas y todos reciben cada mensaje.
 - Estados de éxito/error con `aria-live`.
 - Funciona sin JS; con JS valida y envía por `fetch`.
+
+### Dirección visual
+
+- `inc/forms.php` genera el título con letras sueltas, retrasos deterministas y `aria-label` en el `h1`; `assets/css/forms.css` anima `sj-letter-drop` solo con `transform`.
+- `assets/css/forms.css` carga solo en estas dos páginas y define el formulario limpio: contacto y presupuesto usan panel transparente sobre tinta; los campos son transparentes con línea inferior, sin `label` visible ni título en el panel y con `placeholder` en mayúsculas. Ninguno tiene línea azul sobre el formulario: líneas y placeholders son blancos y el texto escrito va en blanco bold; presupuesto mantiene su subtítulo lateral con la lista a 8 px. Los selects y sus opciones comparten la tipografía de los campos y los huecos de error se reservan al inicializar para que nada se desplace al validar.
+- Ninguna plantilla declara `[data-sj-phase]` ni `[data-sj-step]`; `assets/js/forms.js` valida y envía sin cambiar fases.
 
 ## 16. Blog, categorías y búsqueda
 
@@ -718,6 +787,11 @@ En producción:
 | 404 en posts | Permalinks o migración | Revisar enlaces permanentes y URLs |
 | Redirección no funciona | Regla mal escrita o caché | Revisar `redirects.php` y purgar caché |
 | Estilos no se actualizan | Caché o versión de asset | Purgar caché y revisar `filemtime` |
+| No aparece «Páginas legales» en el selector | Tema desactivado o desactualizado | Activar y subir la versión actual de `sj-theme` |
+| La legal se ve sin acordeón | Sin H2 de nivel superior, contenido vacío, plantilla no asignada o `DOMDocument` no disponible | Revisar el editor, la plantilla y los logs de PHP |
+| Hay dos H1 en una legal | H1 escrito dentro del contenido del editor | La plantilla lo baja a H2; revisar el bloque y volver a publicar |
+| El acordeón no tiene flecha ni foco visible | `legal.css` no cargado o caché externa | Confirmar `page-legal.php`, revisar `inc/assets.php` y purgar caché |
+| Un enlace legal apunta a la URL equivocada | Menú `footer`, respaldo del menú o plantilla de formulario desactualizada | Revisar menú en WordPress, `inc/menus.php` y `template-parts/forms/*.php` |
 
 ### Checklist de cierre del tema
 
@@ -726,7 +800,8 @@ En producción:
 - [ ] Logo y favicon configurados.
 - [ ] Home, páginas y blog renderizan.
 - [ ] Cabecera sticky y menú móvil funcionan.
-- [x] CTA de presupuesto enlaza con `/presupuesto/`; modal global pendiente de Fase 5.
+- [x] CTA de presupuesto enlaza con `/presupuesto/`; modal global pendiente dentro de Fase 5 (`F5-02`).
+- [x] Legales publicadas con `page-legal.php`, un solo `h1`, acordeón H2 y enlaces verificados el 27/11/2026.
 - [ ] Rejilla y modales de proyectos funcionan con teclado y sin JS.
 - [ ] Formularios envían y muestran estados.
 - [ ] Redirecciones activas.

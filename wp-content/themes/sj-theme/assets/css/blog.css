@@ -1,0 +1,64 @@
+.sj-entry__media {
+  overflow: hidden;
+  margin-top: var(--sj-space-6);
+  border-radius: var(--sj-radius-md);
+}
+
+.sj-entry__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sj-entry__navigation {
+  margin-top: var(--sj-space-7);
+}
+
+.sj-related {
+  margin-top: var(--sj-space-8);
+  padding-top: var(--sj-space-5);
+  border-top: 1px solid var(--sj-color-line);
+}
+
+.sj-related h2 {
+  margin-bottom: var(--sj-space-5);
+}
+
+.sj-related__empty {
+  color: var(--sj-color-muted);
+}
+
+.sj-entry__cta,
+.sj-blog-cta {
+  margin-top: var(--sj-space-8);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--sj-color-line);
+  border-radius: var(--sj-radius-md);
+  background: var(--sj-color-ink-2);
+}
+
+.sj-entry__cta h2,
+.sj-blog-cta h2 {
+  margin-bottom: var(--sj-space-3);
+}
+
+.sj-blog-cta mark {
+  color: var(--sj-color-ink);
+  background: var(--sj-color-blue);
+}
+
+.sj-category__description {
+  margin-top: var(--sj-space-4);
+}
+
+.sj-search__empty {
+  color: var(--sj-color-muted);
+}
+
+@media (width <= 640px) {
+  .sj-entry__cta .sj-actions,
+  .sj-blog-cta .sj-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

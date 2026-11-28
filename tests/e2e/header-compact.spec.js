@@ -7,6 +7,97 @@ async function scrollPastIntro(page) {
   });
 }
 
+test('Contacto, Proyectos y Presupuesto alinean el inicio y compactan antes del texto', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const routes = [
+    { path: '/contacto/', eyebrow: '.sj-form-hero .sj-eyebrow', title: '#contacto-title' },
+    { path: '/proyectos/', eyebrow: '.sj-proyectos__hero .sj-eyebrow', title: '#sj-proyectos-title' },
+    { path: '/presupuesto/', eyebrow: '.sj-form-hero .sj-eyebrow', title: '#presupuesto-title' }
+  ];
+
+  for (const width of [320, 390, 768, 1024, 1025, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const positions = [];
+    for (const route of routes) {
+      await page.goto(route.path);
+      const header = page.locator('.sj-header');
+      const geometry = await page.evaluate(({ eyebrow, title }) => {
+        const inner = document.querySelector('.sj-header__inner').getBoundingClientRect();
+        return {
+          first: document.querySelector(eyebrow).getBoundingClientRect().top + window.scrollY,
+          title: document.querySelector(title).getBoundingClientRect().top + window.scrollY,
+          headerBottom: inner.bottom
+        };
+      }, route);
+      positions.push(geometry);
+      if (width <= 1024) {
+        await expect(header).toHaveClass(/is-condensed/);
+        continue;
+      }
+
+      await expect(header).not.toHaveClass(/is-condensed/);
+      const threshold = geometry.first - geometry.headerBottom;
+      expect(threshold).toBeGreaterThan(10);
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), threshold - 8);
+      await expect(header).not.toHaveClass(/is-condensed/);
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), threshold + 2);
+      await expect(header).toHaveClass(/is-condensed/);
+      await expect(page.locator('.sj-nav')).toBeHidden();
+      await expect(page.locator('.sj-burger')).toBeVisible();
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), threshold - 8);
+      await expect(header).not.toHaveClass(/is-condensed/);
+    }
+
+    for (const position of positions.slice(1)) {
+      expect(Math.abs(position.first - positions[0].first), `primer texto a ${width}px`).toBeLessThan(1);
+      expect(Math.abs(position.title - positions[0].title), `título a ${width}px`).toBeLessThan(1);
+    }
+  }
+});
+
+test('el umbral de las tres páginas sigue el texto al cambiar la altura del viewport', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'El umbral por scroll se prueba en escritorio.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/contacto/', '/proyectos/', '/presupuesto/']) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    for (const height of [600, 1400]) {
+      await page.setViewportSize({ width: 1440, height });
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      const { threshold, maxScroll } = await page.evaluate(() => {
+        const trigger = document.querySelector('[data-header-collapse]');
+        const text = document.querySelector(trigger.dataset.headerCollapseTarget);
+        return {
+          threshold: text.getBoundingClientRect().top + window.scrollY
+            - document.querySelector('.sj-header__inner').getBoundingClientRect().bottom,
+          maxScroll: document.documentElement.scrollHeight - window.innerHeight
+        };
+      });
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), threshold - 8);
+      await expect(page.locator('.sj-header')).not.toHaveClass(/is-condensed/);
+      if (maxScroll < threshold + 2) {
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await expect(page.locator('.sj-header')).not.toHaveClass(/is-condensed/);
+        continue;
+      }
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), threshold + 2);
+      await expect(page.locator('.sj-header')).toHaveClass(/is-condensed/);
+    }
+  }
+});
+
+test('las tres páginas mantienen navegación legible sin JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  for (const path of ['/contacto/', '/proyectos/', '/presupuesto/']) {
+    await page.goto(`http://localhost:8080${path}`);
+    await expect(page.locator('.sj-nav')).toBeVisible();
+    await expect(page.locator('.sj-header__inner')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.78)');
+    await expect(page.locator('h1')).toBeVisible();
+  }
+  await context.close();
+});
+
 test.describe('cabecera compacta en escritorio', () => {
   test('pliega el menú y mantiene el CTA con texto al terminar la intro de dos viewports', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'El umbral de portada se prueba en escritorio.');
@@ -174,6 +265,32 @@ test.describe('cabecera compacta en móvil', () => {
     expect(geometry.gap).toBeLessThanOrEqual(16);
     expect(geometry.inside).toBe(true);
     expect(geometry.overflow).toBe(false);
+  });
+
+  test('mantiene logo, hamburguesa y CTA en una sola fila en móvil estrecho', async ({ page }) => {
+    test.skip(test.info().project.name !== 'mobile', 'El compacto por ancho se prueba en móvil.');
+    await page.goto('/');
+
+    for (const width of [305, 320, 360, 390, 393]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.evaluate(() => document.fonts.ready);
+
+      const geometry = await page.evaluate(() => {
+        const brand = document.querySelector('.sj-brand, .sj-header .custom-logo-link').getBoundingClientRect();
+        const actions = document.querySelector('.sj-header__actions').getBoundingClientRect();
+        const inner = document.querySelector('.sj-header__inner').getBoundingClientRect();
+
+        return {
+          sameRow: Math.abs(brand.top + brand.height / 2 - actions.top - actions.height / 2) <= 1,
+          innerHeight: Math.round(inner.height),
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+
+      expect(geometry.sameRow, `misma fila, ${width}px`).toBe(true);
+      expect(geometry.innerHeight, `altura, ${width}px`).toBeLessThanOrEqual(64);
+      expect(geometry.overflow, `overflow, ${width}px`).toBe(false);
+    }
   });
 });
 

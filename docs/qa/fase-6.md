@@ -1,21 +1,18 @@
 # QA — Fase 6: Blog y categorías
 
-**Estado:** pendiente
-**Objetivo:** conservar el blog y su SEO con una plantilla neutra.
-**Criterio de cierre:** 93 posts visibles con su URL, categorías y búsqueda funcionando, sin comentarios/etiquetas/autor, axe y Lighthouse en objetivos.
+**Estado:** en curso
+**Objetivo:** dejar el blog nuevo con plantilla neutra, accesible y preparado para contenido propio.
+**Criterio de cierre:** listado, single, categorías y búsqueda funcionando; sin comentarios/etiquetas/autor; axe y Lighthouse en objetivos.
 
 ## Contenido
 
-- [ ] 93 posts importados.
-- [ ] URLs `/YYYY/MM/DD/slug/` conservadas.
-- [ ] 15 categorías.
-- [ ] 1 autor.
-- [ ] Imagen destacada en los posts migrados.
-- [ ] Extracto en los posts migrados.
-- [ ] Contenido sin shortcodes de Elementor.
-- [ ] Sin comentarios visibles.
-- [ ] Sin etiquetas visibles.
-- [ ] Sin archivo de autor visible.
+- [x] Decisión registrada el 27/11/2026: blog nuevo desde 0; no se migran los 93 posts, 15 categorías ni autor antiguo.
+- [x] Página `blog` creada y asignada como `page_for_posts`.
+- [x] Permaliens `/%year%/%monthnum%/%day%/%postname%/`.
+- [x] Sin comentarios visibles.
+- [x] Sin etiquetas visibles.
+- [x] Sin archivo de autor visible.
+- [ ] Entradas nuevas publicadas cuando el usuario aporte el contenido.
 
 ## Listado
 
@@ -24,33 +21,35 @@
 - [x] Estado vacío si no hay posts.
 - [x] El listado no rompe con posts sin imagen.
 - [x] Enlace al post correcto.
+- [x] CTA a `/presupuesto/` al final del listado.
 
 ## Single
 
-- [ ] Título, meta, imagen, contenido y categorías.
-- [ ] Relacionados.
-- [ ] CTA.
-- [ ] Sin comentarios.
-- [ ] Sin autor visible.
-- [ ] Sin etiquetas.
-- [ ] Imágenes con `alt` y dimensiones.
-- [ ] Enlaces internos revisados.
+- [x] Título, meta, imagen, contenido y categorías.
+- [x] Relacionados con estado vacío cuando no hay entradas de la misma categoría.
+- [x] CTA a `/presupuesto/` y `/contacto/`.
+- [x] Sin comentarios.
+- [x] Sin autor visible.
+- [x] Sin etiquetas.
+- [x] Imágenes con `alt` y dimensiones.
+- [x] Enlaces internos revisados.
 
 ## Categorías
 
-- [ ] `category.php` con título y descripción.
-- [ ] Listado de posts de la categoría.
-- [ ] Paginación.
-- [ ] Sin descripciones inventadas.
-- [ ] Enlaces desde los posts.
+- [x] `category.php` con título y descripción.
+- [x] Listado de posts de la categoría.
+- [x] Paginación.
+- [x] Sin descripciones inventadas.
+- [x] Enlaces desde los posts mediante `sj_entry_meta()`.
+- [x] CTA al final del archivo.
 
 ## Búsqueda
 
-- [ ] `search.php` con resultados.
-- [ ] Extracto y enlace.
-- [ ] Estado vacío.
-- [ ] Sin resultados irrelevantes evidentes.
-- [ ] Formulario de búsqueda accesible.
+- [x] `search.php` con resultados.
+- [x] Extracto y enlace.
+- [x] Estado vacío con `sj-search__empty`.
+- [x] Sin resultados irrelevantes evidentes.
+- [x] Formulario de búsqueda accesible.
 
 ## SEO
 
@@ -60,37 +59,37 @@
 - [ ] Verificar en producción: `<title>`, meta description, canonical `/blog/` y Open Graph de Yoast sin duplicados del tema.
 - [ ] Verificar en producción que no se hereda el `noindex` local (`inc/seo/robots.php:31`).
 - [ ] Schema de artículo vía Yoast en entradas.
-- [ ] Sitemap incluye posts y categorías; revisar la exclusión por defecto de `page_for_posts` documentada en `docs/seo.md`.
+- [ ] Sitemap incluye entradas y categorías; revisar la exclusión por defecto de `page_for_posts` documentada en `docs/seo.md`.
 - [ ] Sin etiquetas ni autor en el sitemap.
 - [ ] Sin contenido duplicado.
 
 ## Accesibilidad y rendimiento
 
-- [ ] Un solo `h1` por página.
-- [ ] Jerarquía de encabezados.
-- [ ] Landmarks.
-- [ ] Foco visible.
-- [ ] Teclado.
-- [ ] `prefers-reduced-motion`.
-- [ ] axe sin críticos ni serios.
+- [x] Un solo `h1` por página, comprobado en listado, categoría, entrada y búsqueda.
+- [x] Jerarquía de encabezados en las plantillas del blog.
+- [x] Landmarks `header`, `main` y `footer`.
+- [x] axe sin violaciones críticas ni serias en seis rutas del blog.
+- [x] 320, 390, 768, 1024 y 1440 sin overflow en las plantillas del blog.
+- [ ] Foco visible y navegación por teclado revisados específicamente en el blog.
+- [ ] `prefers-reduced-motion` revisado específicamente en el blog.
 - [ ] Lighthouse móvil en objetivos.
-- [ ] 390, 768 y 1440 correctos.
-- [ ] 320 sin overflow.
 
 ## Documentación
 
-- [ ] `docs/qa/fase-6.md` actualizado.
-- [ ] `docs/tasks.md` con F6 completadas.
-- [ ] `docs/migracion-blog.md` coherente.
+- [x] `docs/qa/fase-6.md` actualizado al alcance blog desde 0.
+- [x] `docs/tasks.md` con F6-02 a F6-06 completadas.
+- [x] `docs/plan.md` y `docs/specs.md` sin referencias a migrar 93 posts.
+- [x] `docs/migracion-blog.md` marcado como referencia histórica.
+- [ ] Fase cerrada tras SEO en producción y aprobación del usuario.
 
 ## Evidencias
 
 - Capturas del listado, single, categoría y búsqueda.
-- Recuento de posts, categorías y autor.
 - Salida de axe.
 - JSON de Lighthouse.
-- Prueba de URLs de 10 posts.
 - 19/11/2026: `/blog/` responde 200, `h1` «Blog», tarjetas con URLs `/YYYY/MM/DD/slug/` y enlace del footer. `tests/e2e/blog.spec.js`: 4/4 superados.
+- 27/11/2026: plantillas `index.php`, `single.php`, `category.php` y `search.php` verificadas; `tests/e2e/blog.spec.js`: 12/12 superados en desktop y mobile; `tests/e2e/a11y.spec.js`: 16/16 sin violaciones críticas ni serias; sin overflow en 320, 768 y 1024.
+- 27/11/2026: verificación final local en verde con `npm run lint:css`, `npm run lint:js`, `npm run test:unit`, `php -l` y `git diff --check`. Suite completa: 308 pruebas, 240 superadas, 58 omitidas y 10 fallos conocidos (6 de formularios y 4 de la maqueta de proyectos).
 
 ## Firma
 

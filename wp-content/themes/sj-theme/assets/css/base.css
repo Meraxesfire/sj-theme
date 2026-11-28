@@ -26,6 +26,7 @@
   --sj-space-8: 64px;
   --sj-space-9: 96px;
   --sj-space-10: 128px;
+  --sj-space-page-hero: clamp(56px, 8vw, 110px);
   --sj-radius-sm: 8px;
   --sj-radius-md: 12px;
   --sj-radius-lg: 16px;

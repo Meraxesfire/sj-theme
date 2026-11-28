@@ -11,7 +11,7 @@ La web nueva de **sjproline.com**, agencia de marketing digital, branding, dise�
 - **Objetivo:** transmitir criterio, capacidad técnica y resultados; generar solicitudes de presupuesto cualificadas.
 - **Idea rectora:** «La línea que conecta». Claim: «Traza la línea».
 - **Manual de marca:** `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manual-de-Marca-v1.0.pdf` (24 páginas, tema oscuro en pantalla, impresión en claro).
-- **Estado actual:** documentación y manual listos; Fase 0, Fase 1, Fase 2 y Fase 3 completadas en local, con home, Nosotros y Servicios aprobados por el usuario. Pendiente de producción: F2-04 y F3-05 (Yoast y Lighthouse); Fase 4 en adelante sigue pendiente.
+- **Estado actual:** documentación y manual listos; Fase 0, Fase 1, Fase 2 y Fase 3 completadas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado y tiene `/contacto/` y `/presupuesto/` funcionando en local con tres destinatarios, formulario limpio y títulos con letras que caen desde arriba; ninguno usa fases; ambos usan panel transparente con líneas y placeholders blancos y texto escrito en blanco bold, sin línea azul sobre el formulario, y presupuesto conserva su pequeña lista lateral; quedan pendientes el modal global, el SMTP real de producción y la Fase 4 definitiva. Hay una maqueta local de `/proyectos/` en el tema, con lista con foco por scroll, fichas `<dialog>` y cinco SVG ficticios marcados como maqueta; el CPT real y los datos definitivos siguen pendientes. Las tres páginas legales (`/aviso-legal/`, `/politica-de-privacidad/` y `/politica-de-cookies/`) están publicadas en producción con la plantilla «Páginas legales», títulos corregidos, contenido real y acordeón H2 verificado el 27/11/2026; queda el QA final de Fase 7. El blog se construye desde 0, sin recuperar los 93 posts antiguos; el 27/11/2026 quedaron implementadas en local las plantillas neutras de listado, entrada, categoría y búsqueda, con E2E y axe en verde. En producción siguen pendientes F2-04, F3-05, F5-09 y F5-10.
 
 ## 2. Stack y restricciones
 
@@ -22,7 +22,7 @@ La web nueva de **sjproline.com**, agencia de marketing digital, branding, dise�
 | PHP | ≥ 8.2 (local verificado: 8.2.12) |
 | CSS | CSS moderno con variables, mobile-first, sin framework |
 | JS | Vanilla ES2020+, sin jQuery, sin dependencias externas |
-| Editor | Páginas con plantillas propias del tema; Gutenberg solo para entradas y usos residuales |
+| Editor | Plantillas propias del tema; Gutenberg para entradas y contenido de páginas legales |
 | SEO | Yoast SEO |
 | Formularios | Código propio + SMTP |
 | Proyectos | CPT privado `proyecto` con campos propios |
@@ -136,7 +136,8 @@ SJ/
 │   └── img/
 ├── prototype/
 │   ├── proyectos.html
-│   └── nosotros.html
+│   ├── nosotros.html
+│   └── assets/             # SVG ficticios del prototipo de proyectos
 └── wp-content/
     └── themes/
         └── sj-theme/
@@ -149,9 +150,10 @@ SJ/
 │             ├── page-generica.php
 │             ├── page-nosotros.php
 │             ├── page-servicios.php
-│             ├── page-proyectos.php   # Prevista en Fase 4
-            ├── page-contacto.php    # Prevista en fase posterior
-            ├── page-presupuesto.php # Prevista en Fase 5
+│             ├── page-proyectos.php   # Maqueta local; Fase 4 real pendiente
+             ├── page-contacto.php    # Fase 5 implementada
+             ├── page-presupuesto.php # Fase 5 implementada
+             ├── page-legal.php        # Plantilla común de páginas legales
             ├── single.php
             ├── archive.php
             ├── category.php
@@ -186,9 +188,10 @@ SJ/
 
 - `inicio`, `nosotros`, `servicios`, `contacto`, `blog`, `proyectos`, `presupuesto`.
 - Legales: `aviso-legal`, `politica-de-privacidad`, `politica-de-cookies`.
-- Cada página pública tiene su propia plantilla con `Template Name` y el contenido se estructura en `template-parts/`; no se edita contenido en el textarea de Gutenberg.
+- Las páginas públicas usan plantillas propias y, salvo las legales, su contenido lo mantiene desarrollo en el tema.
+- Aviso legal, privacidad y cookies comparten `page-legal.php` («Páginas legales»): el título y el contenido de cada página se editan en WordPress y la plantilla aporta la estructura común.
 - `page-generica.php` es la plantilla de reserva para páginas simples; `page.php` queda como plantilla por defecto de WordPress.
-- Gutenberg sigue siendo el editor de entradas; el contenido de las páginas lo mantiene desarrollo.
+- Gutenberg se usa para entradas y para el contenido de las páginas legales.
 
 ### Entradas
 
@@ -200,8 +203,9 @@ SJ/
 ### Proyectos (CPT privado)
 
 - Post type `proyecto`, no público, sin single ni archivo público.
-- La página `/proyectos/` muestra una rejilla de fichas; cada ficha abre un modal.
-- Campos en `inc/proyectos/campos.php`; admin y modal leen la misma lista.
+- La página `/proyectos/` mostrará una rejilla de fichas; cada ficha abrirá un modal.
+- `prototype/proyectos.html` explora la interacción con datos ficticios marcados como maqueta; no es contenido real ni está publicada.
+- Campos en `inc/proyectos/campos.php`; admin y modal leerán la misma lista.
 - Detalle completo en `docs/proyectos.md`.
 
 ### Navegación
@@ -213,8 +217,9 @@ SJ/
 
 ## 10. Formularios y correo
 
-- **Contacto:** nombre, email, teléfono (opcional), asunto, mensaje, acepto privacidad → `info@sjproline.com`.
-- **Presupuesto:** nombre, empresa, email, teléfono, servicio, presupuesto estimado, plazo, descripción, acepto privacidad → `julio.cacela@sjproline.com`.
+- **Contacto:** nombre, email, teléfono (opcional), asunto, mensaje, acepto privacidad → `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com`, `info@sjproline.com`.
+- **Presupuesto:** nombre, empresa, email, teléfono, servicio, presupuesto estimado, plazo, descripción, acepto privacidad → `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com`, `info@sjproline.com`.
+- Los destinatarios se editan en `sj_theme_settings` (`contact_emails`, `budget_emails`); todos reciben cada mensaje.
 - `Reply-To` con el email del usuario; asunto con prefijo `[Web]`.
 - Honeypot + trampa de tiempo + límite de frecuencia; sin captcha externo en v1.
 - Sin guardar datos en la base de datos; solo envío por correo.
@@ -260,7 +265,7 @@ SJ/
 - El agente no tiene acceso al hosting cdmon. Entrega código y instrucciones.
 - El usuario sube el tema en ZIP o por FTP/FileZilla.
 - Antes de subir: `npm run build` si existe, linters, tests, QA de la fase.
-- Después de subir: activar tema, permalinks, menús, páginas, SMTP, Yoast, redirects, robots, sitemap, GSC, backup.
+- Después de subir: activar tema, permalinks, menús, páginas, SMTP, tres destinatarios de formularios, Yoast, redirects, robots, sitemap, GSC, backup.
 - Detalle en `docs/deploy.md`.
 
 ## 15. Cómo trabajar con el usuario
@@ -297,6 +302,6 @@ SJ/
 - No se usa ACF ni otro plugin de campos.
 - No se usa un page builder.
 - No se activan comentarios, etiquetas ni archivos de autor.
-- No se inventan testimonios, cifras ni clientes.
+- No se inventan testimonios, cifras ni clientes; el prototipo de proyectos usa datos ficticios marcados como maqueta.
 - No se usan imágenes de stock genéricas ni recursos de terceros sin licencia.
 - No se entrega código sin documentación y sin QA.

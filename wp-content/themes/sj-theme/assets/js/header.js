@@ -9,6 +9,7 @@
   const collapseTargetSelector = collapseTrigger ? collapseTrigger.dataset.headerCollapseTarget : null;
   const collapseTarget = collapseTargetSelector ? document.querySelector(collapseTargetSelector) : null;
   const collapseEdge = collapseTrigger && collapseTrigger.dataset.headerCollapseEdge === 'top' ? 'top' : 'bottom';
+  const collapseAtHeader = collapseTrigger && collapseTrigger.dataset.headerCollapseOffset === 'header';
 
   if (!header) {
     return;
@@ -26,7 +27,9 @@
     }
 
     if (collapseTarget) {
-      return collapseTarget.getBoundingClientRect()[collapseEdge] <= 0;
+      const inner = header.querySelector('.sj-header__inner');
+      const offset = collapseAtHeader && inner ? inner.getBoundingClientRect().bottom : 0;
+      return collapseTarget.getBoundingClientRect()[collapseEdge] <= offset;
     }
 
     return window.scrollY >= window.innerHeight * collapseThreshold;

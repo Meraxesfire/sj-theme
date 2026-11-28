@@ -1,6 +1,8 @@
 # Migración del blog — de la web actual a sjproline.com
 
-## Objetivo
+> Decisión del usuario (27/11/2026): este plan queda como referencia histórica y no se ejecuta. El blog se crea desde 0, sin recuperar los 93 posts antiguos.
+
+## Objetivo histórico
 
 Conservar los 93 posts, sus imágenes, las 15 categorías, el autor y los metadatos SEO de Yoast. No se migran las 27 páginas ni las fichas de cliente. La web nueva se construye desde cero y solo hereda el blog.
 

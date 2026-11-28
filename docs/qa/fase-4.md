@@ -1,8 +1,30 @@
 # QA — Fase 4: Proyectos (CPT + rejilla + modal)
 
-**Estado:** pendiente
+**Estado:** pendiente de datos reales; maqueta local implementada en el tema el 25/11/2026.
 **Objetivo:** mostrar los trabajos reales sin exponer URLs de clientes.
 **Criterio de cierre:** crear, editar y publicar proyectos funciona; rejilla y modales funcionan con teclado, ESC y sin JS; campos opcionales se activan desde ajustes; axe limpio.
+
+**Avance 25/11/2026:** `prototype/proyectos.html` y la maqueta local del tema usan cinco SVG ficticios y datos marcados como maqueta para revisar la lista con foco por scroll y el modal horizontal. No hay CPT, campos ni datos reales; ningún elemento de esta QA se considera cerrado por la maqueta.
+
+## Maqueta local 25/11/2026
+
+- [x] Página local `/proyectos/` creada y servida por `page-proyectos.php`.
+- [x] Cinco nombres ficticios marcados como «Maqueta» en la lista y en las fichas.
+- [x] Foco por scroll y al enfocar cada nombre.
+- [x] Modales `<dialog>` con cuatro slides, contador para lectores de pantalla, flechas, ESC y retorno de foco.
+- [x] Clase `sj-no-scroll` mientras el modal está abierto.
+- [x] Fallback sin JS con cinco fichas accesibles y enlaces internos.
+- [x] CSS y JS cargados solo en `/proyectos/`.
+- [x] Sin overflow a 320, 390, 768, 1024 y 1440 px.
+- [x] axe sin críticos ni serios con el modal cerrado y abierto.
+- [x] Avance 26/11: último nombre centrable con cierre compacto en los tamaños probados; rail Inicio/Lista/Contacto sincronizado con sus anclas y CTA naranja a contacto disponible sin JS. Pendiente de revisión visual del usuario.
+- [x] Lista hueso con nombres oscuros y acentos azules; cabecera adaptable, fallback sin JS y axe probados en local. Pendiente de revisión visual del usuario.
+- [ ] Modal sin líneas ni radio, fondo translúcido y flechas alineadas con el título; rueda, botones y teclado probados en local. Modal compactado y sin nota al pie: sin scroll vertical en tamaños probados, con respaldo para contenido que excepcionalmente no cabe. Pendiente de revisión visual del usuario.
+- [ ] Modal sin borde y cierre azul sin círculo; transición horizontal suave y alternativa sin movimiento comprobadas en local. Pendiente de revisión visual del usuario.
+- [ ] Inicio de Proyectos alineado con Contacto y Presupuesto; cabecera compacta al llegar el texto a su borde inferior, probado en local. Pendiente de revisión visual.
+- [ ] Imagen activa ampliada hacia la izquierda y medida en cinco anchos; pendiente de revisión visual del usuario y contraste con cada imagen real.
+- [ ] CPT, campos, admin, datos reales y rejilla definitiva: siguen pendientes.
+- Capturas para revisión: `C:\Users\isaca\AppData\Local\Temp\opencode\proyectos-final-1440.png`, `proyectos-final-768.png`, `proyectos-final-390.png` y `proyectos-dialog-final-1440.png`.
 
 ## CPT y campos
 

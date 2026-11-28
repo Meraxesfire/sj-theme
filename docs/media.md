@@ -7,6 +7,7 @@
 - Los assets fijos se resuelven por ID desde `inc/media.php`; si el adjunto no existe, se usa el archivo de `assets/` como fallback.
 - Los medios de contenido viven en la Biblioteca de WordPress.
 - Los medios de los proyectos se suben desde la ficha del CPT.
+- La maqueta local usa cinco SVG ficticios en `wp-content/themes/sj-theme/assets/img/proyectos/`; no son contenido real.
 
 ## Assets fijos del tema
 

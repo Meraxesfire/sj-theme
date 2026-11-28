@@ -10,7 +10,7 @@
 - [x] Línea de conexión translúcida detrás del texto de la intro al pasar el cursor.
 - [x] Línea azul como elemento gráfico, no decorativo repetido.
 - [x] CTA principal visible y funcional en la cabecera.
-- [x] 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Diseño web, Consultoría.
+- [x] 8 bloques de servicio: Marketing digital, Branding, Social media, Creatividad, SEO, SEM, Desarrollo web/app, Consultoría.
 - [x] Tarjetas de servicios azules, sin numeración y con línea hueso detrás del título al interactuar.
 - [x] Halo circular hueso detrás de la flecha de servicio al pasar el cursor o enfocar.
 - [x] Cada servicio enlaza a su ancla en `/servicios/`.
@@ -182,6 +182,14 @@
 - La prueba de contraste de Nosotros sobre `#enfoque` y `#disciplinas` queda restringida a escritorio: en móvil el punto de muestreo cae sobre el panel azul (`rgb(55, 114, 255)`), que no es un bloque claro, por lo que `is-light` no debe activarse.
 - Renombrado el keyframe `sj-servicios__title-underline` a `sj-servicios-title-underline` para cumplir Stylelint.
 - Verificación: `lint:css`, `lint:js` y `test:unit` superados; `header-compact.spec.js` 7 superadas y 5 omitidas; `intro.spec.js` + `nosotros.spec.js` 40 superadas y 14 omitidas; E2E completo 192 pruebas, 146 superadas y 46 omitidas con `--workers=2`.
+
+### Cabecera móvil en una sola fila — 26/11/2026
+
+- El CTA caía a una segunda línea a 305, 320, 360, 390 y 393 px: logo de 105 px + gap de 32 px + acciones de 225 px superaban el ancho útil. La cabecera media 128 px en vez de 64 px.
+- Solución sin tocar el logo: `.sj-header.is-condensed .sj-header__inner` usa `flex-wrap: nowrap` y `gap: clamp(4px, 1.6vw, 32px)`; `.sj-header__cta` usa `padding-inline: clamp(6px, 2.2vw, 14px)`, `font-size: clamp(9px, 2.6vw, 10px)`, `letter-spacing: 0,06em` y `white-space: nowrap`.
+- El primer ajuste con gap de 8 px y padding de 8 px dejaba 5 px de overflow a 305 px; bajar el gap a `1,6vw` y el padding a un mínimo de 6 px lo resuelve sin tocar el logo ni la tipografía de 9 px.
+- Medición final: a 305 y 320 px logo y acciones comparten centro en `y=32`, cabecera de 64 px; a 393 px el CTA mide 125 px. Sin overflow horizontal en ninguno de los cinco anchos; `home-responsive.spec.js` también pasa en 305 px.
+- `header-compact.spec.js` y `home-responsive.spec.js` pasan; `lint:css` y `lint:js` superados. La suite global del día queda con 6 fallos de tipografía de formularios que el usuario decidió mantener tal cual.
 
 ### Limpieza de contenido y lint — 19/11/2026
 

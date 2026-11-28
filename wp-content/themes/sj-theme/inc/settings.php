@@ -7,8 +7,8 @@ add_action('admin_init', 'sj_register_settings');
 function sj_default_settings(): array
 {
     return [
-        'contact_email' => 'info@sjproline.com',
-        'budget_email' => 'julio.cacela@sjproline.com',
+        'contact_emails' => 'sergio.naranjo@sjproline.com, julio.cacela@sjproline.com, info@sjproline.com',
+        'budget_emails' => 'sergio.naranjo@sjproline.com, julio.cacela@sjproline.com, info@sjproline.com',
         'enable_project_logo' => 1,
         'enable_project_secondary_metric' => 1,
         'enable_project_external_link' => 1,
@@ -59,21 +59,21 @@ function sj_register_settings(): void
     );
 
     add_settings_field(
-        'contact_email',
-        __('Email de contacto', 'sj-theme'),
-        'sj_settings_text_field',
+        'contact_emails',
+        __('Correos de contacto', 'sj-theme'),
+        'sj_settings_emails_field',
         'sj-theme-settings',
         'sj_settings_contact',
-        ['key' => 'contact_email', 'type' => 'email']
+        ['key' => 'contact_emails']
     );
 
     add_settings_field(
-        'budget_email',
-        __('Email de presupuesto', 'sj-theme'),
-        'sj_settings_text_field',
+        'budget_emails',
+        __('Correos de presupuesto', 'sj-theme'),
+        'sj_settings_emails_field',
         'sj-theme-settings',
         'sj_settings_contact',
-        ['key' => 'budget_email', 'type' => 'email']
+        ['key' => 'budget_emails']
     );
 
     add_settings_section(
@@ -137,6 +137,27 @@ function sj_settings_text_field(array $args): void
     );
 }
 
+function sj_settings_emails_field(array $args): void
+{
+    $options = sj_get_settings();
+    $key = $args['key'] ?? '';
+    $value = $options[$key] ?? '';
+    $description_id = $key . '-description';
+
+    printf(
+        '<input type="text" id="%s" name="sj_theme_settings[%s]" value="%s" class="regular-text" aria-describedby="%s">',
+        esc_attr($key),
+        esc_attr($key),
+        esc_attr($value),
+        esc_attr($description_id)
+    );
+    printf(
+        '<p class="description" id="%s">%s</p>',
+        esc_attr($description_id),
+        esc_html__('Separados por comas. Todos reciben cada mensaje.', 'sj-theme')
+    );
+}
+
 function sj_settings_checkbox_field(array $args): void
 {
     $options = sj_get_settings();
@@ -152,21 +173,44 @@ function sj_settings_checkbox_field(array $args): void
     );
 }
 
+function sj_parse_email_list(mixed $value): array
+{
+    if (!is_string($value)) {
+        return [];
+    }
+
+    $parts = preg_split('/[,;\n\r]+/', $value) ?: [];
+    $emails = [];
+
+    foreach ($parts as $part) {
+        $email = sanitize_email(trim($part));
+        if (is_email($email) && !in_array($email, $emails, true)) {
+            $emails[] = $email;
+        }
+    }
+
+    return $emails;
+}
+
+function sj_sanitize_email_list(mixed $value, string $fallback): string
+{
+    $emails = sj_parse_email_list($value);
+
+    if ($emails === []) {
+        $emails = sj_parse_email_list($fallback);
+    }
+
+    return implode(', ', $emails);
+}
+
 function sj_sanitize_settings(mixed $input): array
 {
     $defaults = sj_default_settings();
     $input = is_array($input) ? $input : [];
     $output = [];
 
-    $output['contact_email'] = isset($input['contact_email']) ? sanitize_email($input['contact_email']) : $defaults['contact_email'];
-    if (!is_email($output['contact_email'])) {
-        $output['contact_email'] = $defaults['contact_email'];
-    }
-
-    $output['budget_email'] = isset($input['budget_email']) ? sanitize_email($input['budget_email']) : $defaults['budget_email'];
-    if (!is_email($output['budget_email'])) {
-        $output['budget_email'] = $defaults['budget_email'];
-    }
+    $output['contact_emails'] = sj_sanitize_email_list($input['contact_emails'] ?? '', $defaults['contact_emails']);
+    $output['budget_emails'] = sj_sanitize_email_list($input['budget_emails'] ?? '', $defaults['budget_emails']);
 
     foreach (['enable_project_logo', 'enable_project_secondary_metric', 'enable_project_external_link'] as $key) {
         $output[$key] = !empty($input[$key]) ? 1 : 0;

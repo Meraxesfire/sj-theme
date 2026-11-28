@@ -19,7 +19,7 @@
 - `wordpress`: WordPress estable.
 - `db`: MariaDB 10.11.
 - `wpcli`: WP-CLI para comandos.
-- `mailhog` (recomendado): captura de correo local.
+- `mailhog`: captura de correo local; el tema incluye `wp-content/mu-plugins/sj-mailhog.php` para enviar a `mailhog:1025` solo en entorno local.
 
 ### `docker-compose.yml` previsto
 
@@ -84,9 +84,9 @@ docker compose run --rm wpcli wp plugin install wordpress-seo wp-mail-smtp --act
 docker compose down
 ```
 
-- MailHog UI: `http://localhost:8025`.
+- MailHog UI: `http://localhost:8025`; API: `http://localhost:8025/api/v2/messages?limit=20`.
 - `wordpress-seo` es el slug de Yoast SEO, validado con `wp plugin list`.
-- Configurar WP Mail SMTP con host `mailhog`, puerto `1025`, sin autenticación.
+- En local no hace falta configurar WP Mail SMTP: el mu-plugin del tema fija SMTP a `mailhog:1025`, sin autenticación, y `From: info@sjproline.com / SJProline`. WP Mail SMTP se configura en staging y producción.
 - `WP_DEBUG` y `WP_DEBUG_LOG` activos en local; nunca en producción.
 - Si hay problemas de permisos en Windows, ajustar el volumen o el usuario del contenedor.
 
@@ -95,7 +95,7 @@ docker compose down
 1. Crear un subdominio `staging.sjproline.com` o `nuevo.sjproline.com`.
 2. Instalar WordPress limpio.
 3. Subir `sj-theme` por ZIP o FTP.
-4. Importar el clon del blog (`docs/migracion-blog.md`).
+4. No importar el clon del blog: el blog se crea desde 0 (`docs/migracion-blog.md` queda como referencia histórica).
 5. Activar el tema y configurar páginas, menús, Yoast, SMTP y redirecciones.
 6. Proteger con basic auth o contraseña.
 7. Añadir `noindex` (Yoast o `robots.txt`) para no competir con producción.
@@ -116,6 +116,25 @@ docker compose down
 - [ ] `robots.txt` y sitemap preparados.
 - [ ] Usuario de GSC invitado.
 - [ ] Plan de rollback.
+
+### Exportar la base de datos de local para producción
+
+1. Si se necesita copia previa, exportarla antes de cambiar URLs (misma técnica de salida cruda que se indica abajo). Si la BD ya tiene URLs de producción y se quiere recuperar el backup local, invertir primero `https://www.sjproline.com` → `http://localhost:8080`, exportar y volver a aplicar el `search-replace` de producción.
+2. Sustituir URLs en la BD local; este comando sí funciona con WP-CLI:
+
+```powershell
+docker compose run --rm -T wpcli wp search-replace 'http://localhost:8080' 'https://www.sjproline.com' --all-tables
+```
+
+3. Exportar desde el contenedor `db` con `mariadb-dump` y redirección **cruda** de `cmd`, no con `>` de PowerShell 5.1:
+
+```powershell
+cmd /c 'docker compose exec -T db sh -c "MYSQL_PWD=sj mariadb-dump -usj --add-drop-table --default-character-set=utf8mb4 sj" > "C:\Users\isaca\Desktop\CLIENTES_SJPROLINE\ENTREGA-SJ-20261126\sj-produccion.sql"'
+```
+
+4. Verificar que el archivo pesa unos 95 KB, empieza por `/*M!999999\` y termina con `-- Dump completed`. No debe aparecer `http://localhost:8080`.
+
+> En Windows PowerShell 5.1, `>` escribía el SQL en UTF-16 (casi el doble de tamaño) y `wp db export --stdout` dejó archivos de 0 bytes. Por eso se usa `cmd /c` para conservar los bytes exactos de `mariadb-dump`.
 
 ### Subida del tema
 
@@ -140,17 +159,17 @@ docker compose down
 1. **Ajustes → Enlaces permanentes:** `/%year%/%monthnum%/%day%/%postname%/`.
 2. **Apariencia → Menús:** crear el menú principal con los 5 ítems (Home, Nosotros, Servicios, Contacto y Proyectos) y el menú del footer; Presupuesto queda en el botón de cabecera.
 3. **Apariencia → Personalizar:** solo favicon (`site_icon`), título y descripción; la cabecera usa los logos fijos del tema y no cambia con el logo personalizado.
-4. **Páginas:** crear `inicio`, `nosotros`, `servicios`, `proyectos`, `blog`, `contacto`, `presupuesto` y legales.
+4. **Páginas:** crear `inicio`, `nosotros`, `servicios`, `proyectos`, `blog`, `contacto`, `presupuesto` y legales. En aviso legal, privacidad y cookies, seleccionar la plantilla «Páginas legales» en cada página y publicar el contenido propio revisado en el editor; comprobar las tres URLs y sus enlaces. Estado 27/11/2026: las tres legales ya están creadas, publicadas, con la plantilla asignada, títulos corregidos, contenido real y acordeón verificado; los enlaces desde home, contacto y presupuesto están comprobados.
 5. **Lectura:** asignar la página de posts a `blog`.
 6. **Lectura → Visibilidad en motores de búsqueda:** desmarcar «Disuadir a los motores de búsqueda». Si la base viene de local, comprobar que `blog_public=1`; si no, todo el sitio quedará fuera de Google.
 7. **Entorno:** confirmar `WP_ENVIRONMENT_TYPE=production` (o ausencia de la constante) para que `inc/seo/robots.php` no aplique `noindex`. El agente lanzará un aviso antes del lanzamiento para revisar este punto.
 8. **Yoast:** títulos, descripciones, canonical, OG, schema y sitemap. Para `/blog/`, usar título `Blog — SJProline`, descripción `Ideas, criterio y oficio sobre marketing digital, diseño y tecnología.` y frase clave `blog de marketing digital`; dejar el canonical automático y confirmar que no aparece `noindex`.
-9. **WP Mail SMTP:** configurar el correo y probar.
+9. **WP Mail SMTP:** configurar el correo en staging/producción y probar. En **Apariencia → Ajustes SJProline** confirmar que `Correos de contacto` y `Correos de presupuesto` contienen `sergio.naranjo@sjproline.com, julio.cacela@sjproline.com, info@sjproline.com`; todos reciben cada mensaje. Estado actual: SMTP real de SJ pendiente porque aún no se dispone de la contraseña del buzón cdmon; todavía no se ha realizado la prueba de envío sin SMTP en producción. Esa prueba se hará en el futuro y no debe darse por cerrada hasta comprobar entrega, `From`, SPF y DKIM.
 10. **Redirecciones:** activar las 19 + `/inicio/` + tags/autor.
 11. **robots.txt:** permitir público, bloquear admin, incluir sitemap.
 12. **GSC:** verificar propiedad y enviar `sitemap_index.xml`.
 13. **Caché:** purgar la caché del hosting y del navegador.
-14. **Cabecera compacta:** comprobar en portada que, al terminar la intro de dos viewports (cortinilla y vídeo), el menú se pliega en hamburguesa y el CTA azul con el texto «Pide presupuesto» aparece a su lado sin saltar de posición, con la barra aún transparente; al volver arriba debe recuperarse la navegación completa. En Servicios el cambio debe ocurrir al desaparecer la franja tinta de 64 px del nav, justo cuando empieza el bloque azul, no al cumplir un viewport. No hace falta crear un segundo menú: la hamburguesa muestra el mismo menú `primary`.
+14. **Cabecera compacta:** comprobar en portada que, al terminar la intro de dos viewports (cortinilla y vídeo), el menú se pliega en hamburguesa y el CTA azul con el texto «Pide presupuesto» aparece a su lado sin saltar de posición, con la barra aún transparente; al volver arriba debe recuperarse la navegación completa. En móvil, logo, hamburguesa y CTA deben compartir una sola fila hasta 305 px. En Servicios el cambio debe ocurrir al desaparecer la franja tinta de 64 px del nav, justo cuando empieza el bloque azul, no al cumplir un viewport. No hace falta crear un segundo menú: la hamburguesa muestra el mismo menú `primary`.
 15. **Backup:** crear uno posterior al lanzamiento.
 
 ### `wp-config.php` en producción
@@ -170,10 +189,11 @@ define('DISALLOW_FILE_MODS', false); // permite actualizaciones desde el panel
 ## Pruebas post-subida
 
 - [ ] Home, nosotros, servicios, proyectos, blog, contacto, presupuesto y legales cargan.
+  - [x] Legales: `/aviso-legal/`, `/politica-de-privacidad/` y `/politica-de-cookies/` cargan con acordeón y enlaces correctos (27/11/2026).
 - [ ] El menú y el footer funcionan.
 - [x] El CTA de presupuesto enlaza con `/presupuesto/`.
 - [ ] El modal global de presupuesto se prueba cuando se implemente en Fase 5.
-- [ ] Los formularios envían correo real.
+- [ ] Los formularios envían correo real a los tres destinatarios, con `Reply-To` y asunto `[Web]`.
 - [ ] La rejilla de proyectos y los modales funcionan.
 - [ ] 93 posts conservan su URL.
 - [ ] 19 redirecciones 301 funcionan.
@@ -214,7 +234,7 @@ define('DISALLOW_FILE_MODS', false); // permite actualizaciones desde el panel
 - [ ] Blog asignado.
 - [ ] Yoast configurado.
 - [ ] Visibilidad en motores de búsqueda activada (`blog_public=1`).
-- [ ] SMTP probado.
+- [ ] SMTP probado y tres destinatarios confirmados en ambos formularios.
 - [ ] Redirecciones activas.
 - [ ] `robots.txt` sin `Disallow: /`.
 - [ ] Sin `noindex` en el HTML de producción.

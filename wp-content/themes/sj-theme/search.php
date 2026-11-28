@@ -29,10 +29,11 @@ get_header();
         ]);
         ?>
     <?php else : ?>
-        <p class="sj-lead">
+        <p class="sj-lead sj-search__empty">
             <?php esc_html_e('No hay resultados para esa búsqueda. Prueba con otras palabras.', 'sj-theme'); ?>
         </p>
     <?php endif; ?>
 </div>
+
 <?php
 get_footer();

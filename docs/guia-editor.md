@@ -23,17 +23,17 @@
 
 ## Páginas con plantilla propia
 
-Las páginas públicas (`inicio`, `nosotros`, `servicios`, `contacto`, `blog`, `proyectos`, `presupuesto` y legales) se crean con plantillas del tema. El contenido vive en `template-parts/`, no en el textarea de Gutenberg; para cambiar textos, imágenes o estilos, solicita el cambio a desarrollo.
+Las páginas públicas usan plantillas del tema. Salvo las páginas legales, su contenido lo mantiene desarrollo; para cambiar textos, imágenes o estilos de estas páginas, solicita el cambio a desarrollo.
 
-Hoy están implementadas la portada (`front-page.php`), `Nosotros` (`page-nosotros.php`) y `Servicios` (`page-servicios.php`), con `Página genérica` como reserva. Las plantillas `Proyectos`, `Contacto`, `Presupuesto`, `Blog` y legales llegan en fases posteriores; no las selecciones todavía.
+Están implementadas la portada, Nosotros, Servicios, Contacto y Presupuesto, y existe una maqueta local de Proyectos. El blog usa actualmente un listado neutro. «Página genérica» es una plantilla de reserva y «Páginas legales» es la plantilla común para aviso legal, privacidad y cookies.
 
-Para publicar o actualizar una página: elige la plantilla disponible en **Atributos de página → Plantilla**, revisa **Vista previa** en escritorio y móvil y publica. No escribas contenido en el editor: se ignorará.
+Para publicar o actualizar una página: elige la plantilla disponible en los ajustes de **Página → Plantilla** (o **Atributos de página → Plantilla**, según el editor), revisa **Vista previa** en escritorio y móvil y publica. En las páginas legales sí se usa el contenido del editor; en las demás plantillas específicas no se edita ahí.
 
 La portada no usa el selector de plantillas: la controla `front-page.php`. El título sobre el vídeo, su logo, las ocho tarjetas de servicios y los cuatro pasos del proceso de la portada están en plantillas del tema. La sección de servicios de la home y la página `/servicios/` comparten la lista de servicios de `inc/servicios.php`; cambiar un título, texto o entregable allí actualiza ambas. La portada no muestra actualmente un bloque de proyectos destacados ni enlaces al blog.
 
-## Entradas con Gutenberg
+## Entradas y páginas legales con Gutenberg
 
-Gutenberg se usa para las entradas del blog. Estas son las pautas de contenido.
+Gutenberg se usa para las entradas del blog y los textos legales. Estas son las pautas de contenido.
 
 ### Bloques permitidos
 
@@ -119,7 +119,7 @@ Gutenberg se usa para las entradas del blog. Estas son las pautas de contenido.
 1. **Entradas → Añadir nueva**.
 2. Título.
 3. Contenido con bloques.
-4. **Categoría**: elige una de las 15 existentes. No crees etiquetas.
+4. **Categoría**: elige una categoría existente o crea la que haga falta. No crees etiquetas.
 5. **Imagen destacada**: obligatoria.
 6. **Extracto**: 1–2 frases.
 7. Revisa Yoast.
@@ -136,17 +136,19 @@ Gutenberg se usa para las entradas del blog. Estas son las pautas de contenido.
   página ni en la home.
 - El enlace del footer ya apunta a `/blog/`; avisa a desarrollo si desaparece.
 
-### Entradas migradas
+### Entradas nuevas
 
-- No cambies el slug: conserva `/YYYY/MM/DD/slug/`.
+- El blog se crea desde 0; no se recuperan las entradas antiguas.
+- El slug se genera desde el título y conserva el formato `/YYYY/MM/DD/slug/`.
 - No cambies la fecha salvo error documentado.
 - No añadas etiquetas.
 - No actives comentarios.
+- La imagen destacada aparece encima del contenido y los relacionados se generan por categoría; si no hay relacionados, se muestra un estado vacío.
 - Si actualizas una entrada, revisa que las imágenes sigan cargando y que no haya enlaces rotos.
 
-## Proyectos (Fase 4, no disponible todavía)
+## Proyectos (Fase 4, maqueta local en desarrollo)
 
-El CPT `proyecto`, sus campos, la rejilla y el modal están planificados en Fase 4. Hoy no hay elementos *Proyectos* en el panel ni plantilla pública en `/proyectos/`. No intentes dar de alta proyectos ni tratar esa ruta como funcional hasta que desarrollo active la fase.
+El CPT `proyecto`, sus campos y los datos reales siguen pendientes. En local existe una maqueta visual en `/proyectos/` con nombres y textos ficticios marcados como «Maqueta»; no hay elementos *Proyectos* en el panel y la ruta no debe publicarse como contenido definitivo.
 
 Cuando esté disponible, se documentarán aquí los campos y el flujo de publicación. Las reglas permanentes serán: no inventar métricas ni testimonios, no publicar URLs privadas de clientes y no crear páginas públicas por ficha.
 
@@ -168,13 +170,14 @@ Cuando esté disponible, se documentarán aquí los campos y el flujo de publica
 3. La cabecera usa dos logos fijos del tema y alterna entre ellos según el fondo. El logo personalizado de esta pantalla no cambia la cabecera ni el logo de la intro.
 4. No deformes ni recolorees el logo.
 
-## Formularios (Fases 5 y posteriores, no disponibles todavía)
+## Formularios (Fase 5)
 
-- Las plantillas de contacto y presupuesto están previstas, pero hoy no hay formularios operativos en el tema.
-- Los destinatarios se configurarán en el tema o en ajustes; no los cambies sin aprobación.
+- `/contacto/` y `/presupuesto/` están operativos en local con las plantillas del tema; funcionan con y sin JavaScript.
+- Los destinatarios se configuran en **Apariencia → Ajustes SJProline**: `Correos de contacto` y `Correos de presupuesto`. No los cambies sin aprobación; los tres correos reciben cada mensaje.
 - No instales Contact Form 7 ni formularios de plugins.
-- Cuando estén activos, prueba el envío después de cualquier cambio en el correo o el SMTP.
+- Prueba el envío después de cualquier cambio en los correos o en el SMTP. En local se usa MailHog; en producción, WP Mail SMTP o equivalente. Estado actual: el SMTP real de SJ está pendiente porque falta la contraseña del buzón cdmon; todavía no se ha hecho la prueba de envío sin SMTP en producción. Esa prueba se hará en el futuro y no se dará por cerrada hasta verificar entrega, `From`, SPF y DKIM.
 - No guardes datos de usuarios en la base de datos.
+- El modal global de presupuesto está pendiente; mientras tanto, el CTA de cabecera y los CTAs enlazan con `/presupuesto/`.
 
 ## Comentarios, etiquetas y autor
 
@@ -185,7 +188,15 @@ Cuando esté disponible, se documentarán aquí los campos y el flujo de publica
 
 ## Legal
 
+- En **Páginas → Todas las páginas**, abre «Aviso legal», «Política de privacidad» o «Política de cookies»; si aún no existe, crea la página con la URL correspondiente.
+- En los ajustes de la página selecciona **Plantilla → Páginas legales**. La estructura es compartida, pero cada página tiene su propio título y contenido.
+- Edita el título de la página y el texto en el editor de bloques. El título ya genera el H1; no escribas otro H1 dentro del contenido.
+- Escribe cada sección con **H2**. La plantilla «Páginas legales» detecta automáticamente los encabezados: cada H2 se convierte en una fila del acordeón, y los párrafos, listas, enlaces y H3 que sigan quedan dentro de esa fila. Si escribieras un H1 en el contenido, la plantilla lo baja a H2 para mantener un solo `h1` por página.
+- No hace falta pegar HTML ni usar bloques especiales: usa los bloques habituales de Gutenberg y elige el nivel de encabezado en cada bloque.
+- Revisa los cambios con **Vista previa** en escritorio y móvil y pulsa **Actualizar** o **Publicar**. Comprueba después la URL y los enlaces del footer y de los formularios.
+- Si no aparece «Páginas legales» en el selector, comprueba que `sj-theme` está activo y actualizado; si el problema continúa, consulta a desarrollo.
 - Aviso legal, privacidad y cookies deben tener contenido real y actualizado.
+- Estado en producción (27/11/2026): las tres páginas están publicadas con los títulos corregidos, la plantilla «Páginas legales» asignada, contenido real y acordeón H2; los enlaces del footer y de los formularios están comprobados.
 - No copies textos legales de terceros sin revisión.
 - Si se añade una cookie o un servicio externo, actualiza la política de cookies.
 - Enlaza las legales desde el footer y desde los formularios.
@@ -211,7 +222,7 @@ Cuando esté disponible, se documentarán aquí los campos y el flujo de publica
 |---|---|
 | La página no se actualiza | Purga la caché del hosting y del navegador |
 | La imagen no aparece | Revisa la biblioteca y el bloque; regenera miniaturas |
-| El formulario no envía | Revisa SMTP y el destinatario; prueba con un correo real |
+| El formulario no envía | Revisa MailHog en local o SMTP en producción, los tres destinatarios en Ajustes SJProline y prueba con un correo real |
 | El modal no abre | Revisa que el JS del tema esté cargado; prueba sin JS |
 | El menú móvil no cierra | Revisa el JS y el atributo `aria-expanded` |
 | Cambié el slug y da 404 | Restaura el slug o crea una redirección 301 |

@@ -216,7 +216,7 @@ Sitemap: https://www.sjproline.com/sitemap_index.xml
 
 ## Contenido
 
-- 93 posts migrados; 15 categorías.
+- Blog desde 0 con entradas nuevas; no se migran los 93 posts antiguos ni sus 15 categorías.
 - Sin etiquetas, autor ni comentarios.
 - Plantilla de blog neutra hasta que el usuario decida el diseño editorial.
 - Revisar títulos y descripciones de los posts más importantes.

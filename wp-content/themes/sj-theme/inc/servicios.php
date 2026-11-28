@@ -102,7 +102,7 @@ function sj_get_services(): array
         ],
         [
             'slug' => 'diseno-web',
-            'title' => 'Diseño web',
+            'title' => 'Desarrollo web/app',
             'fase' => 'crear',
             'text' => 'Experiencias claras, rápidas y accesibles. Diseño que también funciona sin adornos.',
             'entregables' => [

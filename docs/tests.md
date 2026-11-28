@@ -4,6 +4,8 @@
 
 TDD híbrido: primero se define el comportamiento esperado y luego se implementa lo mínimo. La pirámide se apoya en tests unitarios de PHP, integración con WordPress, E2E con Playwright, accesibilidad con axe y rendimiento con Lighthouse.
 
+**Última suite 27/11/2026:** 308 pruebas, 240 superadas, 58 omitidas y 10 fallos conocidos (6 de formularios y 4 de la maqueta de proyectos). `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde.
+
 | Nivel | Herramienta | Qué cubre |
 |---|---|---|
 | Unitario PHP | PHPUnit/Pest | Campos, sanitización, gráficos, redirecciones, validación |
@@ -28,7 +30,7 @@ npm run lighthouse:prod
 
 Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites PHP se añadirán en las fases con lógica propia.
 
-Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 superadas, 44 omitidas) al cerrar Fase 3, 190 (146/44) tras el override de medios, 192 (147/45) tras el subrayado naranja, 192 (146/46) tras el CTA compacto con texto y el ajuste de las pruebas móviles, 198 (151/47), 202 (154/48), 204 (156/48), 206 (158/48) y 208 (159/49) el 24/11/2026 tras las correcciones finales de Servicios; las cuatro primeras son del 23/11/2026.
+Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 superadas, 44 omitidas) al cerrar Fase 3, 190 (146/44) tras el override de medios, 192 (147/45) tras el subrayado naranja, 192 (146/46) tras el CTA compacto con texto y el ajuste de las pruebas móviles, 198 (151/47), 202 (154/48), 204 (156/48), 206 (158/48) y 208 (159/49) el 24/11/2026 tras las correcciones finales de Servicios, 224 (175/49) el 25/11/2026 tras añadir los formularios de Contacto y Presupuesto y ampliar axe a ambas rutas, 230 (181/49) el 25/11/2026 tras el rediseño de ambos formularios y 232 (183/49) el 25/11/2026 tras las letras que caen y la retirada de fases en presupuesto; las cuatro primeras son del 23/11/2026.
 
 ## Tests unitarios PHP
 
@@ -71,6 +73,19 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 
 ## Tests E2E
 
+### Páginas legales: integración con WordPress
+
+`tests/integration/legal-template.php` comprueba que la plantilla aparece en el selector y, con tres páginas de prueba en memoria, que cada título y su contenido de bloques se muestran dentro de un único `main` y con un único `h1`. El contenido de prueba incluye un `h1` dentro del editor, dos `h2`, un `h3`, un párrafo, una lista y dos enlaces: la plantilla debe bajar el `h1` del contenido a `h2`, convertir cada `h2` en una fila `<details>` con `<summary>`, dejar abierta solo la primera y conservar el resto de bloques dentro de su sección. No crea ni modifica páginas en la base de datos. Ejecutar en local, con Docker activo y `sj-theme` activado:
+
+```powershell
+foreach ($i in 0..2) {
+    docker compose run --rm -e SJ_LEGAL_FIXTURE=$i -v "${PWD}\tests:/tests:ro" wpcli wp eval-file /tests/integration/legal-template.php
+    if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+La prueba no sustituye la comprobación visual, responsive, sin JS, axe y Lighthouse de esas páginas antes del cierre de Fase 7. Estado en producción 27/11/2026: REST confirma que las tres páginas reales están publicadas con `page-legal.php` y títulos corregidos; el HTML genera 4, 11 y 8 filas `<details>` con un solo `open` por página, y los enlaces del footer y de los formularios están presentes en home, contacto y presupuesto.
+
 ### Navegación y cabecera
 
 - El menú principal tiene cinco ítems en orden (Home, Nosotros, Servicios, Contacto y Proyectos), tanto en escritorio como en móvil; el CTA independiente enlaza a `/presupuesto/`.
@@ -79,7 +94,7 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 - El logo de cabecera mide 32 px de alto en todo momento, sin sombra también sobre zonas claras.
 - Se comprueba que la cabecera muestra el logo de contraste claro sobre oscuro, cambia al de contraste oscuro en la zona clara y vuelve al subir; sin JS conserva el logo claro.
 - La prueba de accesibilidad de cabecera se ejecuta en fondo claro y con el menú móvil abierto; el menú móvil mantiene un fondo sólido y devuelve el foco al cerrar con ESC.
-- El CTA de presupuesto enlaza con `/presupuesto/` en las páginas implementadas, incluida Servicios; se verificará también en proyectos y blog cuando esas plantillas estén disponibles. El modal global se probará en Fase 5.
+- El CTA de presupuesto enlaza con `/presupuesto/` en las páginas implementadas, incluidas Servicios, Proyectos y blog. El modal global sigue pendiente de F5-02.
 - La cabecera conserva altura, espaciado, tamaño de logo y colores al desplazarse y volver arriba sobre el mismo fondo; el cambio de contraste sigue verificándose por zonas.
 - Al cargar la portada, la cabecera y su interior son transparentes y el fondo de la página coincide con el de la cortina; se comprueba en escritorio y móvil.
 - El menú móvil abre, cierra con ESC, atrapa el foco y lo devuelve.
@@ -110,6 +125,7 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 - Los ocho cuadros usan posiciones absolutas, ocho capas distintas, más de tres ejes verticales y al menos un solapamiento; el foco eleva el cuadro al frente.
 - «Saber más» abre un modal con título, descripción, tres entregables y CTA a `/presupuesto/`; ESC cierra y devuelve el foco al enlace.
 - `/servicios/#consultoria` selecciona Consultoría; sin JavaScript los ocho servicios y su detalle siguen visibles.
+- La tarjeta con ancla `#diseno-web` se llama «Desarrollo web/app» en `/servicios/` y en la home; `services.spec.js` mide altura de tarjeta y posiciones de título, texto y CTA en cada fila a 768, 1024, 1280 y 1440 px con dispersión ≤ 1 px.
 - `a[href$="/blog/"]` solo existe una vez y dentro de `.sj-footer`, tanto en `/` como en `/servicios/`.
 - No hay overflow horizontal en 320, 390, 768, 1024 ni 1440 px y axe no devuelve violaciones críticas ni serias.
 
@@ -179,6 +195,13 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 
 ### Proyectos
 
+- `tests/e2e/page-proyectos.spec.js`: cinco fichas de maqueta, `aria-haspopup`/`aria-controls`, recorrido con teclado, ESC, retorno de foco, fallback sin JS, overflow de 320 a 1440 px y axe con el modal abierto.
+- Comprueba la alineación del título y las flechas, el fondo translúcido, la ausencia de marcos y nota final y el contador solo accesible. Prueba que todos los modales y diapositivas caben sin scroll vertical en 320 × 568, 390 × 844, 768 × 768, 900 × 500 y 1440 × 900; conserva el scroll si el contenido excepcionalmente no cabe. En escritorio prueba la rueda en ventana baja, ambos sentidos, movimientos pequeños, reapertura y zoom con Ctrl; también conserva la navegación por botones y teclado.
+- Comprueba el modal sin borde, el cierre azul sin círculo y su área de 44 px, el comportamiento suave configurado, su desactivación con movimiento reducido y las pulsaciones rápidas. En escritorio también verifica una posición intermedia de la transición; en WebKit móvil comprueba el destino sin depender de posiciones intermedias.
+- Verifica fondo hueso a todo el ancho de la lista, acentos azules, nombre activo tinta e imagen atenuada, enlace sin JS, contraste de la cabecera sobre la lista y de vuelta al hero, y axe sobre la sección clara.
+- El nombre activo conserva el color tinta sobre la imagen sin modo de mezcla; se comprueba también con colores forzados.
+- Mide que la imagen activa se prolonga hacia la izquierda sin mover el borde derecho, se cruza con el nombre y no genera overflow a 320, 390, 768, 1024 y 1440 px.
+- Comprueba que el último nombre puede alcanzar el centro y activarse con alturas de viewport hasta 1400 px y menos de 200 px de scroll sobrante; los tres enlaces del rail llegan a sus secciones y a sus nodos 0/50/100 %, considerando el máximo scroll cuando no se puede alinear el ancla final. También verifica el botón naranja de contacto, su enlace sin JS y la visibilidad responsive del rail.
 - La rejilla muestra los proyectos publicados en orden.
 - Cada ficha abre su modal.
 - El modal muestra título, necesidad, media y gráfico.
@@ -188,13 +211,21 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 
 ### Formularios
 
-- Contacto: envío correcto con datos válidos.
-- Contacto: errores visibles con datos inválidos.
-- Presupuesto: envío correcto desde el modal.
-- Presupuesto: envío correcto desde `/presupuesto/`.
-- Honeypot y tiempo bloquean envíos automáticos.
-- El estado de éxito/error se anuncia con `aria-live`.
-- El correo llega a la bandeja correcta (MailHog en local).
+- `tests/e2e/forms-contacto.spec.js` y `tests/e2e/forms-presupuesto.spec.js`: render completo, validación de campos obligatorios y envío AJAX en escritorio y móvil.
+- Contacto y presupuesto: errores visibles junto al campo con `aria-describedby` y `aria-invalid`.
+- Presupuesto: envío correcto desde `/presupuesto/`; el envío desde el modal queda pendiente de `F5-02`.
+- Respaldo sin JS verificado por POST directo: ambos formularios redirigen con `?sj=ok` y muestran «Mensaje enviado. Te responderemos pronto.»
+- Honeypot verificado: un POST con `sj_website=bot` devuelve «No se pudo enviar el mensaje.» y no envía correo.
+- El estado de éxito/error se anuncia con `role="status"` y `aria-live="polite"`.
+- MailHog recibe los dos formularios con asunto `[Web]`, los tres destinatarios y `Reply-To` con el email del remitente.
+- `tests/e2e/a11y.spec.js` amplía axe a `/contacto/` y `/presupuesto/` en escritorio y móvil, sin violaciones críticas ni serias.
+- Contacto y presupuesto comprueban el `aria-label` del `h1` y 25/24 `.sj-form-title__char` respectivamente, con animationName `sj-letter-drop` y retrasos calculados distintos.
+- Contacto no declara `[data-sj-phase]`, `.sj-form-hero__aside`, `.sj-form-panel__head` ni el seudoelemento de línea azul; usa panel transparente, padding inferior del hero de `24px`, bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `700` y placeholder en mayúsculas.
+- Presupuesto comparte escenario tinta y panel transparente con contacto: bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `700`, placeholders `SERVICIO *`, `EMPRESA` y `CUÉNTANOS EL PROYECTO *`, sin `h2` de formulario y sin declarar `[data-sj-phase]` ni `[data-sj-step]`.
+- El listado lateral de presupuesto queda a `8px` del subtítulo; contacto no tiene listado lateral.
+- En `/presupuesto/`, el input, el select y sus opciones comparten `fontFamily`, `fontSize`, `fontWeight`, `lineHeight` y `letterSpacing`; el desplegable mantiene fondo blanco y texto tinta.
+- En ambos formularios, las posiciones documento de los campos no cambian al enfocar un campo vacío, escribir o mostrar el error; `.sj-form__error` se crea al inicializar y reserva `40px` de altura.
+- Con `prefers-reduced-motion: reduce`, la caída de letras y los mensajes quedan en `none`.
 
 ### Medios fijos
 
@@ -204,11 +235,13 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 
 ### Blog
 
-- `/blog/` lista entradas con paginación; prueba E2E en `tests/e2e/blog.spec.js`.
-- Una entrada conserva su URL y muestra contenido.
-- Una categoría muestra sus entradas.
-- La búsqueda devuelve resultados y estado vacío.
+- `/blog/` lista entradas con paginación y CTA; prueba E2E en `tests/e2e/blog.spec.js`.
+- Una entrada conserva su URL y muestra un solo `h1`, meta, categoría, contenido, relacionados con estado vacío y CTA.
+- Una categoría muestra su título, descripción, entradas y paginación.
+- La búsqueda devuelve resultados, extracto y estado vacío accesible.
 - No hay comentarios, etiquetas ni autor.
+- Las seis rutas del blog se incluyen en `tests/e2e/a11y.spec.js`.
+- Sin overflow en 320, 768 y 1024 en las cuatro plantillas del blog.
 
 ### Responsive
 
@@ -218,13 +251,15 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 - La cabecera móvil muestra hamburguesa y CTA compacto con el texto «Pide presupuesto» visible, sin SVG.
 - `tests/e2e/header-compact.spec.js`: al cruzar el primer viewport todavía no compacta; al terminar la intro de dos viewports se añade `is-condensed`, se oculta `.sj-nav`, aparecen `.sj-burger` y el texto «Pide presupuesto», el botón mantiene fondo azul, ancho mayor que 44 px, alto ≥ 44 px y sombra, y la cabecera sigue transparente. La coordenada X del CTA no varía más de 1 px respecto al estado inicial. Al volver arriba se restaura el estado.
 - En `/nosotros/`, el contenedor declara `data-header-collapse="1"` y la cabecera compacta al pasar el primer viewport; en `page-generica.php` declara `0,25`. En `/servicios/`, el contenedor declara `data-header-collapse-target="#servicios-lista"` y `data-header-collapse-edge="top"`; la prueba toma `top` del bloque azul (~64 px, el final de la franja tinta del nav), comprueba que es menor que el viewport, no compacta en `top - 8` y compacta en `top + 8`. En móvil compacta desde el inicio sin overflow. Sin JS, la navegación sigue siendo lista y el CTA un enlace a `/presupuesto/`.
+- En Contacto, Proyectos y Presupuesto se comparan las posiciones iniciales del primer texto y del título a 320, 390, 768, 1024, 1025 y 1440 px. En escritorio se comprueba la compactación al llegar el texto al borde inferior de la cabecera y la recuperación al retroceder, también con alturas de 600 y 1400 px; si no hay suficiente recorrido para que el texto alcance la cabecera, el menú permanece desplegado. Sin JS se conserva el menú y su fondo oscuro.
+- En 305, 320, 360, 390 y 393 px, `header-compact.spec.js` compara el centro vertical de `.sj-brand` y `.sj-header__actions`, exige `.sj-header__inner` de hasta 64 px y sin overflow horizontal; este último ancho también lo cubre `home-responsive.spec.js`.
 
 ## Accesibilidad
 
-- axe sin violaciones críticas ni serias en: home, nosotros, servicios, proyectos, blog, single, contacto, presupuesto, 404.
+- axe sin violaciones críticas ni serias en: home, nosotros, servicios, proyectos, blog, categoría, entrada, búsqueda con resultados, búsqueda sin resultados, contacto, presupuesto y 404.
 - Contraste ≥ 4.5:1 en texto normal.
 - Foco visible en todos los interactivos.
-- Formularios con `label` y errores asociados.
+- Formularios con `label` oculto para lectores de pantalla, `placeholder` en mayúsculas y errores asociados.
 - Modales con `<dialog>` y foco nativo.
 - `prefers-reduced-motion` desactiva animaciones.
 - Vídeos de contenido con controles; el vídeo decorativo de portada va silenciado, sin controles y con póster.
@@ -255,7 +290,7 @@ Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 s
 - 1 proyecto con vídeo en el modal.
 - 1 proyecto con `donut` y valor 0–100.
 - 1 proyecto con `linea` y dos valores numéricos.
-- 3 posts, 3 categorías y 1 página de blog.
+- 1 post local de prueba (`Hello world!`), 1 categoría local (`Uncategorized`) y 1 página de blog.
 - Formularios con casos válidos, inválidos, honeypot y tiempo.
 
 ## Integración continua

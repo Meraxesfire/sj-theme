@@ -7,6 +7,8 @@ test('la plantilla Servicios abre en el bloque azul y tiene un rail sin índices
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveAccessibleName('Ocho maneras de conectar.');
   await expect(page.locator('.sj-servicios__cards-title-accent')).toHaveText('maneras de conectar.');
+  await expect(page.locator('#diseno-web .sj-servicio-card__title')).toHaveText('Desarrollo web/app');
+  await expect(page.locator('[data-servicios-map-link][href="#diseno-web"]')).toHaveText('Desarrollo web/app');
   const accentColor = await page.locator('.sj-servicios__cards-title-accent').evaluate((element) => getComputedStyle(element).color);
   expect(accentColor).toBe('rgb(11, 15, 26)');
   await expect(page.locator('.sj-servicios__intro')).toHaveCount(0);

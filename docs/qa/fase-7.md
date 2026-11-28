@@ -28,6 +28,7 @@
 
 ## Contenido y medios
 
+- [x] Aviso legal, privacidad y cookies publicadas el 27/11/2026 con la plantilla «Páginas legales» asignada, títulos corregidos y contenido real. Verificado en producción por REST (ids 28, 36 y 40; las tres con `page-legal.php`) y en HTML (`sj-legal__item`: 4, 11 y 8; un `<details open>` por página). Enlaces comprobados en home, contacto y presupuesto.
 - [ ] Sin imágenes rotas.
 - [ ] Sin enlaces `http://`.
 - [ ] Sin enlaces a fichas de cliente antiguas.
@@ -96,7 +97,7 @@
 - [ ] Blog, categorías y búsqueda.
 - [ ] Contacto.
 - [ ] Presupuesto.
-- [ ] Legales.
+- [x] Legales: tres URLs con acordeón, títulos y enlaces verificados el 27/11/2026.
 - [ ] 404.
 - [ ] Menú y footer.
 - [ ] CTA de presupuesto.
@@ -141,6 +142,7 @@
 
 ## Evidencias
 
+- Verificación REST y HTML de las tres legales (27/11/2026): ids 28, 36 y 40, `page-legal.php`, títulos corregidos y 4/11/8 acordeones con uno abierto por página.
 - Capturas de producción.
 - JSON de Lighthouse.
 - Salida de axe.

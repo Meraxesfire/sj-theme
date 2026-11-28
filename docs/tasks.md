@@ -2,7 +2,9 @@
 
 Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_progress` a la vez.
 
-**Estado global 25/11/2026:** fases 0–3 cerradas en local; home, Nosotros y Servicios aprobados. Última suite: 208 pruebas, 159 superadas y 49 omitidas; linters, PHP y `git diff --check` en verde. Quedan F2-04 y F3-05 para producción y las fases 4–7 pendientes. Sin commit ni despliegue.
+**Estado global 25/11/2026:** fases 0–3 cerradas en local; home, Nosotros y Servicios aprobados. La Fase 5 se ha adelantado y sus dos landing pages con formularios funcionan en local; la Fase 4 tiene una maqueta local en el tema con datos ficticios marcados como maqueta. Última suite: 248 pruebas, 199 superadas y 49 omitidas tras las letras que caen, el formulario limpio y la maqueta local de proyectos; `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Quedan F2-04, F3-05, F5-02 y F5-09/F5-10 para producción, además de la Fase 4 definitiva y las fases 6–7. Hay un commit previo (`c73243d`); el trabajo actual sigue sin commitear ni desplegar.
+
+**Estado global 27/11/2026:** las tres páginas legales están publicadas con la plantilla «Páginas legales» y F7-13 cerrada; el blog nuevo desde 0 tiene listado, entrada, categoría y búsqueda implementados en local con axe limpio. Última suite: 308 pruebas, 240 superadas, 58 omitidas y 10 fallos conocidos (6 de formularios y 4 de la maqueta de proyectos); `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04, F3-05, F5-02, F5-09/F5-10, la Fase 4 definitiva, F6-07/F6-08/F6-09 y F7-14 (SMTP). El trabajo sigue sin commitear ni desplegar por el usuario.
 
 ## Fase Previa — Decisiones, inventario y documentación
 
@@ -81,6 +83,7 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F1-40** Presupuesto retirado del menú local y del respaldo; CTA conservado y navegación verificada. El formulario/modal y los menús de otros entornos se gestionan en Fase 5 y despliegue.
 - [x] **F1-41** Cabecera compacta uniforme desde el inicio; sustituida por F1-57, que compacta al terminar la intro de dos viewports.
 - [x] **F1-57** Cabecera compacta al terminar la intro de dos viewports en portada: hamburguesa + CTA azul flotante con el texto «Pide presupuesto», sombra, compensación de posición para evitar el salto al aparecer la hamburguesa, barra transparente con contraste por zonas y estado compartido con el compacto por ancho. Sin centinela: `IntersectionObserver` observa `[data-intro]`. Verificada en `header-compact.spec.js`, `smoke.spec.js` y E2E completo: 146 superadas y 46 omitidas el 24/11/2026. Numerada F1-57 porque F1-43 ya estaba asignada a la sección de confianza.
+- [x] **F1-58** Cabecera móvil en una sola fila a 305, 320, 360, 390 y 393 px: reducido el gap compacto a `clamp(4px, 1.6vw, 32px)` y el CTA a `padding-inline: clamp(6px, 2.2vw, 14px)` con `font-size: clamp(9px, 2.6vw, 10px)` y `letter-spacing: 0,06em`, sin cambiar el logo. Verificado con `header-compact.spec.js`, `home-responsive.spec.js`, `lint:css` y `lint:js`; la suite global queda con 6 fallos de formularios que el usuario decidió mantener tal cual.
 - [x] **F1-43** Sección de confianza en fondo hueso, texto tinta y acento azul; pruebas responsive y axe superadas.
 - [x] **F1-44** Animación de «Ver más» probada con hover, foco y movimiento reducido; enlace accesible fuera de la lista y colocado junto al texto.
 - [x] **F1-45** Frase del título de confianza resaltada; pruebas de color, nombre accesible y responsive superadas.
@@ -146,9 +149,11 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [x] **F3-11** Ajustes finales de Servicios el 24/11/2026: hueco azul recortado con `margin-bottom` negativo sin acercar las tarjetas (40–160 px en escritorio, 24 px a ≤980 px), hover/foco individual del mapa con relleno de izquierda a derecha en `--sj-color-blue` y texto `--sj-color-ink`, corregido en F3-12 a `--sj-color-blue-deep` con texto hueso, y «línea» en tinta dentro de la lede. El test de geometría espera `document.fonts.ready` para evitar mediciones antes de cargar la fuente. Verificación completa en verde con 204 pruebas, 156 superadas y 48 omitidas a 2 workers, linters, PHP y `git diff --check`.
 - [x] **F3-12** Corrección de hover del mapa el 24/11/2026: se retira el fondo cuadrado añadido a Pensar, Crear y Conectar; solo los enlaces del mapa vuelven a rellenarse de izquierda a derecha con `--sj-color-blue-deep` y su texto pasa a blanco hueso en hover, foco y activo. Las estaciones conservan el color de título, texto e índice y solo actualizan su marcador con `.is-active`. El test de geometría mide la posición sin transformar de las tarjetas para evitar variaciones por rotación y rejilla móvil. Verificación completa en verde con 206 pruebas, 158 superadas y 48 omitidas a 2 workers, linters, PHP y `git diff --check`.
 - [x] **F3-13** Umbral de cabecera en Servicios el 24/11/2026: al haberse eliminado el primer viewport, la cabecera ya no compacta al cumplir `innerHeight`. Tras corregir la interpretación, `data-header-collapse-target="#servicios-lista"` con `data-header-collapse-edge="top"` compacta cuando desaparece la franja tinta de 64 px del nav y el bloque azul llega al borde superior. Verificado en `header-compact.spec.js` junto a portada, Nosotros, genéricas, móvil y sin JS; suite completa con 208 pruebas, 159 superadas y 49 omitidas a 2 workers, linters, PHP y `git diff --check`.
+- [x] **F3-14** Renombrar «Diseño web» a «Desarrollo web/app» en `inc/servicios.php`, home y `/servicios/`, conservando el ancla `#diseno-web`; alineación de títulos, textos y CTAs verificada en `services.spec.js` y `page-servicios.spec.js`.
 
 ## Fase 4 — Proyectos
 
+- [x] **F4-00** Prototipo visual de `/proyectos/` creado en `prototype/proyectos.html`: lista con foco por scroll, imagen entre título activo y resto, modal horizontal con cuatro slides y cinco SVG ficticios marcados como maqueta. No es contenido real ni sustituye el CPT.
 - [ ] **F4-01** Registrar el CPT `proyecto` privado.
 - [ ] **F4-02** Crear `inc/proyectos/campos.php` con la lista única de campos.
 - [ ] **F4-03** Registrar meta con `register_post_meta` y sanitización.
@@ -162,35 +167,51 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 - [ ] **F4-11** Probar crear, editar y publicar proyectos.
 - [ ] **F4-12** Verificar teclado, ESC, foco, axe y responsive.
 - [ ] **F4-13** Actualizar `docs/proyectos.md` y `docs/qa/fase-4.md`.
+- [x] **F4-14** Maqueta local de `/proyectos/` en `page-proyectos.php` con lista con foco por scroll, fichas `<dialog>`, fallback sin JS y cinco SVG ficticios marcados como maqueta; no sustituye el CPT real.
+- [ ] **F4-15** `pending` — Maqueta local con cierre discreto y rail Inicio/Lista/Contacto; último nombre centrable y anclas/nodos verificados. Pendiente de revisión visual del usuario y QA completa de la Fase 4.
+- [ ] **F4-16** `pending` — Cierre compactado y botón naranja de contacto implementados en local; centrado, rail y fallback verificados. Pendiente de revisión del usuario y QA completa de Fase 4.
+- [ ] **F4-17** `pending` — Lista de maqueta con fondo hueso, textos oscuros, acentos azules e imagen activa atenuada; cabecera, accesibilidad e interacciones verificadas en local. Pendiente de revisión del usuario y QA completa de Fase 4.
+- [ ] **F4-18** `pending` — Modal de maqueta simplificado y navegación con rueda, flechas y teclado implementada; si el contenido excepcionalmente no cabe, la rueda desplaza primero el modal hasta su límite. Pendiente de revisión visual del usuario y QA completa de Fase 4.
+- [ ] **F4-19** `pending` — Modal sin borde, cierre azul sin círculo y transición suave entre diapositivas, respetando movimiento reducido. Pendiente de revisión visual del usuario y QA completa de Fase 4.
+- [ ] **F4-20** `pending` — Inicio de textos alineado y cabecera compactada al alcanzar el primer texto en Proyectos, Contacto y Presupuesto. Verificado en local; pendiente de revisión visual del usuario y QA de fases 4 y 5.
+- [ ] **F4-22** `pending` — Imagen activa ampliada hacia la izquierda sin mover su extremo derecho, probada en cinco anchos; pendiente de revisión visual del usuario y QA de fase.
+- [ ] **F4-23** `pending` — Modal compactado sin nota de demostración ni scroll vertical en tamaños probados; se conserva como alternativa cuando el contenido no cabe. Pendiente de revisión visual y QA de fase.
 
 ## Fase 5 — Contacto y presupuesto
 
-- [ ] **F5-01** Crear `page-contacto.php` y el formulario de contacto.
-- [ ] **F5-02** Crear el modal global de presupuesto.
-- [ ] **F5-03** Crear `page-presupuesto.php` con el mismo formulario.
-- [ ] **F5-04** Implementar validación, nonce, honeypot y tiempo.
-- [ ] **F5-05** Implementar límite de frecuencia.
-- [ ] **F5-06** Implementar envío con `wp_mail` y `Reply-To`.
-- [ ] **F5-07** Implementar estados de éxito/error con `aria-live`.
-- [ ] **F5-08** Implementar fallback sin JS.
-- [ ] **F5-09** Configurar y probar SMTP.
-- [ ] **F5-10** Verificar accesibilidad, responsive y correo real.
-- [ ] **F5-11** Actualizar `docs/qa/fase-5.md` y cerrar la fase.
+- [x] **F5-01** Crear `page-contacto.php`, `template-parts/forms/contacto.php` y el formulario de contacto con los campos acordados.
+- [ ] **F5-02** Crear el modal global de presupuesto; el CTA sigue enlazando con `/presupuesto/` como alternativa sin JS.
+- [x] **F5-03** Crear `page-presupuesto.php`, `template-parts/forms/presupuesto.php` y el formulario de presupuesto con el selector de servicios de `sj_get_services()`.
+- [x] **F5-04** Implementar validación servidor, nonce, honeypot y trampa de tiempo.
+- [x] **F5-05** Implementar límite de frecuencia por IP+email con transients de 10 minutos.
+- [x] **F5-06** Implementar envío con `wp_mail`, `Reply-To`, asunto `[Web]` y tres destinatarios por formulario.
+- [x] **F5-07** Implementar estados de éxito/error con `role="status"` y `aria-live="polite"`.
+- [x] **F5-08** Implementar fallback sin JS mediante POST a la misma página y redirección con `?sj=ok`.
+- [x] **F5-09** Configurar y probar SMTP local con MailHog y el mu-plugin `wp-content/mu-plugins/sj-mailhog.php`; SMTP de producción sigue pendiente.
+- [x] **F5-10** Verificar accesibilidad, responsive y correo real en local: axe, formularios AJAX y sin JS, honeypot, subjects, tres destinatarios y `Reply-To`. El correo real en producción queda pendiente.
+- [x] **F5-11** Actualizar `AGENTS.md`, `docs/plan.md`, `docs/specs.md`, `docs/tasks.md`, `docs/tests.md`, `docs/deploy.md`, `docs/guia-editor.md`, `docs/proyectos.md`, `docs/qa/fase-4.md`, `docs/qa/fase-5.md` y `GUIA-DEL-TEMA.md` con el estado local de la fase.
+- [x] **F5-14** Ajustar el rediseño según la referencia compartida: letras grandes que caen desde arriba, campos de línea sin cajones, placeholders en mayúsculas sin label visible, retirada de títulos y fases de presupuesto, y gap lateral reducido; verificado con 232 pruebas, 183 superadas y 49 omitidas.
+- [x] **F5-15** Quitar de contacto el listado lateral, la fase y la línea azul sobre el formulario; subir el panel con fondo transparente, líneas y placeholders blancos y texto escrito en blanco bold; verificado con 232 pruebas, 183 superadas y 49 omitidas.
+- [x] **F5-16** Igualar presupuesto al formato oscuro de contacto conservando su lista lateral, reservar los huecos de error para evitar desplazamientos en eje Y y compartir tipografía entre campos, selects y opciones; verificado con 238 pruebas, 189 superadas y 49 omitidas.
+- [x] **F5-13** Rediseñar contacto y presupuesto con letras que caen, dirección visual diferenciada, contraste y accesibilidad conservados.
+- [ ] **F5-12** Cerrar la fase tras implementar el modal global y verificar SMTP y correo real en producción.
 
 ## Fase 6 — Blog y categorías
 
 - [x] **F6-01** Listado y paginación en `index.php`; página `blog` creada y asignada como página de entradas en local el 19/11/2026. Trabajo adelantado; la Fase 6 sigue pendiente en el estado global.
-- [ ] **F6-02** Crear `single.php` con contenido, meta y relacionados.
-- [ ] **F6-03** Crear `category.php` con título y descripción.
-- [ ] **F6-04** Crear `search.php` con resultados y estado vacío.
-- [ ] **F6-05** Desactivar comentarios, etiquetas y autor.
-- [ ] **F6-06** Añadir CTA y enlaces internos.
-- [ ] **F6-07** Verificar 93 posts, categorías, búsqueda y SEO.
-- [ ] **F6-08** Verificar accesibilidad y Lighthouse.
-- [ ] **F6-09** Actualizar `docs/qa/fase-6.md` y cerrar la fase.
+- [x] **F6-02** `completed` — `single.php` con imagen, meta, contenido, categorías, relacionados con estado vacío, navegación entre entradas y CTA a presupuesto/contacto. Sin comentarios, autor ni etiquetas.
+- [x] **F6-03** `completed` — `category.php` con título, descripción de categoría, listado y paginación.
+- [x] **F6-04** `completed` — `search.php` con formulario accesible, resultados, extracto, paginación y estado vacío.
+- [x] **F6-05** `completed` — Sin comentarios visibles, sin etiquetas visibles, sin archivo de autor y redirecciones `/tag/*` y `/author/*` a `/blog/` implementadas.
+- [x] **F6-06** `completed` — CTA compartido en listado y categorías, CTA propio en la entrada y enlaces internos de categoría y navegación.
+- [ ] **F6-07** `pending` — Verificar en producción SEO de `/blog/`, categorías, búsqueda y entradas nuevas; alcance ajustado a blog desde 0, sin 93 posts migrados.
+- [ ] **F6-08** `pending` — axe local sin críticos ni serios en seis rutas del blog y sin overflow en 320/768/1024; queda Lighthouse móvil en producción.
+- [ ] **F6-09** `pending` — Cerrar `docs/qa/fase-6.md` cuando se verifique el SEO en producción y se apruebe la fase.
 
 ## Fase 7 — Migración, SEO, QA y lanzamiento
 
+- [x] **F7-13** `completed` — Plantilla común «Páginas legales» y documentación implementadas en local; integración con tres páginas simuladas superada sin crear páginas. La plantilla detecta automáticamente los H2 del editor y los convierte en acordeón nativo; los H1 del contenido se bajan a H2 para no duplicar el H1 del título. Publicadas en producción el 27/11/2026: `/aviso-legal/` (id 28), `/politica-de-privacidad/` (id 36) y `/politica-de-cookies/` (id 40), las tres con `page-legal.php`, títulos corregidos, contenido real y acordeón verificado en HTML. Quedan el QA responsive/axe/Lighthouse de esas URLs dentro de F7-11 y la prueba de SMTP en F7-14.
+- [ ] **F7-14** `pending` — SMTP real de SJ a la espera de la contraseña del buzón cdmon. Configuración por WP-admin; todavía no se ha realizado la prueba de envío sin SMTP en producción y se hará en el futuro comprobando entrega, `From`, SPF y DKIM. Queda registrado en `docs/deploy.md`, `docs/guia-editor.md` y esta lista.
 - [ ] **F7-01** Exportar la base de datos con phpMyAdmin y subir tema y `wp-content/uploads/` por FTP/FileZilla, sin plugins de migración.
 - [ ] **F7-02** Limpiar páginas, plugins, tema y contenido no migrado.
 - [ ] **F7-03** Verificar 93 posts, 15 categorías, autor y metadatos Yoast.

@@ -64,6 +64,7 @@ test('las tarjetas de servicios son azules, legibles y no tienen numeración', a
   await expect(first).toHaveAttribute('href', /\/servicios\/#marketing-digital$/);
   await expect(cards.last()).toHaveAttribute('href', /\/servicios\/#consultoria$/);
   await expect(first.locator('.sj-service__title')).toHaveText('Marketing digital');
+  await expect(page.locator('.sj-service__link[href$="#diseno-web"] .sj-service__title')).toHaveText('Desarrollo web/app');
   const colors = await first.evaluate((element) => ({
     background: getComputedStyle(element).backgroundColor,
     title: getComputedStyle(element.querySelector('.sj-service__title')).color,
@@ -185,22 +186,28 @@ test('las tarjetas mantienen la misma altura y alinean los títulos en cada fila
       const data = cards.map((card) => {
         const rect = card.getBoundingClientRect();
         const title = card.querySelector('.sj-service__title').getBoundingClientRect();
+        const text = card.querySelector('.sj-service__text').getBoundingClientRect();
         const cta = card.querySelector('.sj-service__cta').getBoundingClientRect();
         return {
           top: Math.round(rect.top),
           height: rect.height,
           titleTop: title.top,
+          textTop: text.top,
           ctaTop: cta.top,
         };
       });
       const heights = data.map((item) => item.height);
       const rows = new Map();
+      const textRows = new Map();
       const ctaRows = new Map();
 
       data.forEach((item) => {
         const tops = rows.get(item.top) || [];
         tops.push(item.titleTop);
         rows.set(item.top, tops);
+        const textTops = textRows.get(item.top) || [];
+        textTops.push(item.textTop);
+        textRows.set(item.top, textTops);
         const ctaTops = ctaRows.get(item.top) || [];
         ctaTops.push(item.ctaTop);
         ctaRows.set(item.top, ctaTops);
@@ -209,12 +216,14 @@ test('las tarjetas mantienen la misma altura y alinean los títulos en cada fila
       return {
         heightSpread: Math.max(...heights) - Math.min(...heights),
         rowSpread: Math.max(...Array.from(rows.values()).map((tops) => Math.max(...tops) - Math.min(...tops))),
+        textSpread: Math.max(...Array.from(textRows.values()).map((tops) => Math.max(...tops) - Math.min(...tops))),
         ctaSpread: Math.max(...Array.from(ctaRows.values()).map((tops) => Math.max(...tops) - Math.min(...tops))),
       };
     });
 
     expect(layout.heightSpread, `${width}px`).toBeLessThanOrEqual(1);
     expect(layout.rowSpread, `${width}px`).toBeLessThanOrEqual(1);
+    expect(layout.textSpread, `${width}px`).toBeLessThanOrEqual(1);
     expect(layout.ctaSpread, `${width}px`).toBeLessThanOrEqual(1);
   }
 });

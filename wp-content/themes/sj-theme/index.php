@@ -31,5 +31,8 @@ get_header();
         <p class="sj-lead"><?php esc_html_e('Todavía no hay entradas publicadas.', 'sj-theme'); ?></p>
     <?php endif; ?>
 </div>
+
+<?php get_template_part('template-parts/blog/cta'); ?>
+
 <?php
 get_footer();
