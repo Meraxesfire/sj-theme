@@ -308,9 +308,9 @@ test('Blog solo aparece como enlace en el footer', async ({ page }) => {
 });
 
 test('sin JavaScript los ocho servicios y su detalle siguen visibles', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://localhost:8080/servicios/');
+  await page.goto('/servicios/');
 
   await expect(page.locator('[data-servicio-card]')).toHaveCount(8);
   await expect(page.locator('[data-servicio-card]:visible')).toHaveCount(8);

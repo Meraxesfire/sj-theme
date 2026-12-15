@@ -19,12 +19,14 @@
 - [x] axe sin críticos ni serios con el modal cerrado y abierto.
 - [x] Avance 26/11: último nombre centrable con cierre compacto en los tamaños probados; rail Inicio/Lista/Contacto sincronizado con sus anclas y CTA naranja a contacto disponible sin JS. Pendiente de revisión visual del usuario.
 - [x] Lista hueso con nombres oscuros y acentos azules; cabecera adaptable, fallback sin JS y axe probados en local. Pendiente de revisión visual del usuario.
+- [x] Hero tipográfico «Pensar. Crear. Conectar.» con nota «Del criterio a la prueba. Cinco trabajos de maqueta.», etiqueta «Datos ficticios de maqueta» y tres palabras reveladas por `clip-path` que siguen al puntero con `--sj-pointer-x`; sin conector, nodos ni miniaturas. E2E y axe en verde en desktop y mobile, sin overflow y con estado quieto y completo al reducir movimiento. Revisión visual aprobada por el usuario el 30/11/2026.
+- [x] Relevo sticky y parallax: el hero queda fijado y la lista asciende sobre él; el manifiesto se desvanece y desplaza con `--sj-proyectos-exit` desde la posición de `#proyectos-lista`; con movimiento reducido el hero vuelve a `position: static`, sin transformación y con opacidad `1`. E2E, axe, rail y overflow a 320 en verde; suite completa en 320 pruebas, 262 superadas, 58 omitidas y 0 fallos tras F5-18. Revisión visual aprobada por el usuario el 30/11/2026.
 - [ ] Modal sin líneas ni radio, fondo translúcido y flechas alineadas con el título; rueda, botones y teclado probados en local. Modal compactado y sin nota al pie: sin scroll vertical en tamaños probados, con respaldo para contenido que excepcionalmente no cabe. Pendiente de revisión visual del usuario.
 - [ ] Modal sin borde y cierre azul sin círculo; transición horizontal suave y alternativa sin movimiento comprobadas en local. Pendiente de revisión visual del usuario.
 - [ ] Inicio de Proyectos alineado con Contacto y Presupuesto; cabecera compacta al llegar el texto a su borde inferior, probado en local. Pendiente de revisión visual.
 - [ ] Imagen activa ampliada hacia la izquierda y medida en cinco anchos; pendiente de revisión visual del usuario y contraste con cada imagen real.
 - [ ] CPT, campos, admin, datos reales y rejilla definitiva: siguen pendientes.
-- Capturas para revisión: `C:\Users\isaca\AppData\Local\Temp\opencode\proyectos-final-1440.png`, `proyectos-final-768.png`, `proyectos-final-390.png` y `proyectos-dialog-final-1440.png`.
+- Capturas para revisión: `C:\Users\isaca\AppData\Local\Temp\opencode\proyectos-manifiesto-1440.png`, `proyectos-manifiesto-390.png`, `proyectos-final-768.png` y `proyectos-dialog-final-1440.png`; relevo parallax en `proyectos-parallax-1440-0.png`, `proyectos-parallax-1440-495.png`, `proyectos-parallax-1440-720.png`, `proyectos-parallax-390-0.png`, `proyectos-parallax-390-253.png` y `proyectos-parallax-390-464.png`.
 
 ## CPT y campos
 

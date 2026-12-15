@@ -14,7 +14,7 @@
 | 6 | Blog y categorías | Plantillas neutras implementadas en local; contenido desde 0 pendiente | 0 |
 | 7 | Migración, SEO, QA y lanzamiento | Pendiente; legales publicadas en producción con plantilla, títulos y acordeón verificados; queda QA final y SMTP | 1–6 |
 
-**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado: `/contacto/` y `/presupuesto/` funcionan en local con tres destinatarios, MailHog y axe limpio. Última verificación: 248 pruebas E2E (199 superadas y 49 omitidas) tras las letras que caen, el formulario limpio y la corrección final de contacto —sin fases ni línea azul, con panel transparente y texto blanco bold—, el mismo formato en presupuesto con su lista lateral, los huecos de error reservados y «Desarrollo web/app» en home y Servicios, con `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, F5-02 (modal global), F5-09/F5-10 en producción, la Fase 4 definitiva y todo despliegue en cdmon. Hay un commit previo (`c73243d`) de fases 0–3; el trabajo de Fase 5 y del prototipo sigue sin commitear ni publicar.
+**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado: `/contacto/` y `/presupuesto/` funcionan en local con tres destinatarios, MailHog y axe limpio. Última verificación: 248 pruebas E2E (199 superadas y 49 omitidas) tras las letras que caen, el formulario limpio y la corrección final de contacto —sin fases ni línea azul, con panel transparente y texto blanco con peso `400`—, el mismo formato en presupuesto con su lista lateral, los huecos de error reservados y «Desarrollo web/app» en home y Servicios, con `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, F5-02 (modal global), F5-09/F5-10 en producción, la Fase 4 definitiva y todo despliegue en cdmon. Hay un commit previo (`c73243d`) de fases 0–3; el trabajo de Fase 5 y del prototipo sigue sin commitear ni publicar.
 
 ## Fase Previa — Decisiones, inventario y documentación
 
@@ -114,6 +114,8 @@ La maqueta simplifica el modal: título y flechas alineados, sin contador visibl
 
 La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las tres páginas la cabecera de escritorio compacta antes de que el primer texto alcance su borde inferior.
 
+**Avance 30/11/2026:** el hero de Proyectos se rehace como manifiesto tipográfico «Pensar. Crear. Conectar.» tras rechazar el usuario el conector y las miniaturas. Tres palabras se revelan con `clip-path` y siguen al puntero con `--sj-pointer-x`; sin JS y con movimiento reducido quedan completas y quietas. La lista asciende sobre el hero con un relevo sticky y parallax, y el manifiesto se desvanece según `--sj-proyectos-exit`; con movimiento reducido el hero queda estático y visible. E2E, axe, linters y suite completa en verde; revisión visual aprobada por el usuario el 30/11/2026. Los 6 fallos históricos de tipografía de formularios se cerraron el 01/12/2026 ajustando expectativas al CSS vigente.
+
 **Entregables:**
 
 - CPT `proyecto` privado.
@@ -143,11 +145,12 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 
 - Formulario de contacto en `/contacto/` con plantilla `page-contacto.php` y parte `template-parts/forms/contacto.php`.
 - Landing `/presupuesto/` con plantilla `page-presupuesto.php` y parte `template-parts/forms/presupuesto.php`.
-- Rediseño propio de ambas landings con letras que caen desde arriba, formulario limpio y alternativa estática con movimiento reducido; sin fases en ninguno y con contacto sin listado lateral ni línea azul sobre el formulario.
+- Rediseño propio de ambas landings con letras que caen desde arriba, formulario limpio y alternativa estática con movimiento reducido; la frase de conexión se resalta con fondo azul y subrayado animado de izquierda a derecha, visible sin movimiento; sin fases en ninguno y con contacto sin listado lateral ni línea azul sobre el formulario.
 - Modal global de presupuesto pendiente; mientras tanto, el CTA de cabecera y los CTAs internos enlazan con `/presupuesto/`.
 - Validación servidor, nonce, honeypot, trampa de tiempo y límite de frecuencia por IP+email.
 - Envío de ambos formularios a `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`, configurables en `contact_emails` y `budget_emails`.
 - `Reply-To`, asunto `[Web]`, estados de éxito/error con `aria-live`.
+- Email de notificación HTML con identidad SJ (logo, campos, mensaje) + alternativa texto plano; mismo formato para contacto y presupuesto.
 - SMTP local documentado y probado con MailHog; SMTP de producción pendiente.
 
 **Criterio de cierre:**
@@ -164,9 +167,9 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 
 **Entregables:**
 
-- `home.php`/`index.php` con listado, paginación y extractos.
+- `index.php` con hero (`Actualidad` / `Lo que mueve tu sector digital.`), filtro de categorías nativas y listado en tarjetas horizontales a ancho completo.
 - `single.php` con contenido, meta, categorías, relacionados y CTA.
-- `category.php` con título y descripción.
+- `category.php` con mismo hero/filtro, categoría activa y descripción.
 - `search.php` con resultados y estado vacío.
 - Sin comentarios, etiquetas ni autor.
 - Enlace al blog desde el footer; la home no muestra posts.

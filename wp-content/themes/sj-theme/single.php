@@ -48,7 +48,7 @@ while (have_posts()) :
             <section class="sj-related" aria-labelledby="sj-related-title">
                 <h2 id="sj-related-title"><?php esc_html_e('Sigue leyendo', 'sj-theme'); ?></h2>
                 <?php if ($sj_related->have_posts()) : ?>
-                    <div class="sj-grid">
+                    <div class="sj-post-list sj-post-list--compact">
                         <?php
                         while ($sj_related->have_posts()) :
                             $sj_related->the_post();

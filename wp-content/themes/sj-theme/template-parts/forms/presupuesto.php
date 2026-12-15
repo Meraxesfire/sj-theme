@@ -10,7 +10,7 @@ $sj_privacy_link = sprintf(
     <div class="sj-form-hero__grid">
         <div>
             <p class="sj-eyebrow">Presupuesto</p>
-            <h1 id="presupuesto-title" class="sj-form-title" aria-label="<?php echo esc_attr(__('Pongamos la línea en marcha.', 'sj-theme')); ?>"><?php sj_form_render_title(__('Pongamos la línea en marcha.', 'sj-theme')); ?></h1>
+            <h1 id="presupuesto-title" class="sj-form-title" aria-label="<?php echo esc_attr(__('Pongamos la conexión en marcha.', 'sj-theme')); ?>"><?php sj_form_render_title(__('Pongamos la conexión en marcha.', 'sj-theme'), __('conexión', 'sj-theme')); ?></h1>
             <p class="sj-form-hero__lead">Cuanto mejor entendamos el punto de partida, más precisa será la propuesta. No hace falta que lo tengas todo decidido.</p>
         </div>
         <aside class="sj-form-hero__aside">

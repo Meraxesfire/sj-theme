@@ -125,7 +125,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Home
 
-**Estado de Fase 1, Fase 2, Fase 3 y Fase 5 local:** cierre local completado y revisado el 25/11/2026. La home, Nosotros, Servicios, Contacto y Presupuesto están implementadas; `lint:css`, `lint:js`, `test:unit`, `php -l`, axe y el E2E completo pasan en local. La última suite tiene 248 pruebas, 199 superadas y 49 omitidas a 2 workers, incluidas las letras que caen, el formulario limpio, la tipografía compartida de campos y selects y la estabilidad de los campos al validar. Lighthouse local marca SEO como aviso por `noindex` y rendimiento por debajo del objetivo también en la home de referencia. Quedan pendientes F2-04 y F3-05 —SEO on-page con Yoast y Lighthouse móvil en producción—, F5-02 (modal global), F5-09/F5-10 en producción y la Fase 4 definitiva.
+**Estado de Fase 1, Fase 2, Fase 3, Fase 4 maqueta y Fase 5 local:** cierre local completado y revisado el 30/11/2026, con expectativas E2E reconciliadas el 01/12/2026. La home, Nosotros, Servicios, Contacto, Presupuesto y la maqueta de Proyectos están implementadas; `lint:css`, `lint:js`, `test:unit`, `php -l` y axe pasan en local. La suite completa tiene 320 pruebas, 262 superadas, 58 omitidas y 0 fallos a 2 workers, incluidas las letras que caen, el resaltado y subrayado animado de ambos heroes, el manifiesto tipográfico del hero de Proyectos, el relevo sticky con parallax entre hero y lista, el formulario limpio, la tipografía real de campos, selects y opciones y la estabilidad de los campos al validar. Lighthouse local marca SEO como aviso por `noindex` y rendimiento por debajo del objetivo también en la home de referencia. Quedan pendientes F2-04 y F3-05 —SEO on-page con Yoast y Lighthouse móvil en producción—, F5-02 (modal global), F5-09/F5-10 en producción y la Fase 4 definitiva.
 
 - Intro animada de apertura con cortina y logo; debajo, el vídeo de marca y un `h1` visible con el logo corporativo y «La línea que te conecta con tus clientes». La palabra «línea» lleva contorno azul cuando el navegador lo permite; «conecta con tus clientes» usa fondo azul y texto tinta. El claim general de marca sigue siendo «Traza la línea».
 - El vídeo se oscurece mediante CSS. El texto de la intro muestra una línea azul translúcida con punto y brillo detrás de las letras al pasar el cursor; sin animación con movimiento reducido.
@@ -168,6 +168,8 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Proyectos
 
+- El hero de la maqueta usa el `h1` «Pensar. Crear. Conectar.», la nota «Del criterio a la prueba. Cinco trabajos de maqueta.» y la etiqueta «Datos ficticios de maqueta». Tres palabras se revelan con `clip-path` y siguen al puntero con `--sj-pointer-x`, sin conector, nodos ni miniaturas; con movimiento reducido y sin JS quedan completas y quietas.
+- El hero queda fijado con `position: sticky` y la lista asciende sobre él; el manifiesto se desvanece y desplaza según `--sj-proyectos-exit`, calculado con la posición de `#proyectos-lista`. Con movimiento reducido el hero vuelve a `position: static`, sin transformación y con opacidad total.
 - En la maqueta, la sección de lista ocupa todo el ancho disponible con fondo hueso, nombres en tinta y gris oscuro, y acentos azul profundo. El nombre activo se oscurece y la imagen se muestra atenuada detrás del texto para mantener su legibilidad; el hero y el cierre conservan el fondo oscuro.
 - La imagen activa se prolonga hacia la izquierda para cruzar una mayor parte del nombre, conservando su extremo derecho y adaptándose al ancho de pantalla.
 - La maqueta local incorpora un rail lateral con Inicio (`#proyectos-inicio`), Lista (`#proyectos-lista`) y Contacto (`#proyectos-contacto`), en nodos 0 %, 50 % y 100 %. Al desplazarse o pulsar un enlace, el nodo y el texto activos corresponden al ancla alcanzada; si el final de la página impide alinear el ancla con el margen superior, Contacto alcanza su nodo al llegar al máximo scroll. El rail se oculta a 760 px o menos.
@@ -183,10 +185,11 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Blog
 
-- Listado neutro: imagen, categoría, fecha, título, extracto y enlace.
+- Listado: hero con eyebrow `Actualidad` y H1 `Lo que mueve tu sector digital.` (animación de título como en formularios, desactivada con `prefers-reduced-motion`), filtro de categorías nativas y listado en tarjetas horizontales a ancho completo (imagen, categoría, fecha, título, extracto y CTA «Leer entrada»).
+- Filtro de categorías generado automáticamente (`Entradas → Categorías`), no etiquetas: «Todas» enlaza a `/blog/`; solo aparecen categorías con al menos 1 entrada publicada; al crear/asignar una categoría nueva publicada aparece sola.
 - Paginación accesible.
-- Single: título, meta, imagen, contenido, categorías, relacionados y CTA.
-- Categorías: archivo con título y descripción.
+- Single: título, meta, imagen, contenido, categorías, relacionados (tarjetas compactas) y CTA.
+- Categorías: mismo hero/filtro con categoría activa marcada y descripción/nombre de categoría.
 - Búsqueda: resultados con extracto y enlace.
 - Sin comentarios, etiquetas ni autor.
 - La plantilla editorial definitiva se decide cuando haya contenido propio publicado.
@@ -197,6 +200,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - Datos enviados a `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`.
 - Funciona sin JS mediante POST a la misma página; con JS valida en cliente y envía por `fetch`.
 - Mensajes de éxito y error con `aria-live`.
+- Email de notificación al propietario en HTML con identidad SJ (logo, campos en tarjeta, mensaje destacado) + alternativa texto plano; mismo formato que presupuesto.
 
 ### Presupuesto
 
@@ -204,6 +208,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - Datos enviados a `sergio.naranjo@sjproline.com`, `julio.cacela@sjproline.com` e `info@sjproline.com`.
 - El modal global pendiente se abrirá desde el CTA de cabecera y desde los CTAs de la web; hasta entonces todos enlazan con `/presupuesto/`.
 - No se guardan datos en la base de datos.
+- Email de notificación al propietario en HTML con identidad SJ (logo, campos en tarjeta, mensaje destacado) + alternativa texto plano; mismo formato que contacto.
 
 ### Legales
 
@@ -246,11 +251,12 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Dirección visual
 
-- Cada landing tiene un solo `h1` con `aria-label` y una capa visual dividida en letras `.sj-form-title__char`; la animación `sj-letter-drop` las hace caer desde arriba con retrasos y derivas laterales deterministas.
+- Cada landing tiene un solo `h1` con `aria-label` y una capa visual dividida en letras `.sj-form-title__char`; la animación `sj-letter-drop` las hace caer desde arriba con retrasos y derivas laterales deterministas. Contacto dice «Hablemos de tu próxima línea de conexión.» y resalta «línea de conexión»; presupuesto dice «Pongamos la conexión en marcha.» y resalta «conexión».
+- En ambos títulos la frase resaltada usa fondo `--sj-color-blue`, texto `--sj-color-ink` y un subrayado de 2 px que se dibuja de izquierda a derecha con `sj-form-title-underline`; con `prefers-reduced-motion` el subrayado queda visible desde el inicio y la animación se desactiva.
 - Contacto y presupuesto comparten escenario tinta y panel transparente; en ambos los campos son transparentes con borde inferior fino, sin título dentro del panel ni labels visibles, y el `placeholder` en mayúsculas indica cada campo.
-- En ambos no hay fase ni línea azul sobre el formulario: las líneas y placeholders son blancos y el texto escrito aparece en blanco bold. Contacto no tiene listado lateral.
+- En ambos no hay fase ni línea azul sobre el formulario: las líneas y placeholders son blancos y el texto escrito aparece en blanco con peso `400`. Contacto no tiene listado lateral.
 - El subtítulo lateral y su lista de presupuesto quedan separados por 8 px.
-- Los selects y sus opciones usan la misma familia, tamaño, peso e interlineado que los campos de texto; el desplegable conserva fondo blanco y texto tinta.
+- El input y el select comparten familia, tamaño, peso e interlineado; las opciones mantienen familia y peso y usan `15px` para que el desplegable se lea; conservan fondo blanco y texto tinta.
 - Los mensajes de error reservan su hueco con `.sj-form__error` de altura fija de 40 px para que enfocar, escribir o validar no desplace los campos.
 - Ningún formulario declara `[data-sj-phase]`, `[data-sj-step]`, fases, pasos ni contadores.
 - Las animaciones usan `transform`, nunca `opacity`, para no degradar el contraste durante la transición; con `prefers-reduced-motion: reduce` todo queda estático.

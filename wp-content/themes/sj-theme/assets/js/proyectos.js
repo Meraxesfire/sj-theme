@@ -10,6 +10,52 @@
   let activeDialog = null;
   let activeTrigger = null;
   let ticking = false;
+  const manifesto = document.querySelector('[data-proyectos-manifesto]');
+  const stage = document.querySelector('.sj-proyectos__stage');
+  const listSection = document.querySelector('#proyectos-lista');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pointerTicking = false;
+
+  function setPointer(event) {
+    if (!manifesto || reducedMotion.matches) return;
+    const rect = manifesto.getBoundingClientRect();
+    const fraction = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    manifesto.style.setProperty('--sj-pointer-x', Math.max(-1, Math.min(1, fraction)).toFixed(3));
+  }
+
+  if (manifesto && !reducedMotion.matches) {
+    manifesto.addEventListener('pointermove', (event) => {
+      if (pointerTicking) return;
+      pointerTicking = true;
+      window.requestAnimationFrame(() => {
+        setPointer(event);
+        pointerTicking = false;
+      });
+    }, { passive: true });
+    manifesto.addEventListener('pointerleave', () => {
+      manifesto.style.setProperty('--sj-pointer-x', '0');
+    });
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) manifesto.style.setProperty('--sj-pointer-x', '0');
+        updateParallax();
+      });
+    }
+  }
+
+  function updateParallax() {
+    if (!stage || !listSection) return;
+    if (reducedMotion.matches) {
+      stage.style.setProperty('--sj-proyectos-exit', '0');
+      return;
+    }
+    const top = listSection.getBoundingClientRect().top;
+    const start = window.innerHeight * 0.5;
+    const end = 96;
+    const travel = Math.max(1, start - end);
+    const visibility = Math.max(0, Math.min(1, (top - end) / travel));
+    stage.style.setProperty('--sj-proyectos-exit', (1 - visibility).toFixed(3));
+  }
 
   function setActive(item) {
     if (!item || item === activeItem) return;
@@ -45,8 +91,11 @@
       const node = railNodes.find((item) => item.getAttribute('data-rail-node') === href);
       if (!section || !node) return null;
 
-      const margin = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-      const top = window.scrollY + section.getBoundingClientRect().top - margin;
+      const styles = getComputedStyle(section);
+      const margin = Number.parseFloat(styles.scrollMarginTop) || 0;
+      const top = styles.position === 'sticky'
+        ? 0
+        : window.scrollY + section.getBoundingClientRect().top - margin;
       const fraction = Number.parseFloat(getComputedStyle(node).getPropertyValue('--sj-rail-node')) / 100;
       return { href, top: Math.max(0, Math.min(top, maxScroll)), fraction };
     }).filter(Boolean);
@@ -240,6 +289,7 @@
     window.requestAnimationFrame(() => {
       updateByScroll();
       updateRail();
+      updateParallax();
       ticking = false;
     });
   }, { passive: true });
@@ -247,8 +297,14 @@
     if (activeDialog) updateDialog(activeDialog);
     updateByScroll();
     updateRail();
+    updateParallax();
   });
 
   updateByScroll();
   updateRail();
+  updateParallax();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateParallax);
+  }
+  window.addEventListener('load', updateParallax);
 })();

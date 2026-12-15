@@ -127,6 +127,7 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 
 ### Proyectos (maqueta local)
 
+- El hero es un manifiesto tipográfico con el `h1` «Pensar. Crear. Conectar.», la nota «Del criterio a la prueba. Cinco trabajos de maqueta.» y la etiqueta «Datos ficticios de maqueta». Tres palabras se revelan con `clip-path` y siguen al puntero mediante `--sj-pointer-x`; sin conector, nodos ni miniaturas. El hero queda fijado y la lista asciende sobre él; el manifiesto se desvanece y desplaza con `--sj-proyectos-exit`, calculado desde la posición de `#proyectos-lista`. Con movimiento reducido quedan completas, quietas, sin recorte y con el hero estático.
 - La lista contrasta con el hero y el cierre oscuros: fondo hueso, nombres gris oscuro que pasan a tinta al activarse, numeración y etiqueta en azul profundo. La imagen activa queda al 25 % de opacidad detrás del texto para mantenerlo legible.
 
 ### Formularios
@@ -136,10 +137,11 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 - Sin título dentro del panel: la sección y el `form` se nombran con `aria-label`.
 - Error en coral con texto claro; éxito en azul.
 - Foco visible y mensajes con `aria-live`.
-- Contacto: escenario tinta sin listado lateral, fase ni línea azul sobre el formulario; el `h1` se forma letra a letra con `sj-letter-drop`, el panel es transparente, las líneas y placeholders son blancos y el texto escrito va en blanco bold.
-- Presupuesto: mismo escenario tinta, panel transparente, título de letras que caen y texto blanco bold que contacto; conserva su subtítulo lateral con la lista a 8 px.
+- Contacto: escenario tinta sin listado lateral, fase ni línea azul sobre el formulario; el `h1` se forma letra a letra con `sj-letter-drop` y resalta «línea de conexión» con fondo azul, texto tinta y subrayado de 2 px que se dibuja de izquierda a derecha; el panel es transparente, las líneas y placeholders son blancos y el texto escrito va en blanco con peso `400`.
+- Presupuesto: mismo escenario tinta, panel transparente, título de letras que caen y texto blanco con peso `400` que contacto; resalta «conexión» con el mismo fondo azul, texto tinta y subrayado animado; conserva su subtítulo lateral con la lista a 8 px.
+- El subrayado de ambos heroes queda dibujado al cargar con `prefers-reduced-motion`, sin animación.
 - Ninguno de los dos usa fases, pasos ni contadores.
-- Los selects y sus opciones comparten familia, tamaño, peso e interlineado de los campos de texto; el desplegable mantiene fondo blanco y texto tinta para leerse.
+- El input y el select comparten familia, tamaño, peso e interlineado; las opciones conservan familia y peso y usan `15px` para leerse, con fondo blanco y texto tinta.
 - Los mensajes de error reservan su hueco desde el inicio con `.sj-form__error` de altura fija de 40 px, sin desplazar los campos al validar.
 - Las letras caen con retrasos y desplazamientos laterales discretos, solo con `transform` y sin `opacity`, para mantener el contraste AA; el movimiento reducido desactiva títulos y mensajes.
 
@@ -171,12 +173,13 @@ Fuente principal: `brand/manual-de-marca-sjproline.html` y `brand/SJProline-Manu
 
 - Transiciones de 160–240 ms; entradas de 400 ms.
 - Easing: `cubic-bezier(.2,.7,.2,1)`.
-- Sin parallax de fondos y sin carruseles automáticos.
+- Sin parallax de fondos y sin carruseles automáticos. La lista de Proyectos asciende sobre el hero fijado y lo desvanece; es un relevo de contenido, no un fondo animado.
 - La intro de la home es una excepción controlada: cortina y logo partido
   accionados por scroll, con salida por scroll y fallback estático.
 - Debajo de la cortina va el vídeo de marca, silenciado, en bucle, con
   `playsinline`, `preload="none"` y póster estático como respaldo. Arranca en
   el primer scroll, cuando empieza la apertura.
+- En Proyectos, el hero queda fijado con `position: sticky`, la lista asciende sobre él y el manifiesto se desvanece y desplaza con `--sj-proyectos-exit`; el progreso depende de la posición de `#proyectos-lista` y con movimiento reducido el hero vuelve a `position: static`, sin transformación y con opacidad `1`.
 - En Nosotros, el hero dibuja su línea de fondo en 2,6 s desde arriba sin caja visible ni respuesta al hover del acento. El lead desvanece el resto de palabras, apila las tres keywords centradas en Y, mantiene una pausa y revela el monograma al final; el párrafo de criterio de la misión se lee antes del botón desde el inicio con un gap de 24–40 px, la pista de hover se desvanece al interactuar y el filtro SVG late en bucle durante 2,8 s sobre la frase inicial; «realidades» aparece 1 s después al hover, foco o clic y el párrafo superior gana énfasis. La línea de cifras se dibuja en cuanto el bloque entra en viewport, la lede de servicios destaca sobre tarjeta blanca con borde azul profundo y el CTA invierte sus colores y desplaza la flecha diagonal al interactuar. Los botones finales también invierten su contraste al hover o foco.
 - `prefers-reduced-motion`: desactivar transformaciones, animaciones no esenciales,
   el morph y el vídeo de portada; se muestra el póster y los textos completos.

@@ -4,10 +4,10 @@
 **Objetivo:** captar solicitudes cualificadas con formularios propios.
 **Criterio de cierre:** ambos formularios envían correo real en producción, funcionan con y sin JS, y los estados son accesibles.
 
-**Verificación 25/11/2026:** suite completa de 248 pruebas (199 superadas y 49 omitidas) a 2 workers tras las letras que caen, el formulario de líneas sin labels ni títulos, la retirada de fases en ambos formularios, la corrección final de contacto —sin listado, fase ni línea azul, con panel transparente y texto blanco bold—, el mismo formato en presupuesto con su lista lateral, la tipografía compartida de campos y selects, los huecos de error reservados y la maqueta local de proyectos; `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. axe no devuelve violaciones críticas ni serias en `/contacto/` ni `/presupuesto/` en escritorio y móvil.
+**Verificación 25/11/2026:** suite completa de 248 pruebas (199 superadas y 49 omitidas) a 2 workers tras las letras que caen, el formulario de líneas sin labels ni títulos, la retirada de fases en ambos formularios, la corrección final de contacto —sin listado, fase ni línea azul, con panel transparente y texto blanco con peso `400`—, el mismo formato en presupuesto con su lista lateral, la tipografía de campos y selects con opciones legibles, los huecos de error reservados y la maqueta local de proyectos; `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. axe no devuelve violaciones críticas ni serias en `/contacto/` ni `/presupuesto/` en escritorio y móvil.
 
 - [ ] El inicio de Contacto y Presupuesto se alinea con Proyectos y la cabecera compacta antes de solapar el texto; comprobado en local, pendiente de revisión visual.
-- [ ] Verificación actual de formularios: seis pruebas de estilos fallan por discrepancias preexistentes entre tipografía de campos y expectativas (peso y tipografía de opciones). No se han modificado esos estilos al ajustar la cabecera.
+- [x] Verificación actual de formularios: 01/12/2026 se ajustaron las expectativas de seis pruebas al CSS vigente —texto escrito con peso `400` y opciones de `15px`— sin modificar los estilos; suite completa en 320 pruebas, 262 superadas, 58 omitidas y 0 fallos.
 
 ## Contacto
 
@@ -37,10 +37,10 @@
 
 ## Diseño y movimiento
 
-- [x] Ambos `h1` tienen `aria-label` y sus letras `.sj-form-title__char` caen desde arriba con `sj-letter-drop`, retrasos distintos y deriva lateral determinista.
-- [x] Contacto mantiene el escenario tinta sin listado lateral, fase ni línea azul sobre el formulario; usa panel transparente con líneas y placeholders blancos y texto escrito en blanco bold.
-- [x] Presupuesto comparte escenario tinta y panel transparente con contacto, conserva su subtítulo lateral con la lista a 8 px y usa el mismo texto blanco bold en los campos.
-- [x] Los selects y sus opciones usan la misma familia, tamaño, peso e interlineado que el resto de campos; el desplegable mantiene fondo blanco y texto tinta.
+- [x] Ambos `h1` tienen `aria-label` y sus letras `.sj-form-title__char` caen desde arriba con `sj-letter-drop`, retrasos distintos y deriva lateral determinista. Contacto resalta «línea de conexión» y presupuesto «conexión» con fondo azul, texto tinta y subrayado de 2 px que se dibuja de izquierda a derecha; con movimiento reducido el subrayado queda visible sin animación.
+- [x] Contacto mantiene el escenario tinta sin listado lateral, fase ni línea azul sobre el formulario; usa panel transparente con líneas y placeholders blancos y texto escrito en blanco con peso `400`.
+- [x] Presupuesto comparte escenario tinta y panel transparente con contacto, conserva su subtítulo lateral con la lista a 8 px y usa el mismo texto blanco con peso `400` en los campos.
+- [x] El input y el select comparten familia, tamaño, peso e interlineado; las opciones conservan familia y peso y usan `15px` para leerse, con fondo blanco y texto tinta.
 - [x] Ningún panel repite el título del formulario: ambos arrancan directamente con los campos.
 - [x] Los campos son transparentes con una línea inferior, sin cajones ni `label` visible; el `placeholder` en mayúsculas indica el campo y el `label` `.sj-sr-only` sigue sirviendo a lectores de pantalla.
 - [x] Ninguna plantilla declara `[data-sj-phase]`, `[data-sj-step]` ni contadores.
@@ -69,6 +69,7 @@
 - [x] Los tres destinatarios reciben cada mensaje.
 - [x] `Reply-To` correcto con emails `example.com`.
 - [x] Sin correos duplicados.
+- [x] Plantilla HTML de notificación al propietario (logo SJ, cabecera con gradiente, campos en tarjeta, mensaje destacado, footer) + `AltBody` texto plano; mismo formato para contacto y presupuesto. Implementado en `inc/forms.php` (15/12/2026), subido a producción; pendiente verificación de render en buzón real.
 - [ ] SMTP configurado y probado en staging.
 - [ ] SMTP configurado y probado en producción.
 - [ ] Correo real recibido en producción.

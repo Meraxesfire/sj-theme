@@ -633,14 +633,25 @@ La página actual es una maqueta; el CPT y la rejilla descritos a continuación 
 
 ## 16. Blog, categorías y búsqueda
 
-- `index.php`: listado con imagen, categoría, fecha, título, extracto y enlace.
+- `index.php`: hero (`Actualidad` / `Lo que mueve tu sector digital.`) + filtro de categorías + listado en tarjetas horizontales a ancho completo (imagen, categoría, fecha, título, extracto y CTA «Leer entrada»).
 - Paginación accesible.
-- `single.php`: título, meta, imagen, contenido, categorías, relacionados y CTA.
-- `category.php`: título y descripción.
+- `single.php`: título, meta, imagen, contenido, categorías, relacionados y CTA (relacionadas en tarjetas compactas).
+- `category.php`: mismo hero y filtro, con la categoría activa marcada; debajo se muestra la descripción/nombre de la categoría.
 - `search.php`: resultados y estado vacío.
 - Sin comentarios, etiquetas ni autor.
 - URLs de posts conservadas.
 - Plantilla editorial neutra hasta decisión posterior.
+
+### Filtro de categorías
+
+- Se genera automáticamente en `/blog/` y en los archivos de categoría; no se configura en menús ni en la plantilla.
+- Filtra por **categorías nativas de WordPress** (`Entradas → Categorías`), no por etiquetas. Las etiquetas están desactivadas y no se deben usar.
+- «Todas» enlaza al listado completo (`/blog/`). Cada píldora enlaza al archivo de esa categoría (`/category/{slug}/`) y la activa queda marcada (`is-active` / `aria-current`).
+- Solo aparecen categorías con **al menos 1 entrada publicada** (`hide_empty` activo). Las categorías vacías no se muestran.
+- **Si se crea una categoría nueva y se asigna a una entrada publicada, aparece automáticamente** en el filtro (en `/blog/` y en categorías), ordenada alfabéticamente. No hay que tocar código ni menús.
+- Para quitarla del filtro, dejarla sin entradas publicadas (o reasignar/eliminar sus entradas). No se oculta a mano.
+- Para crear, renombrar o gestionar categorías: `Entradas → Categorías`, o desde la propia entrada en el bloque «Categoría».
+- El titular/eyebrow del blog (`index.php` / `category.php`) lo mantiene desarrollo. La bajada se muestra solo en `/blog/`.
 
 ### Publicación automática en `/blog/`
 

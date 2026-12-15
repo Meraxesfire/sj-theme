@@ -57,6 +57,23 @@
   white-space: nowrap;
 }
 
+.sj-form-title__highlight {
+  background-color: var(--sj-color-blue);
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  color: var(--sj-color-ink);
+  box-decoration-break: clone;
+  animation: sj-form-title-underline 0.9s var(--sj-ease) 0.9s forwards;
+}
+
+.sj-form-title__highlight::selection,
+.sj-form-title__highlight *::selection {
+  background: var(--sj-color-bone);
+  color: var(--sj-color-ink);
+}
+
 .sj-form-title__char {
   display: inline-block;
   animation: sj-letter-drop 0.85s var(--sj-ease) both;
@@ -69,6 +86,10 @@
   color: var(--sj-form-muted);
   font-size: clamp(17px, 2vw, 21px);
   animation: sj-form-fade 0.7s 0.3s var(--sj-ease) both;
+}
+
+.sj-form-hero__social {
+  margin-top: var(--sj-space-5);
 }
 
 .sj-form-hero__aside {
@@ -337,6 +358,12 @@
   }
 }
 
+@keyframes sj-form-title-underline {
+  to {
+    background-size: 100% 2px;
+  }
+}
+
 @keyframes sj-form-fade {
   from {
     transform: translateY(12px);
@@ -382,5 +409,9 @@
   .sj-form-page *::after {
     animation: none;
     transition-property: none;
+  }
+
+  .sj-form-title__highlight {
+    background-size: 100% 2px;
   }
 }

@@ -4,7 +4,7 @@
 
 TDD híbrido: primero se define el comportamiento esperado y luego se implementa lo mínimo. La pirámide se apoya en tests unitarios de PHP, integración con WordPress, E2E con Playwright, accesibilidad con axe y rendimiento con Lighthouse.
 
-**Última suite 27/11/2026:** 308 pruebas, 240 superadas, 58 omitidas y 10 fallos conocidos (6 de formularios y 4 de la maqueta de proyectos). `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde.
+**Última suite 01/12/2026:** 320 pruebas, 262 superadas, 58 omitidas y 0 fallos. `lint:css`, `lint:js`, `test:unit`, `php -l`, axe y `git diff --check` de los archivos de trabajo en verde.
 
 | Nivel | Herramienta | Qué cubre |
 |---|---|---|
@@ -30,7 +30,7 @@ npm run lighthouse:prod
 
 Los scripts se crearon en Fase 0. `test:unit` es todavía un no-op; las suites PHP se añadirán en las fases con lógica propia.
 
-Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 superadas, 44 omitidas) al cerrar Fase 3, 190 (146/44) tras el override de medios, 192 (147/45) tras el subrayado naranja, 192 (146/46) tras el CTA compacto con texto y el ajuste de las pruebas móviles, 198 (151/47), 202 (154/48), 204 (156/48), 206 (158/48) y 208 (159/49) el 24/11/2026 tras las correcciones finales de Servicios, 224 (175/49) el 25/11/2026 tras añadir los formularios de Contacto y Presupuesto y ampliar axe a ambas rutas, 230 (181/49) el 25/11/2026 tras el rediseño de ambos formularios y 232 (183/49) el 25/11/2026 tras las letras que caen y la retirada de fases en presupuesto; las cuatro primeras son del 23/11/2026.
+Las ejecuciones completas con `--workers=2` son acumulativas: 188 pruebas (144 superadas, 44 omitidas) al cerrar Fase 3, 190 (146/44) tras el override de medios, 192 (147/45) tras el subrayado naranja, 192 (146/46) tras el CTA compacto con texto y el ajuste de las pruebas móviles, 198 (151/47), 202 (154/48), 204 (156/48), 206 (158/48) y 208 (159/49) el 24/11/2026 tras las correcciones finales de Servicios, 224 (175/49) el 25/11/2026 tras añadir los formularios de Contacto y Presupuesto y ampliar axe a ambas rutas, 230 (181/49) el 25/11/2026 tras el rediseño de ambos formularios y 232 (183/49) el 25/11/2026 tras las letras que caen y la retirada de fases en presupuesto, 308 (240/58) y 310 (242/58) el 27/11/2026, y 312 (244/58) el 28/11/2026 tras el subrayado animado de los dos heroes, y 316 (252/58) el 30/11/2026 tras el hero animado de Proyectos y la corrección de los cuatro fallos antiguos de la maqueta, 318 (254/58) el 30/11/2026 tras rehacer el hero como manifiesto tipográfico y alinear Proyectos con Contacto y Presupuesto, y 320 (256/58) el 30/11/2026 tras añadir el relevo sticky con parallax entre hero y lista; las cuatro primeras son del 23/11/2026.
 
 ## Tests unitarios PHP
 
@@ -196,6 +196,8 @@ La prueba no sustituye la comprobación visual, responsive, sin JS, axe y Lighth
 ### Proyectos
 
 - `tests/e2e/page-proyectos.spec.js`: cinco fichas de maqueta, `aria-haspopup`/`aria-controls`, recorrido con teclado, ESC, retorno de foco, fallback sin JS, overflow de 320 a 1440 px y axe con el modal abierto.
+- Verifica el `h1` «Pensar. Crear. Conectar.», la nota «Del criterio a la prueba. Cinco trabajos de maqueta.» y la etiqueta «Datos ficticios de maqueta». Comprueba tres `.sj-proyectos__word` con `.sj-proyectos__word-reveal`, animación `sj-proyectos-word-in`, `clip-path` inicial sobre la tercera palabra y variación de `--sj-pointer-x` al mover el puntero. Confirma que no existen `.sj-proyectos__connector`, `.sj-proyectos__hero-thumb` ni `.sj-proyectos__hero-node`, y que con movimiento reducido las palabras quedan completas, sin animación, sin `clip-path` y sin transformación; también comprueba ausencia de overflow a 320 y 390 px.
+- Comprueba el relevo sticky: el hero queda en `position: sticky`, la lista sube más de 300 px con el scroll, `--sj-proyectos-exit` avanza hacia `1` y la opacidad del manifiesto baja; con movimiento reducido exige posición estática, sin transformación y opacidad `1`.
 - Comprueba la alineación del título y las flechas, el fondo translúcido, la ausencia de marcos y nota final y el contador solo accesible. Prueba que todos los modales y diapositivas caben sin scroll vertical en 320 × 568, 390 × 844, 768 × 768, 900 × 500 y 1440 × 900; conserva el scroll si el contenido excepcionalmente no cabe. En escritorio prueba la rueda en ventana baja, ambos sentidos, movimientos pequeños, reapertura y zoom con Ctrl; también conserva la navegación por botones y teclado.
 - Comprueba el modal sin borde, el cierre azul sin círculo y su área de 44 px, el comportamiento suave configurado, su desactivación con movimiento reducido y las pulsaciones rápidas. En escritorio también verifica una posición intermedia de la transición; en WebKit móvil comprueba el destino sin depender de posiciones intermedias.
 - Verifica fondo hueso a todo el ancho de la lista, acentos azules, nombre activo tinta e imagen atenuada, enlace sin JS, contraste de la cabecera sobre la lista y de vuelta al hero, y axe sobre la sección clara.
@@ -218,12 +220,14 @@ La prueba no sustituye la comprobación visual, responsive, sin JS, axe y Lighth
 - Honeypot verificado: un POST con `sj_website=bot` devuelve «No se pudo enviar el mensaje.» y no envía correo.
 - El estado de éxito/error se anuncia con `role="status"` y `aria-live="polite"`.
 - MailHog recibe los dos formularios con asunto `[Web]`, los tres destinatarios y `Reply-To` con el email del remitente.
+- Notificación al propietario: cuerpo HTML con identidad SJ (logo absoluto, campos en tarjeta, mensaje destacado) + `AltBody` texto plano; mismo formato para contacto y presupuesto (solo cambian campos/etiquetas). Verificación manual en buzón real pendiente (15/12/2026).
 - `tests/e2e/a11y.spec.js` amplía axe a `/contacto/` y `/presupuesto/` en escritorio y móvil, sin violaciones críticas ni serias.
-- Contacto y presupuesto comprueban el `aria-label` del `h1` y 25/24 `.sj-form-title__char` respectivamente, con animationName `sj-letter-drop` y retrasos calculados distintos.
-- Contacto no declara `[data-sj-phase]`, `.sj-form-hero__aside`, `.sj-form-panel__head` ni el seudoelemento de línea azul; usa panel transparente, padding inferior del hero de `24px`, bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `700` y placeholder en mayúsculas.
-- Presupuesto comparte escenario tinta y panel transparente con contacto: bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `700`, placeholders `SERVICIO *`, `EMPRESA` y `CUÉNTANOS EL PROYECTO *`, sin `h2` de formulario y sin declarar `[data-sj-phase]` ni `[data-sj-step]`.
+- Contacto y presupuesto comprueban el `aria-label` del `h1` y 35/27 `.sj-form-title__char` respectivamente, con animationName `sj-letter-drop` y retrasos calculados distintos.
+- Contacto resalta «línea de conexión» y presupuesto resalta «conexión» con un único `.sj-form-title__highlight` de fondo `rgb(55, 114, 255)` y texto `rgb(11, 15, 26)`; ambos comprueban animationName `sj-form-title-underline` y `backgroundSize` final `100% 2px`. Con movimiento reducido, el subrayado queda en `100% 2px` y la animación se detiene en ambos formularios.
+- Contacto no declara `[data-sj-phase]`, `.sj-form-hero__aside`, `.sj-form-panel__head` ni el seudoelemento de línea azul; usa panel transparente, padding inferior del hero de `24px`, bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `400` y placeholder en mayúsculas.
+- Presupuesto comparte escenario tinta y panel transparente con contacto: bordes `rgba(255, 255, 255, 0.68)`, texto y placeholder `rgb(255, 255, 255)`, texto escrito con peso `400`, placeholders `SERVICIO *`, `EMPRESA` y `CUÉNTANOS EL PROYECTO *`, sin `h2` de formulario y sin declarar `[data-sj-phase]` ni `[data-sj-step]`.
 - El listado lateral de presupuesto queda a `8px` del subtítulo; contacto no tiene listado lateral.
-- En `/presupuesto/`, el input, el select y sus opciones comparten `fontFamily`, `fontSize`, `fontWeight`, `lineHeight` y `letterSpacing`; el desplegable mantiene fondo blanco y texto tinta.
+- En `/presupuesto/`, el input y el select comparten `fontFamily`, `fontSize`, `fontWeight`, `lineHeight` y `letterSpacing`; las opciones conservan familia y peso y usan `15px` para legibilidad, con fondo blanco y texto tinta.
 - En ambos formularios, las posiciones documento de los campos no cambian al enfocar un campo vacío, escribir o mostrar el error; `.sj-form__error` se crea al inicializar y reserva `40px` de altura.
 - Con `prefers-reduced-motion: reduce`, la caída de letras y los mensajes quedan en `none`.
 
@@ -236,8 +240,11 @@ La prueba no sustituye la comprobación visual, responsive, sin JS, axe y Lighth
 ### Blog
 
 - `/blog/` lista entradas con paginación y CTA; prueba E2E en `tests/e2e/blog.spec.js`.
+- Listado en tarjetas horizontales full-width (`.sj-post-list`) en blog/categoría/búsqueda; home y relacionadas usan `.sj-post-list--compact`. Fallback «SJ» cuando no hay imagen.
+- Hero blog/categoría: eyebrow `Actualidad` + H1 `Lo que mueve tu sector digital.` con animación de letras (`sj_render_split_title`), desactivada con `prefers-reduced-motion`.
+- Filtro de categorías nativas auto-generado bajo el hero (enlaces a `/category/{slug}/`, «Todas» a `/blog/`, activa con `aria-current`); no etiquetas.
 - Una entrada conserva su URL y muestra un solo `h1`, meta, categoría, contenido, relacionados con estado vacío y CTA.
-- Una categoría muestra su título, descripción, entradas y paginación.
+- Una categoría muestra su título, descripción/filtro activo, entradas y paginación.
 - La búsqueda devuelve resultados, extracto y estado vacío accesible.
 - No hay comentarios, etiquetas ni autor.
 - Las seis rutas del blog se incluyen en `tests/e2e/a11y.spec.js`.

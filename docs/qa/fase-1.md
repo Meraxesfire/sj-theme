@@ -189,7 +189,7 @@
 - Solución sin tocar el logo: `.sj-header.is-condensed .sj-header__inner` usa `flex-wrap: nowrap` y `gap: clamp(4px, 1.6vw, 32px)`; `.sj-header__cta` usa `padding-inline: clamp(6px, 2.2vw, 14px)`, `font-size: clamp(9px, 2.6vw, 10px)`, `letter-spacing: 0,06em` y `white-space: nowrap`.
 - El primer ajuste con gap de 8 px y padding de 8 px dejaba 5 px de overflow a 305 px; bajar el gap a `1,6vw` y el padding a un mínimo de 6 px lo resuelve sin tocar el logo ni la tipografía de 9 px.
 - Medición final: a 305 y 320 px logo y acciones comparten centro en `y=32`, cabecera de 64 px; a 393 px el CTA mide 125 px. Sin overflow horizontal en ninguno de los cinco anchos; `home-responsive.spec.js` también pasa en 305 px.
-- `header-compact.spec.js` y `home-responsive.spec.js` pasan; `lint:css` y `lint:js` superados. La suite global del día queda con 6 fallos de tipografía de formularios que el usuario decidió mantener tal cual.
+- `header-compact.spec.js` y `home-responsive.spec.js` pasan; `lint:css` y `lint:js` superados. La suite global del día quedó con 6 fallos de tipografía de formularios; el usuario decidió cerrarlos el 01/12/2026 ajustando expectativas al CSS vigente.
 
 ### Limpieza de contenido y lint — 19/11/2026
 

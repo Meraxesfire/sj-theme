@@ -9,7 +9,7 @@ $sj_services = sj_get_services();
             <p class="sj-eyebrow"><?php esc_html_e('01 — Servicios', 'sj-theme'); ?></p>
             <h2 id="servicios-title"><?php esc_html_e('Ocho formas de ', 'sj-theme'); ?><span class="sj-services__title-text"><span class="sj-services__title-outline"><?php esc_html_e('conectar', 'sj-theme'); ?></span></span><?php esc_html_e(' con tus clientes.', 'sj-theme'); ?></h2>
             <p class="sj-lead">
-                <?php esc_html_e('Estrategia, diseño y consultoría en un mismo equipo. Lo que necesitas para que tu marca avance sin piezas sueltas.', 'sj-theme'); ?>
+                <b><?php esc_html_e('Estrategia, diseño y consultoría', 'sj-theme'); ?></b><?php esc_html_e(' en un mismo equipo. Lo que necesitas para que tu ', 'sj-theme'); ?><b><?php esc_html_e('marca', 'sj-theme'); ?></b><?php esc_html_e(' avance sin piezas sueltas.', 'sj-theme'); ?>
             </p>
         </header>
 

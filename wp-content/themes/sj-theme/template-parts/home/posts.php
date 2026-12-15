@@ -21,7 +21,7 @@ $sj_latest = new WP_Query([
         </header>
 
         <?php if ($sj_latest->have_posts()) : ?>
-            <div class="sj-grid sj-grid--3">
+            <div class="sj-post-list sj-post-list--compact">
                 <?php
                 while ($sj_latest->have_posts()) :
                     $sj_latest->the_post();

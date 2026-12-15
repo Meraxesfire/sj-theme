@@ -10,7 +10,7 @@ async function prepareForm(page) {
 test('presupuesto muestra el formulario completo', async ({ page }) => {
   await page.goto('/presupuesto/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Pongamos la línea en marcha.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Pongamos la conexión en marcha.');
   await expect(page.locator('.sj-form-panel h2')).toHaveCount(0);
   await expect(page.locator('.sj-form__field label:not(.sj-sr-only)')).toHaveCount(0);
   await expect(page.locator('#sj-presupuesto-nombre')).toHaveAttribute('placeholder', 'NOMBRE *');
@@ -32,8 +32,8 @@ test('presupuesto muestra el formulario completo', async ({ page }) => {
 test('presupuesto tiene letras que caen, lista lateral y campos sobre fondo oscuro', async ({ page }) => {
   await page.goto('/presupuesto/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('aria-label', 'Pongamos la línea en marcha.');
-  await expect(page.locator('#presupuesto-title .sj-form-title__char')).toHaveCount(24);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('aria-label', 'Pongamos la conexión en marcha.');
+  await expect(page.locator('#presupuesto-title .sj-form-title__char')).toHaveCount(27);
   await expect(page.locator('.sj-form-hero__aside li')).toHaveCount(3);
   await expect(page.locator('.sj-form-panel__head')).toHaveCount(0);
   await expect(page.locator('[data-sj-phase]')).toHaveCount(0);
@@ -59,12 +59,30 @@ test('presupuesto tiene letras que caen, lista lateral y campos sobre fondo oscu
   expect(styles.background).toBe('rgba(0, 0, 0, 0)');
   expect(styles.border).toBe('rgba(255, 255, 255, 0.68)');
   expect(styles.color).toBe('rgb(255, 255, 255)');
-  expect(styles.weight).toBe('700');
+  expect(styles.weight).toBe('400');
   expect(styles.placeholder).toBe('rgb(255, 255, 255)');
   expect(styles.placeholderTransform).toBe('uppercase');
 });
 
-test('presupuesto usa la misma tipografía en campos, selects y opciones', async ({ page }) => {
+test('presupuesto resalta «conexión» con fondo azul y subrayado animado', async ({ page }) => {
+  await page.goto('/presupuesto/');
+
+  const highlight = page.locator('#presupuesto-title .sj-form-title__highlight');
+  await expect(highlight).toHaveCount(1);
+  await expect(highlight).toHaveText('conexión');
+
+  const styles = await highlight.evaluate((node) => ({
+    background: getComputedStyle(node).backgroundColor,
+    color: getComputedStyle(node).color,
+    animation: getComputedStyle(node).animationName
+  }));
+  expect(styles.background).toBe('rgb(55, 114, 255)');
+  expect(styles.color).toBe('rgb(11, 15, 26)');
+  expect(styles.animation).toBe('sj-form-title-underline');
+  await expect.poll(() => highlight.evaluate((node) => getComputedStyle(node).backgroundSize)).toBe('100% 2px');
+});
+
+test('presupuesto usa la misma tipografía en campos y selects, con opciones legibles', async ({ page }) => {
   await page.goto('/presupuesto/');
 
   const typography = await page.locator('#sj-presupuesto-nombre, #sj-presupuesto-servicio, #sj-presupuesto-servicio option').evaluateAll((nodes) => nodes.map((node) => {
@@ -79,8 +97,11 @@ test('presupuesto usa la misma tipografía en campos, selects y opciones', async
   }));
 
   expect(typography[1]).toEqual(typography[0]);
-  expect(typography[2]).toEqual(typography[0]);
-  expect(typography[3]).toEqual(typography[0]);
+  for (const option of typography.slice(2)) {
+    expect(option.fontFamily).toBe(typography[0].fontFamily);
+    expect(option.fontWeight).toBe(typography[0].fontWeight);
+    expect(Number.parseFloat(option.fontSize)).toBeGreaterThan(Number.parseFloat(typography[0].fontSize));
+  }
 });
 
 test('presupuesto mantiene fija la posición de los campos al interactuar', async ({ page }) => {
@@ -104,6 +125,13 @@ test('presupuesto detiene la caída de letras con movimiento reducido', async ({
 
   const animation = await page.locator('#presupuesto-title .sj-form-title__char').first().evaluate((node) => getComputedStyle(node).animationName);
   expect(animation).toBe('none');
+
+  const underline = await page.locator('#presupuesto-title .sj-form-title__highlight').evaluate((node) => ({
+    animation: getComputedStyle(node).animationName,
+    size: getComputedStyle(node).backgroundSize
+  }));
+  expect(underline.animation).toBe('none');
+  expect(underline.size).toBe('100% 2px');
 });
 
 test('presupuesto valida los campos obligatorios con JS', async ({ page }) => {

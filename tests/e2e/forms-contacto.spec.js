@@ -10,7 +10,7 @@ async function prepareForm(page) {
 test('contacto muestra el formulario completo', async ({ page }) => {
   await page.goto('/contacto/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Hablemos de tu próxima línea.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Hablemos de tu próxima línea de conexión.');
   await expect(page.locator('.sj-form-panel h2')).toHaveCount(0);
   await expect(page.locator('.sj-form__field label:not(.sj-sr-only)')).toHaveCount(0);
   await expect(page.locator('#sj-contacto-nombre')).toHaveAttribute('placeholder', 'NOMBRE *');
@@ -33,8 +33,8 @@ test('contacto muestra el formulario completo', async ({ page }) => {
 test('contacto tiene letras que caen y campos sobre fondo oscuro', async ({ page }) => {
   await page.goto('/contacto/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('aria-label', 'Hablemos de tu próxima línea.');
-  await expect(page.locator('#contacto-title .sj-form-title__char')).toHaveCount(25);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('aria-label', 'Hablemos de tu próxima línea de conexión.');
+  await expect(page.locator('#contacto-title .sj-form-title__char')).toHaveCount(35);
 
   const animation = await page.locator('#contacto-title .sj-form-title__char').first().evaluate((node) => getComputedStyle(node).animationName);
   expect(animation).toBe('sj-letter-drop');
@@ -59,9 +59,27 @@ test('contacto tiene letras que caen y campos sobre fondo oscuro', async ({ page
   expect(styles.background).toBe('rgba(0, 0, 0, 0)');
   expect(styles.border).toBe('rgba(255, 255, 255, 0.68)');
   expect(styles.color).toBe('rgb(255, 255, 255)');
-  expect(styles.weight).toBe('700');
+  expect(styles.weight).toBe('400');
   expect(styles.placeholder).toBe('rgb(255, 255, 255)');
   expect(styles.placeholderTransform).toBe('uppercase');
+});
+
+test('contacto resalta «línea de conexión» con fondo azul', async ({ page }) => {
+  await page.goto('/contacto/');
+
+  const highlight = page.locator('#contacto-title .sj-form-title__highlight');
+  await expect(highlight).toHaveCount(1);
+  await expect(highlight).toHaveText('línea de conexión.');
+
+  const styles = await highlight.evaluate((node) => ({
+    background: getComputedStyle(node).backgroundColor,
+    color: getComputedStyle(node).color,
+    animation: getComputedStyle(node).animationName
+  }));
+  expect(styles.background).toBe('rgb(55, 114, 255)');
+  expect(styles.color).toBe('rgb(11, 15, 26)');
+  expect(styles.animation).toBe('sj-form-title-underline');
+  await expect.poll(() => highlight.evaluate((node) => getComputedStyle(node).backgroundSize)).toBe('100% 2px');
 });
 
 test('contacto mantiene fija la posición de los campos al interactuar', async ({ page }) => {
@@ -85,6 +103,13 @@ test('contacto detiene sus animaciones con movimiento reducido', async ({ page }
 
   const animation = await page.locator('#contacto-title .sj-form-title__char').first().evaluate((node) => getComputedStyle(node).animationName);
   expect(animation).toBe('none');
+
+  const underline = await page.locator('#contacto-title .sj-form-title__highlight').evaluate((node) => ({
+    animation: getComputedStyle(node).animationName,
+    size: getComputedStyle(node).backgroundSize
+  }));
+  expect(underline.animation).toBe('none');
+  expect(underline.size).toBe('100% 2px');
 });
 
 test('contacto valida los campos obligatorios con JS', async ({ page }) => {

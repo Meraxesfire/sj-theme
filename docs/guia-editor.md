@@ -136,6 +136,17 @@ Gutenberg se usa para las entradas del blog y los textos legales. Estas son las 
   página ni en la home.
 - El enlace del footer ya apunta a `/blog/`; avisa a desarrollo si desaparece.
 
+### Filtro de categorías del blog
+
+- El filtro que aparece bajo el titular se genera solo; no se configura en menús ni en la plantilla.
+- Filtra por **categorías nativas de WordPress** (`Entradas → Categorías`), no por etiquetas. Las etiquetas están desactivadas y no se deben usar.
+- «Todas» lleva al listado completo (`/blog/`). Cada píldora lleva al archivo de esa categoría (`/category/{slug}/`) y la categoría activa queda marcada.
+- **Solo aparecen categorías con al menos 1 entrada publicada** (`hide_empty`). Las categorías vacías no se muestran.
+- **Si añades una categoría nueva y la asignas a una entrada publicada, aparecerá automáticamente** en el filtro (en `/blog/` y en las páginas de categoría), ordenada alfabéticamente.
+- Para quitarla del filtro, deja esa categoría sin entradas publicadas (o reasigna/elimina sus entradas). No se oculta a mano.
+- Para renombrar o crear categorías: `Entradas → Categorías` o desde la propia entrada, en el bloque «Categoría».
+- El titular/eyebrow del blog (`index.php` / `category.php`) lo mantiene desarrollo.
+
 ### Entradas nuevas
 
 - El blog se crea desde 0; no se recuperan las entradas antiguas.

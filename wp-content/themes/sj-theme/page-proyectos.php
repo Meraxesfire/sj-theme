@@ -25,8 +25,10 @@ get_header();
 
 <div class="sj-proyectos__shell">
     <article <?php post_class('sj-page sj-proyectos'); ?> data-header-collapse="0.25" data-header-collapse-target=".sj-proyectos__hero .sj-eyebrow" data-header-collapse-edge="top" data-header-collapse-offset="header">
-        <?php get_template_part('template-parts/proyectos/hero'); ?>
-        <?php get_template_part('template-parts/proyectos/lista', null, ['projects' => $sj_projects]); ?>
+        <div class="sj-proyectos__stage">
+            <?php get_template_part('template-parts/proyectos/hero'); ?>
+            <?php get_template_part('template-parts/proyectos/lista', null, ['projects' => $sj_projects]); ?>
+        </div>
         <?php get_template_part('template-parts/proyectos/cta'); ?>
     </article>
 </div>

@@ -87,10 +87,10 @@ test('el umbral de las tres páginas sigue el texto al cambiar la altura del vie
 });
 
 test('las tres páginas mantienen navegación legible sin JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   for (const path of ['/contacto/', '/proyectos/', '/presupuesto/']) {
-    await page.goto(`http://localhost:8080${path}`);
+    await page.goto(path);
     await expect(page.locator('.sj-nav')).toBeVisible();
     await expect(page.locator('.sj-header__inner')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.78)');
     await expect(page.locator('h1')).toBeVisible();

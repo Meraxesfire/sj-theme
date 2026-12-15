@@ -60,6 +60,71 @@ function sj_posted_on(): void
     );
 }
 
+function sj_render_split_title(string $title, string $highlight = ''): void
+{
+    $words = preg_split('/\s+/u', trim($title)) ?: [];
+    $last_word = count($words) - 1;
+    $letter_index = 0;
+    $highlight_start = null;
+    $highlight_end = null;
+
+    if ($highlight !== '') {
+        $normalize = static function (string $value): string {
+            $lower = function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : $value;
+            return preg_replace('/[^\p{L}\p{N}]+/u', '', $lower) ?: '';
+        };
+
+        $needle = array_map($normalize, preg_split('/\s+/u', trim($highlight)) ?: []);
+        $haystack = array_map($normalize, $words);
+        $needle_length = count($needle);
+
+        for ($index = 0; $index <= count($haystack) - $needle_length; $index++) {
+            if (array_slice($haystack, $index, $needle_length) === $needle) {
+                $highlight_start = $index;
+                $highlight_end = $index + $needle_length - 1;
+                break;
+            }
+        }
+    }
+
+    echo '<span class="sj-split-title" aria-hidden="true">';
+
+    foreach ($words as $word_index => $word) {
+        if ($highlight_start !== null && $word_index === $highlight_start) {
+            echo '<span class="sj-split-title__highlight">';
+        }
+
+        echo '<span class="sj-split-title__word">';
+        $letters = preg_split('//u', $word, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        foreach ($letters as $letter) {
+            $delay = 20 + ((($letter_index * 37 + 11) % 17) * 34);
+            $drift = (($letter_index * 19 + 5) % 11) - 5;
+
+            printf(
+                '<span class="sj-split-title__char" style="--sj-char-delay:%dms;--sj-char-drift:%d">%s</span>',
+                $delay,
+                $drift,
+                esc_html($letter)
+            );
+
+            $letter_index++;
+        }
+
+        echo '</span>';
+
+        if ($highlight_end !== null && $word_index === $highlight_end) {
+            echo '</span>';
+        }
+
+        if ($word_index !== $last_word) {
+            echo ' ';
+        }
+    }
+
+    echo '</span>';
+}
+
 function sj_entry_meta(): void
 {
     $categories = get_the_category_list(', ');

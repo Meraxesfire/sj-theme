@@ -49,3 +49,28 @@
 .sj-footer__legal {
   margin: 0;
 }
+
+@media (width <= 640px) {
+  .sj-footer__inner {
+    gap: var(--sj-space-3);
+  }
+
+  .sj-footer__brand {
+    order: 1;
+  }
+
+  .sj-footer__social {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .sj-footer__inner > nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .sj-footer__legal {
+    order: 4;
+    width: 100%;
+  }
+}

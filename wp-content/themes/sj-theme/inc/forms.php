@@ -148,15 +148,40 @@ function sj_form_render_error(string $kind, string $key): void
     );
 }
 
-function sj_form_render_title(string $title): void
+function sj_form_render_title(string $title, string $highlight = ''): void
 {
     $words = preg_split('/\s+/u', trim($title)) ?: [];
     $lastWord = count($words) - 1;
     $letterIndex = 0;
+    $highlightStart = null;
+    $highlightEnd = null;
+
+    if ($highlight !== '') {
+        $normalize = static function (string $value): string {
+            $lower = function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : $value;
+            return preg_replace('/[^\p{L}\p{N}]+/u', '', $lower) ?: '';
+        };
+
+        $needle = array_map($normalize, preg_split('/\s+/u', trim($highlight)) ?: []);
+        $haystack = array_map($normalize, $words);
+        $needleLength = count($needle);
+
+        for ($index = 0; $index <= count($haystack) - $needleLength; $index++) {
+            if (array_slice($haystack, $index, $needleLength) === $needle) {
+                $highlightStart = $index;
+                $highlightEnd = $index + $needleLength - 1;
+                break;
+            }
+        }
+    }
 
     echo '<span class="sj-form-title__visual" aria-hidden="true">';
 
     foreach ($words as $wordIndex => $word) {
+        if ($highlightStart !== null && $wordIndex === $highlightStart) {
+            echo '<span class="sj-form-title__highlight">';
+        }
+
         echo '<span class="sj-form-title__word">';
         $letters = preg_split('//u', $word, -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
@@ -174,7 +199,15 @@ function sj_form_render_title(string $title): void
             $letterIndex++;
         }
 
-        echo '</span>' . ($wordIndex === $lastWord ? '' : ' ');
+        echo '</span>';
+
+        if ($highlightEnd !== null && $wordIndex === $highlightEnd) {
+            echo '</span>';
+        }
+
+        if ($wordIndex !== $lastWord) {
+            echo ' ';
+        }
     }
 
     echo '</span>';
@@ -359,6 +392,197 @@ function sj_form_rate_limit_ok(string $kind, array $values = []): bool
     return true;
 }
 
+function sj_form_email_logo_url(): string
+{
+    $logo = sj_media_url('logo_light');
+
+    if (!is_string($logo) || $logo === '') {
+        return SJ_THEME_URI . '/assets/img/logo-sjproline-light.png';
+    }
+
+    return $logo;
+}
+
+function sj_form_email_meta(string $kind): array
+{
+    if ($kind === 'presupuesto') {
+        return [
+            'eyebrow' => __('Nueva solicitud · Presupuesto', 'sj-theme'),
+            'title' => __('Ha llegado una nueva solicitud de presupuesto.', 'sj-theme'),
+            'intro' => __('Alguien ha rellenado el formulario de presupuesto de la web. Aquí tienes los detalles para preparar la propuesta.', 'sj-theme'),
+            'footer' => __('Este mensaje se ha generado automáticamente desde el formulario de presupuesto.', 'sj-theme'),
+        ];
+    }
+
+    return [
+        'eyebrow' => __('Nuevo mensaje · Contacto', 'sj-theme'),
+        'title' => __('Ha entrado una nueva línea de conexión.', 'sj-theme'),
+        'intro' => __('Alguien ha rellenado el formulario de contacto de la web. Aquí tienes los detalles.', 'sj-theme'),
+        'footer' => __('Este mensaje se ha generado automáticamente desde el formulario de contacto.', 'sj-theme'),
+    ];
+}
+
+function sj_form_email_text(string $kind, array $values): string
+{
+    $kinds = sj_form_kinds();
+    $labels = sj_form_labels($kind);
+    $lines = [
+        $kinds[$kind]['label'] ?? $kind,
+        sj_form_page_url($kind),
+        '',
+    ];
+
+    foreach ($labels as $key => $label) {
+        if ($key === 'privacidad' || ($values[$key] ?? '') === '') {
+            continue;
+        }
+
+        $value = (string) $values[$key];
+        if (in_array($key, ['servicio', 'presupuesto', 'plazo'], true)) {
+            $value = sj_form_option_label($key, $value);
+        }
+
+        $lines[] = $label . ': ' . $value;
+    }
+
+    $lines[] = '';
+    $lines[] = __('Privacidad: aceptada', 'sj-theme');
+
+    return implode("\n", $lines);
+}
+
+function sj_form_email_html(string $kind, array $values): string
+{
+    $meta = sj_form_email_meta($kind);
+    $labels = sj_form_labels($kind);
+    $logo_url = esc_url(sj_form_email_logo_url());
+    $site_url = esc_url(home_url('/'));
+    $site_host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+    $site_host = is_string($site_host) && $site_host !== '' ? $site_host : 'sjproline.com';
+    $preheader = esc_html($meta['intro']);
+    $eyebrow = esc_html($meta['eyebrow']);
+    $title = esc_html($meta['title']);
+    $intro = esc_html($meta['intro']);
+    $footer = esc_html($meta['footer']);
+    $reply_note = esc_html__('Puedes responder directamente a este correo: la persona quedará como destinataria (Reply-To).', 'sj-theme');
+    $privacy_label = esc_html__('Privacidad aceptada', 'sj-theme');
+
+    $rows_html = '';
+    foreach ($labels as $key => $label) {
+        if ($key === 'privacidad' || $key === 'mensaje' || $key === 'descripcion') {
+            continue;
+        }
+
+        $value = (string) ($values[$key] ?? '');
+        if ($value === '') {
+            continue;
+        }
+
+        if (in_array($key, ['servicio', 'presupuesto', 'plazo'], true)) {
+            $value = sj_form_option_label($key, $value);
+        }
+
+        $safe_value = esc_html($value);
+        if ($key === 'email') {
+            $safe_value = '<a href="' . esc_url('mailto:' . $value) . '" style="color:#5b8cff;text-decoration:none;">' . esc_html($value) . '</a>';
+        }
+
+        $rows_html .= '<tr>'
+            . '<td width="36%" style="padding:14px 16px;background:#151b2a;border:1px solid rgba(255,255,255,0.08);border-radius:10px;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;letter-spacing:0.12em;text-transform:uppercase;color:#9aa3b2;vertical-align:top;">' . esc_html($label) . '</td>'
+            . '<td width="64%" style="padding:14px 16px;background:#0b0f1a;border:1px solid rgba(255,255,255,0.08);border-radius:10px;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#f7f7f7;font-weight:500;vertical-align:top;">' . $safe_value . '</td>'
+            . '</tr>';
+    }
+
+    $message_key = $kind === 'presupuesto' ? 'descripcion' : 'mensaje';
+    $message_label = $labels[$message_key] ?? __('Mensaje', 'sj-theme');
+    $message_raw = (string) ($values[$message_key] ?? '');
+    $message_html = nl2br(esc_html($message_raw));
+    $message_block = '';
+    if ($message_raw !== '') {
+        $message_block = '<tr><td style="padding:10px 36px 28px 36px;">'
+            . '<p style="margin:0 0 10px 0;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#9aa3b2;">' . esc_html($message_label) . '</p>'
+            . '<div style="padding:22px 20px;background:#0b0f1a;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #3772ff;border-radius:10px;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.8;color:#f7f7f7;">' . $message_html . '</div>'
+            . '</td></tr>';
+    }
+
+    return '<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <title>' . $eyebrow . '</title>
+</head>
+<body style="margin:0;padding:0;background:#0b0f1a;color:#f7f7f7;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">' . $preheader . '</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0f1a;background-color:#0b0f1a;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;">
+          <tr>
+            <td style="padding:8px 4px 24px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="left" style="vertical-align:middle;">
+                    <img src="' . $logo_url . '" alt="SJ Proline" width="150" style="display:block;width:150px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
+                  </td>
+                  <td align="right" style="vertical-align:middle;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase;color:#9aa3b2;">
+                    <a href="' . $site_url . '" style="color:#9aa3b2;text-decoration:none;">' . esc_html($site_host) . '</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#101625;background-color:#101625;border:1px solid rgba(255,255,255,0.10);border-radius:20px;overflow:hidden;">
+              <div style="height:4px;line-height:4px;font-size:0;background:#3772ff;background:linear-gradient(90deg,#3772ff 0%,#5b8cff 45%,#ff5a36 100%);">&nbsp;</div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:36px 36px 10px 36px;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;">
+                    <p style="margin:0 0 14px 0;font-size:12px;line-height:1.4;letter-spacing:0.16em;text-transform:uppercase;color:#5b8cff;font-weight:700;">' . $eyebrow . '</p>
+                    <h1 style="margin:0;font-family:\'Clash Display\',Arial Black,Helvetica,sans-serif;font-size:34px;line-height:1.12;letter-spacing:-0.02em;color:#f7f7f7;font-weight:600;">' . $title . '</h1>
+                    <p style="margin:16px 0 0 0;font-size:16px;line-height:1.75;color:#9aa3b2;">' . $intro . '</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:24px 36px 8px 36px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0 10px;">
+                      ' . $rows_html . '
+                    </table>
+                  </td>
+                </tr>
+                ' . $message_block . '
+                <tr>
+                  <td style="padding:0 36px 32px 36px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td style="padding-top:20px;border-top:1px solid rgba(255,255,255,0.10);font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:13px;line-height:1.7;color:#9aa3b2;">
+                          <span style="display:inline-block;padding:6px 10px;background:rgba(55,114,255,0.12);border-radius:999px;color:#5b8cff;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;">' . $privacy_label . '</span>
+                          <p style="margin:14px 0 0 0;">' . $reply_note . '</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 6px 0 6px;font-family:\'Satoshi\',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#6f7a8a;text-align:center;">
+              <p style="margin:0;color:#9aa3b2;font-weight:500;">SJ Proline · Marketing digital, branding y desarrollo web</p>
+              <p style="margin:6px 0 0 0;"><a href="' . $site_url . '" style="color:#5b8cff;text-decoration:none;">www.sjproline.com</a></p>
+              <p style="margin:14px 0 0 0;">' . $footer . '</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>';
+}
+
 function sj_form_process(string $kind, array $raw): array
 {
     $errors = [];
@@ -438,29 +662,25 @@ function sj_form_process(string $kind, array $raw): array
     $subject = '[Web] ' . $kinds[$kind]['subject'] . ': ' . $subject_detail;
     $subject = str_replace(["\r", "\n"], '', sanitize_text_field($subject));
 
-    $lines = [
-        sprintf(__('Formulario: %s', 'sj-theme'), $kinds[$kind]['label']),
-        sprintf(__('Página: %s', 'sj-theme'), sj_form_page_url($kind)),
-        '',
-    ];
-
-    foreach ($labels as $key => $label) {
-        if ($key === 'privacidad' || $values[$key] === '') {
-            continue;
-        }
-        if (in_array($key, ['servicio', 'presupuesto', 'plazo'], true)) {
-            $lines[] = $label . ': ' . sj_form_option_label($key, $values[$key]);
-        } else {
-            $lines[] = $label . ': ' . $values[$key];
-        }
-    }
-
-    $lines[] = __('Privacidad: aceptada', 'sj-theme');
+    $message = sj_form_email_html($kind, $values);
+    $alt_body = sj_form_email_text($kind, $values);
     $headers = [
-        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Type: text/html; charset=UTF-8',
         'Reply-To: ' . $values['email'],
     ];
-    $sent = wp_mail(sj_form_recipients($kind), $subject, implode("\n", $lines), $headers);
+
+    $set_alt_body = static function ($phpmailer) use ($alt_body): void {
+        if (is_object($phpmailer) && is_callable([$phpmailer, 'addCustomHeader']) && property_exists($phpmailer, 'AltBody')) {
+            $phpmailer->AltBody = $alt_body;
+        }
+    };
+
+    add_action('phpmailer_init', $set_alt_body);
+    try {
+        $sent = wp_mail(sj_form_recipients($kind), $subject, $message, $headers);
+    } finally {
+        remove_action('phpmailer_init', $set_alt_body);
+    }
 
     if (!$sent) {
         return [

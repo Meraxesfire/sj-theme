@@ -11,7 +11,7 @@ get_header();
 
 <div class="sj-container sj-section--tight">
     <?php if (have_posts()) : ?>
-        <div class="sj-grid">
+        <div class="sj-post-list">
             <?php
             while (have_posts()) :
                 the_post();

@@ -17,6 +17,9 @@ defined('ABSPATH') || exit;
                     <?php esc_html_e('Hablemos', 'sj-theme'); ?>
                 </a>
             </div>
+            <div class="sj-home-cta__social">
+                <?php get_template_part('template-parts/components/social-links', null, ['context' => 'home']); ?>
+            </div>
         </div>
         <div class="sj-home-cta__monogram-area">
             <?php

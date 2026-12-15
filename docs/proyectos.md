@@ -8,6 +8,8 @@
 
 > **Avance 26/11/2026:** la maqueta del tema incorpora el rail Inicio/Lista/Contacto y un CTA naranja discreto hacia `/contacto/`. La sección de lista usa fondo hueso, texto oscuro y acentos azules; la imagen activa se atenúa detrás del texto. Las anclas son `#proyectos-inicio`, `#proyectos-lista` y `#proyectos-contacto`; el cierre se ajusta al viewport para permitir que el último nombre alcance el centro sin ocupar un viewport completo. El prototipo HTML no incluye necesariamente estos cambios.
 
+> **Avance 30/11/2026:** el hero de `/proyectos/` usa el `h1` «Pensar. Crear. Conectar.», la nota «Del criterio a la prueba. Cinco trabajos de maqueta.» y la etiqueta «Datos ficticios de maqueta». Es un manifiesto tipográfico: tres palabras se revelan con `clip-path` y siguen al puntero con `--sj-pointer-x`, sin conector, nodos ni miniaturas. El hero queda fijado y la lista asciende sobre él con un relevo sticky y parallax; el manifiesto se desvanece y desplaza según `--sj-proyectos-exit`, calculado con la posición de `#proyectos-lista`. Sin JS y con movimiento reducido quedan completas y quietas, con el hero estático y visible. Los nombres de la maqueta en el tema son Tekipo, Luzya, Palmaclinic, Ámbar y Órbita; el prototipo HTML conserva los suyos propios.
+
 ## Objetivo
 
 Mostrar los trabajos reales de SJProline sin crear páginas públicas por cliente. Cada proyecto es una ficha privada que se muestra en `/proyectos/` como una rejilla de imágenes/botones; al pulsar, se abre un modal con la información y los resultados.

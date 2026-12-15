@@ -10,8 +10,11 @@ $sj_privacy_link = sprintf(
     <div class="sj-form-hero__grid">
         <div>
             <p class="sj-eyebrow">Contacto</p>
-            <h1 id="contacto-title" class="sj-form-title" aria-label="<?php echo esc_attr(__('Hablemos de tu próxima línea.', 'sj-theme')); ?>"><?php sj_form_render_title(__('Hablemos de tu próxima línea.', 'sj-theme')); ?></h1>
+            <h1 id="contacto-title" class="sj-form-title" aria-label="<?php echo esc_attr(__('Hablemos de tu próxima línea de conexión.', 'sj-theme')); ?>"><?php sj_form_render_title(__('Hablemos de tu próxima línea de conexión.', 'sj-theme'), __('línea de conexión', 'sj-theme')); ?></h1>
             <p class="sj-form-hero__lead">Cuéntanos qué tienes entre manos. Nosotros ponemos el criterio, la forma y la técnica para llevarlo más lejos.</p>
+            <div class="sj-form-hero__social">
+                <?php get_template_part('template-parts/components/social-links', null, ['context' => 'contacto']); ?>
+            </div>
         </div>
     </div>
 </section>

@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('la maqueta de proyectos muestra la lista con cinco fichas marcadas como Demo', async ({ page }) => {
+test('la maqueta de proyectos muestra la lista con cinco fichas marcadas como maqueta', async ({ page }) => {
   await page.goto('/proyectos/');
 
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveAccessibleName('Nombres que se encienden.');
+  await expect(page.locator('h1')).toHaveAccessibleName('Pensar. Crear. Conectar.');
   await expect(page.locator('.sj-proyectos__hero .sj-proyectos__eyebrow')).toHaveText('Proyectos · maqueta local');
-  await expect(page.locator('.sj-proyectos__demo')).toHaveText('Datos ficticios de maqueta');
+  await expect(page.locator('.sj-proyectos__hero-note')).toHaveText('Del criterio a la prueba. Cinco trabajos de maqueta.');
   await expect(page.locator('[data-proyectos-item]')).toHaveCount(5);
-  await expect(page.locator('.sj-proyectos__name')).toHaveText(['Norte', 'Lumen', 'Marea', 'Ámbar', 'Órbita']);
+  await expect(page.locator('.sj-proyectos__name')).toHaveText(['Tekipo', 'Luzya', 'Palmaclinic', 'Ámbar', 'Órbita']);
 
   const triggers = page.locator('[data-proyectos-open]');
   await expect(triggers).toHaveCount(5);
@@ -19,6 +19,87 @@ test('la maqueta de proyectos muestra la lista con cinco fichas marcadas como De
     await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     await expect(page.locator(`#${id}`)).toHaveAttribute('aria-labelledby');
     await expect(page.locator(`#${id} .sj-dialog__meta`)).toContainText('Maqueta');
+  }
+});
+
+test('el hero es un manifiesto tipográfico sin conector ni miniaturas', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/proyectos/');
+
+  const hero = page.locator('[data-proyectos-manifesto]');
+  await expect(hero).toHaveCount(1);
+  await expect(hero.locator('.sj-proyectos__word-text')).toHaveText(['Pensar.', 'Crear.', 'Conectar.']);
+  await expect(hero.locator('.sj-proyectos__word-reveal').first()).toHaveCSS('animation-name', 'sj-proyectos-word-in');
+  await expect(page.locator('.sj-proyectos__connector')).toHaveCount(0);
+  await expect(page.locator('.sj-proyectos__hero-thumb')).toHaveCount(0);
+  await expect(page.locator('.sj-proyectos__hero-node')).toHaveCount(0);
+
+  const before = await hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--sj-pointer-x').trim());
+  expect(before).toBe('0');
+  await page.mouse.move(1200, 300);
+  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--sj-pointer-x').trim())).not.toBe('0');
+});
+
+test('el manifiesto queda completo y quieto con movimiento reducido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/proyectos/');
+
+  const hero = page.locator('[data-proyectos-manifesto]');
+  const word = hero.locator('.sj-proyectos__word-reveal').first();
+  await expect(hero).toHaveCSS('position', 'static');
+  await expect(hero.locator('.sj-proyectos__hero-top')).toHaveCSS('transform', 'none');
+  await expect(hero.locator('.sj-proyectos__hero-top')).toHaveCSS('opacity', '1');
+  await expect(word).toHaveCSS('animation-name', 'none');
+  await expect(word).toHaveCSS('clip-path', 'none');
+  await expect(hero.locator('.sj-proyectos__word-text').first()).toHaveCSS('transform', 'none');
+
+  await page.mouse.move(1200, 300);
+  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--sj-pointer-x').trim())).toBe('0');
+});
+
+test('la lista asciende sobre el hero con parallax al hacer scroll', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/proyectos/');
+  await page.evaluate(() => document.fonts.ready);
+
+  const stage = page.locator('.sj-proyectos__stage');
+  const hero = page.locator('[data-proyectos-manifesto]');
+  const before = await page.evaluate(() => ({
+    listTop: document.querySelector('#proyectos-lista').getBoundingClientRect().top,
+    heroPosition: getComputedStyle(document.querySelector('[data-proyectos-manifesto]')).position
+  }));
+
+  expect(before.heroPosition).toBe('sticky');
+  await page.evaluate(() => window.scrollTo({ top: 720, behavior: 'instant' }));
+  await expect.poll(async () => Number(await stage.evaluate((element) => getComputedStyle(element).getPropertyValue('--sj-proyectos-exit').trim()))).toBeGreaterThan(0.9);
+
+  const after = await page.evaluate(() => ({
+    heroTop: document.querySelector('[data-proyectos-manifesto]').getBoundingClientRect().top,
+    listTop: document.querySelector('#proyectos-lista').getBoundingClientRect().top
+  }));
+
+  expect(after.heroTop).toBeLessThan(2);
+  expect(after.listTop).toBeLessThan(before.listTop - 300);
+  await expect(hero.locator('.sj-proyectos__hero-top')).toHaveCSS('opacity', '0');
+});
+
+test('el manifiesto cabe sin overflow en móvil', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/proyectos/');
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `overflow a ${width}px`).toBeLessThanOrEqual(1);
+
+    const right = await page.locator('[data-proyectos-manifesto]').evaluate((element) => {
+      const words = Array.from(element.querySelectorAll('.sj-proyectos__word-text'));
+      const heroRight = element.getBoundingClientRect().right;
+      return Math.max(...words.map((word) => word.getBoundingClientRect().right)) - heroRight;
+    });
+    expect(right, `manifiesto a ${width}px`).toBeLessThanOrEqual(1);
   }
 });
 
@@ -237,7 +318,7 @@ test('la ficha abre con teclado, recorre cuatro slides y devuelve el foco', asyn
 
   const dialog = page.locator('[data-proyecto-dialog]').first();
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('h2')).toHaveText('Norte');
+  await expect(dialog.locator('h2')).toHaveText('Tekipo');
   await expect(dialog.locator('[data-proyectos-counter]')).toHaveText('Diapositiva 1 de 4');
   await expect(dialog.locator('[data-proyectos-counter]')).toHaveClass(/sj-sr-only/);
   await expect(dialog.locator('[data-proyecto-prev]')).toBeDisabled();
@@ -448,9 +529,9 @@ test('si el texto excede el espacio, el modal permite acceder al final', async (
 });
 
 test('sin JavaScript la lista de nombres sigue teniendo fichas accesibles', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, javaScriptEnabled: false });
   const noJsPage = await context.newPage();
-  await noJsPage.goto('http://localhost:8080/proyectos/');
+  await noJsPage.goto('/proyectos/');
 
   await expect(noJsPage.locator('[data-proyectos-item]')).toHaveCount(5);
   await expect(noJsPage.locator('[data-proyectos-open]').first()).toBeHidden();

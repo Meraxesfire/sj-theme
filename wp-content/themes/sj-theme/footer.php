@@ -18,6 +18,10 @@ defined('ABSPATH') || exit;
             <?php sj_footer_menu(); ?>
         </nav>
 
+        <div class="sj-footer__social">
+            <?php get_template_part('template-parts/components/social-links', null, ['context' => 'footer']); ?>
+        </div>
+
         <p class="sj-footer__legal">
             <?php
             printf(
