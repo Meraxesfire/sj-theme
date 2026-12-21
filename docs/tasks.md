@@ -154,19 +154,22 @@ Estados: `pending`, `in_progress`, `completed`, `blocked`. Una sola tarea `in_pr
 ## Fase 4 — Proyectos
 
 - [x] **F4-00** Prototipo visual de `/proyectos/` creado en `prototype/proyectos.html`: lista con foco por scroll, imagen entre título activo y resto, modal horizontal con cuatro slides y cinco SVG ficticios marcados como maqueta. No es contenido real ni sustituye el CPT.
-- [ ] **F4-01** Registrar el CPT `proyecto` privado.
-- [ ] **F4-02** Crear `inc/proyectos/campos.php` con la lista única de campos.
-- [ ] **F4-03** Registrar meta con `register_post_meta` y sanitización.
-- [ ] **F4-04** Crear meta boxes generados desde `campos.php`.
-- [ ] **F4-05** Implementar media uploader en admin.
-- [ ] **F4-06** Crear ajustes para campos opcionales.
-- [ ] **F4-07** Implementar `page-proyectos.php` con la rejilla.
-- [ ] **F4-08** Implementar los modales `<dialog>` y el render de gráficos.
-- [ ] **F4-09** Implementar orden por campo `orden`.
-- [ ] **F4-10** Implementar fallback sin JS.
-- [ ] **F4-11** Probar crear, editar y publicar proyectos.
-- [ ] **F4-12** Verificar teclado, ESC, foco, axe y responsive.
-- [ ] **F4-13** Actualizar `docs/proyectos.md` y `docs/qa/fase-4.md`.
+- [x] **F4-01** CPT `proyecto` registrado en `inc/proyectos/cpt.php`: privado, `show_ui`, sin single ni archivo público (`public=false`, `publicly_queryable=false`, `has_archive=false`, `rewrite=false`).
+- [x] **F4-02** Campos reales implementados en `inc/proyectos/admin.php` y `inc/proyectos/render.php`: título, portada y diapositivas 2/3 con texto e imagen. No se usa `inc/proyectos/campos.php` ni `register_post_meta`.
+- [x] **F4-03** Sanitización aplicada en guardado: `sanitize_textarea_field` para textos y `absint` para imágenes; meta keys `_sj_slide2_text`, `_sj_slide2_image`, `_sj_slide3_text`, `_sj_slide3_image`.
+- [x] **F4-04** Meta box «Contenido del proyecto (diapositivas)» con nonce `sj_proyecto_meta` y separación clara entre diapositiva 2 y 3.
+- [x] **F4-05** Media uploader de WordPress en el meta box (botones Elegir/Quitar imagen y vista previa).
+- [x] **F4-06** No hay ajustes de campos opcionales: el modelo definitivo usa solo los campos aprobados de 3 diapositivas.
+- [x] **F4-07** `page-proyectos.php` usa `sj_proyectos_get_items()` y el CPT real; sin datos demo.
+- [x] **F4-08** Modal `<dialog>` con tres diapositivas y fallback sin JS en `template-parts/proyectos/`.
+- [x] **F4-09** Orden por `menu_order ASC, title ASC`, controlable desde Atributos de la página.
+- [x] **F4-10** Fallback sin JS con ficha anclable; imágenes ausentes resueltas con `proyecto-placeholder.png`.
+- [x] **F4-11** Crear/editar/publicar verificado en admin local con 24 proyectos sembrados; datos reales cargados en producción confirmados por el usuario.
+- [ ] **F4-12** Pendiente verificación final de teclado, ESC, foco, axe y responsive sobre la versión actual.
+- [x] **F4-13** `docs/proyectos.md`, `docs/qa/fase-4.md`, `docs/guia-editor.md`, `GUIA-DEL-TEMA.md` y `wp-content/themes/sj-theme/GUIA-USUARIO.md` actualizados al modelo real.
+- [x] **F4-26** Paginación implementada: 6 proyectos por página, `?proyectos_pagina=N`, paginador solo si hay más de una página.
+- [x] **F4-27** UI del modal limpiada: sin banda inferior, sin título duplicado en portada y sin etiquetas pequeñas redundantes.
+- [x] **F4-28** Stats de Nosotros actualizadas y bloque de confianza de la home con 13 clientes reales.
 - [x] **F4-14** Maqueta local de `/proyectos/` en `page-proyectos.php` con lista con foco por scroll, fichas `<dialog>`, fallback sin JS y cinco SVG ficticios marcados como maqueta; no sustituye el CPT real.
 - [ ] **F4-15** `pending` — Maqueta local con cierre discreto y rail Inicio/Lista/Contacto; último nombre centrable y anclas/nodos verificados. Pendiente de revisión visual del usuario y QA completa de la Fase 4.
 - [ ] **F4-16** `pending` — Cierre compactado y botón naranja de contacto implementados en local; centrado, rail y fallback verificados. Pendiente de revisión del usuario y QA completa de Fase 4.

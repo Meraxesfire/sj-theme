@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-$sj_projects = sj_proyectos_demo();
+$sj_projects = sj_proyectos_get_items();
 
 get_header();
 ?>

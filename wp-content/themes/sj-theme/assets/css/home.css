@@ -825,7 +825,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(32px, 6vw, 96px);
-  align-items: start;
+  align-items: center;
 }
 
 .sj-proof .sj-section-head {
@@ -835,6 +835,7 @@ body {
 .sj-proof__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(16px, 2.5vw, 40px);
   border-top: 1px solid rgb(11 15 26 / 18%);
 }
 
@@ -1074,10 +1075,12 @@ body {
 
   .sj-proof__inner {
     grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .sj-proof__list {
     max-width: 720px;
+    margin-top: 0;
   }
 }
 

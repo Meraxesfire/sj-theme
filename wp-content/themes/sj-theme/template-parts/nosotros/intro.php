@@ -96,21 +96,21 @@ $sj_word_index = 0;
     </div>
 
     <div class="sj-nosotros__stats" aria-label="<?php esc_attr_e('Datos de ejemplo pendientes de validar', 'sj-theme'); ?>">
-        <ol class="sj-nosotros__stats-path">
+                <ol class="sj-nosotros__stats-path">
             <svg class="sj-nosotros__stats-line" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path pathLength="1" d="M18 132 C 210 26 520 168 982 46" />
             </svg>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('50+', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('500+', 'sj-theme'); ?></span>
                 <span class="sj-nosotros__stat-label"><?php esc_html_e('Clientes satisfechos', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('120+', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Campañas con éxito', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('15+', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Años de experiencia', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('35', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Proyectos entregados', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('5000+', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Proyectos realizados', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
                 <span class="sj-nosotros__stat-node"><?php esc_html_e('92%', 'sj-theme'); ?></span>

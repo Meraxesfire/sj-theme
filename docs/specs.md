@@ -85,12 +85,12 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Proyectos
 
-- El prototipo `prototype/proyectos.html` y la maqueta local de `page-proyectos.php` exploran la interacción con datos ficticios marcados como maqueta; no son contenido real ni sustituyen la Fase 4 definitiva.
-- CPT `proyecto`, privado, sin single ni archivo público.
-- Campos definidos en `inc/proyectos/campos.php`.
-- La página `/proyectos/` consulta los proyectos publicados y los ordena por el campo `orden`.
-- Cada ficha muestra la imagen destacada en la rejilla y abre un modal con la información completa.
-- Detalle en `docs/proyectos.md`.
+- CPT `proyecto` interno del tema, privado, sin single ni archivo público.
+- El contenido se gestiona en wp-admin: título, imagen de portada y diapositivas 2 ("Punto de partida") y 3 ("El resultado") con texto e imagen.
+- La página `/proyectos/` consulta proyectos publicados y los ordena por `menu_order` y título.
+- Paginación automática de 6 proyectos por página con `?proyectos_pagina=N`.
+- Sin fallback demo; si falta una imagen se usa `assets/img/proyecto-placeholder.png`.
+- Detalle en `docs/proyectos.md` y guía operativa en `wp-content/themes/sj-theme/GUIA-USUARIO.md`.
 
 ### Navegación
 
@@ -125,7 +125,7 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 
 ### Home
 
-**Estado de Fase 1, Fase 2, Fase 3, Fase 4 maqueta y Fase 5 local:** cierre local completado y revisado el 30/11/2026, con expectativas E2E reconciliadas el 01/12/2026. La home, Nosotros, Servicios, Contacto, Presupuesto y la maqueta de Proyectos están implementadas; `lint:css`, `lint:js`, `test:unit`, `php -l` y axe pasan en local. La suite completa tiene 320 pruebas, 262 superadas, 58 omitidas y 0 fallos a 2 workers, incluidas las letras que caen, el resaltado y subrayado animado de ambos heroes, el manifiesto tipográfico del hero de Proyectos, el relevo sticky con parallax entre hero y lista, el formulario limpio, la tipografía real de campos, selects y opciones y la estabilidad de los campos al validar. Lighthouse local marca SEO como aviso por `noindex` y rendimiento por debajo del objetivo también en la home de referencia. Quedan pendientes F2-04 y F3-05 —SEO on-page con Yoast y Lighthouse móvil en producción—, F5-02 (modal global), F5-09/F5-10 en producción y la Fase 4 definitiva.
+**Estado de Fase 1, Fase 2, Fase 3, Fase 4 y Fase 5 local:** cierre local completado y revisado el 30/11/2026, con expectativas E2E reconciliadas el 01/12/2026. La home, Nosotros, Servicios, Contacto, Presupuesto y Proyectos están implementadas; `lint:css`, `lint:js`, `test:unit`, `php -l` y axe pasan en local. La suite completa tiene 320 pruebas, 262 superadas, 58 omitidas y 0 fallos a 2 workers, incluidas las letras que caen, el resaltado y subrayado animado de ambos heroes, el manifiesto tipográfico del hero de Proyectos, el relevo sticky con parallax entre hero y lista, el formulario limpio, la tipografía real de campos, selects y opciones y la estabilidad de los campos al validar. Lighthouse local marca SEO como aviso por `noindex` y rendimiento por debajo del objetivo también en la home de referencia. Quedan pendientes F2-04 y F3-05 —SEO on-page con Yoast y Lighthouse móvil en producción—, F5-02 (modal global), F5-09/F5-10 en producción y el QA visual/producción de Proyectos (el usuario confirmó que el CPT y los proyectos ya están cargados en producción).
 
 - Intro animada de apertura con cortina y logo; debajo, el vídeo de marca y un `h1` visible con el logo corporativo y «La línea que te conecta con tus clientes». La palabra «línea» lleva contorno azul cuando el navegador lo permite; «conecta con tus clientes» usa fondo azul y texto tinta. El claim general de marca sigue siendo «Traza la línea».
 - El vídeo se oscurece mediante CSS. El texto de la intro muestra una línea azul translúcida con punto y brillo detrás de las letras al pasar el cursor; sin animación con movimiento reducido.
@@ -175,12 +175,12 @@ Reconstruir `sjproline.com` con una identidad propia, un tema WordPress clásico
 - La maqueta local incorpora un rail lateral con Inicio (`#proyectos-inicio`), Lista (`#proyectos-lista`) y Contacto (`#proyectos-contacto`), en nodos 0 %, 50 % y 100 %. Al desplazarse o pulsar un enlace, el nodo y el texto activos corresponden al ancla alcanzada; si el final de la página impide alinear el ancla con el margen superior, Contacto alcanza su nodo al llegar al máximo scroll. El rail se oculta a 760 px o menos.
 - Tras la lista hay un cierre discreto con «¿Tienes un proyecto en mente?» y un botón naranja «Contacta con nosotros» hacia `/contacto/`, también sin JS. Su altura se adapta al viewport con espacio reducido y permite que el último nombre alcance el centro sin cambiar el criterio de selección por proximidad.
 - En el modal de maqueta, las flechas sin círculos se alinean con el título; la tarjeta no tiene borde ni esquinas redondeadas, usa fondo oscuro translúcido y no presenta líneas, contador visible ni nota de demostración al pie. El cierre es un aspa azul sin círculo. El estado de la diapositiva se anuncia a lectores de pantalla. Las flechas, el teclado y la rueda vertical recorren las diapositivas con transición suave, salvo con movimiento reducido. El modal se compacta para evitar scroll vertical en los tamaños probados; excepcionalmente, si el contenido no cabe, permite desplazarlo antes de cambiar de diapositiva con la rueda.
-- El rail, el cierre y los datos ficticios forman parte de la maqueta local; el CPT y la presentación definitiva siguen pendientes de Fase 4.
-- Rejilla responsive: 3 columnas en 1440, 2 en 768, 1 en 390.
-- Cada ficha es un `<button>` con imagen destacada, nombre del cliente y sector/año.
-- El botón abre el modal correspondiente con `aria-haspopup="dialog"` y `aria-controls`.
-- El modal muestra: título, necesidad, media (imagen o vídeo), gráfico de resultados, logo opcional y enlace externo opcional.
-- Sin URLs públicas de clientes en el sitio.
+- La interacción visual (manifiesto, relevo, rail y cierre) se conserva, pero los datos son reales: vienen del CPT y ya no hay etiqueta de maqueta ni datos ficticios.
+- La lista usa proyectos publicados del CPT; se muestran 6 por página y el paginador aparece solo si hay más de una página.
+- Cada ficha muestra el nombre y la imagen de portada; si falta imagen, se usa el placeholder del tema.
+- Cada ficha abre un modal con 3 diapositivas: portada, Punto de partida y El resultado.
+- No hay URLs públicas de clientes ni páginas individuales por proyecto.
+- Sin fallback demo: si no hay proyectos publicados, no se muestran fichas.
 - Los modales se renderizan en la página de proyectos, no en todas las páginas.
 
 ### Blog

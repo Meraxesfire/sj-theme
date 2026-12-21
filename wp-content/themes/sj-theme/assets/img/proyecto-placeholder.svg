@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="SJ Proline">
+  <defs>
+    <style>
+      .bg{fill:#0f1523}
+      .line{stroke:#3772ff;stroke-width:2;opacity:.9}
+      .mark{fill:#f7f7f7}
+      .sub{fill:#9aa3b2;font:500 22px Arial, Helvetica, sans-serif;letter-spacing:6px}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="900"/>
+  <g transform="translate(410 260) scale(0.61)" class="mark">
+    <path d="M312 60c-72 0-126 40-146 98l58 24c12-34 44-58 88-58 52 0 88 30 88 72 0 46-30 68-98 94-84 32-132 72-132 148 0 88 74 152 182 152 88 0 152-40 176-110l-60-22c-14 42-56 68-114 68-64 0-108-34-108-86 0-46 30-72 104-100 88-34 128-74 128-148 0-82-68-132-166-132z"/>
+    <path d="M520 72h74v300c0 118-64 190-184 208l-12-64c86-16 122-64 122-150V72z"/>
+  </g>
+  <line class="line" x1="460" y1="640" x2="740" y2="640"/>
+  <text class="sub" x="600" y="690" text-anchor="middle">SJ PROLINE</text>
+</svg>

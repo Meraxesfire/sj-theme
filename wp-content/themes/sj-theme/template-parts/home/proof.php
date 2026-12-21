@@ -3,20 +3,18 @@ defined('ABSPATH') || exit;
 
 $sj_clients = [
     'Bicicletas Aljarafe',
-    'BMF Competition',
-    'Boutique Mac',
-    'Fray Melitón',
+    'Cañete Sevilla',
+    'Clinical Trainers',
+    'Grupo Adriano',
+    'IOVI',
+    'Luzya Multiservicios',
+    'Migalfonquivir',
+    'Palmapol',
+    'Preparo Justicia',
+    'Tekipo Sport',
+    'Wewow Agency',
     'Grupo Lima Sorda',
     'Helvetia Chile',
-    'Lawine',
-    'Lunaria Solutions',
-    'Maramesa',
-    'Mercedes Henares',
-    'Mobilex',
-    'Peña Bética',
-    'Preparo Justicia',
-    'The Bob Cut Lady',
-    'VB Cárnicas',
 ];
 ?>
 <section class="sj-home-section sj-proof" id="clientes" aria-labelledby="clientes-title">

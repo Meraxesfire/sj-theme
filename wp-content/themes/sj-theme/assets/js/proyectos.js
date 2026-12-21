@@ -300,6 +300,23 @@
     updateParallax();
   });
 
+  const revealTargets = Array.from(document.querySelectorAll('[data-sj-reveal]'));
+  if (revealTargets.length) {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    }
+  }
+
   updateByScroll();
   updateRail();
   updateParallax();

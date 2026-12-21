@@ -530,73 +530,47 @@ Tras cambiar PHP o CSS, ejecuta `npm run lint:css`, `npm run test:unit`, la prue
 - Enlaces desde las tarjetas de la home y desde el footer. Blog solo se enlaza desde el footer.
 - SEO on-page por servicio pendiente de Yoast en producción.
 
-## 13. Proyectos: CPT, campos y admin
+## 13. Proyectos: CPT interno y admin
 
-La maqueta local del tema tiene un rail lateral con enlaces Inicio, Lista y Contacto. Las anclas se definen en `template-parts/proyectos/hero.php`, `lista.php` y `cta.php`; la estructura del rail está en `page-proyectos.php`, sus estilos en `assets/css/proyectos.css` y la sincronización en `assets/js/proyectos.js`. Los nodos se sitúan en 0 %, 50 % y 100 %, y el progreso llega a cada nodo al alcanzar el ancla o, si la última no puede alinearse, el máximo scroll. El rail se oculta a 760 px o menos.
+El contenido real de `/proyectos/` se gestiona con el CPT interno `proyecto`, registrado en `inc/proyectos/cpt.php`. No hay páginas públicas por proyecto, no se expone en REST y no usa ACF ni plugins de campos. El usuario confirmó el 20/12/2026 que los proyectos están cargados en producción.
 
-La lista usa fondo hueso a todo el ancho disponible, nombres en gris oscuro o tinta cuando están activos y acentos azul profundo. La imagen del nombre activo se muestra al 25 % de opacidad detrás del texto para conservar la lectura; estos estilos están en `assets/css/proyectos.css`. La cabecera detecta el fondo claro y cambia al logo oscuro; el hero y el cierre siguen oscuros.
+- Privado: `public => false`, `publicly_queryable => false`, `show_in_rest => false`, `has_archive => false`, `rewrite => false`, `query_var => false`, `exclude_from_search => true`.
+- Administrable: `show_ui => true`, `show_in_menu => true`, `menu_position => 20`, `menu_icon => dashicons-portfolio`.
+- Soporta `title`, `thumbnail`, `page-attributes` (`menu_order`) y `revisions`; sin editor de contenido.
+- Meta box en `inc/proyectos/admin.php` con nonce `sj_proyecto_meta`, guardado en `save_post_proyecto` y capacidad `edit_post`.
+- `wp_enqueue_media()` solo en pantallas del CPT; los botones guardan IDs de adjunto.
+- Columnas del listado: imagen, título, orden y fecha, ordenables por `menu_order`.
 
-El cierre `template-parts/proyectos/cta.php` contiene «¿Tienes un proyecto en mente?» y el botón naranja «Contacta con nosotros», que enlaza a `/contacto/` también sin JS. Su altura mínima en `assets/css/proyectos.css` depende de medio viewport, de la altura mínima de la fila y de la separación mínima del footer. Al cambiar las filas, el cierre o el footer hay que comprobar que el último nombre sigue llegando al centro en distintas alturas de pantalla. Estos cambios pertenecen a la maqueta: el CPT y los datos definitivos siguen pendientes.
+### Campos reales
 
-- Post type `proyecto`.
-- Privado: `public => false`, `show_ui => true`, `show_in_rest => true`, `has_archive => false`, `rewrite => false`.
-- Sin single ni archivo público.
-- Soporta título y imagen destacada.
-- Campos en `inc/proyectos/campos.php`; admin y modal leen la misma lista.
+| Campo | Meta key / origen | Tipo | Uso |
+|---|---|---|---|
+| Título | `post_title` | texto | Nombre del proyecto y diapositiva 1 |
+| Imagen de portada | `_thumbnail_id` | imagen destacada | Diapositiva 1 y miniatura |
+| Orden | `menu_order` | entero | Ordenación (menor primero) |
+| Texto del punto de partida | `_sj_slide2_text` | textarea | Diapositiva 2 |
+| Imagen del punto de partida | `_sj_slide2_image` | ID de adjunto | Diapositiva 2 |
+| Texto del resultado | `_sj_slide3_text` | textarea | Diapositiva 3 |
+| Imagen del resultado | `_sj_slide3_image` | ID de adjunto | Diapositiva 3 |
 
-### Campos
+- `inc/proyectos/render.php` normaliza los datos con `sj_proyectos_get_items()` y `sj_proyectos_normalize_item()`.
+- Meta registrada con `register_post_meta`, `single => true`, `show_in_rest => false` y sanitización (`sanitize_textarea_field`, `absint`).
+- No hay ajustes para activar/desactivar campos ni `inc/proyectos/campos.php`.
+- `inc/proyectos-demo.php` queda en disco por referencia histórica, pero `functions.php` ya no lo incluye: no hay fallback a datos de maqueta.
 
-| Campo | Meta key | Tipo |
-|---|---|---|
-| Sector | `_sj_sector` | texto |
-| Año | `_sj_year` | número |
-| Servicios | `_sj_services` | texto |
-| Qué necesitaba | `_sj_need` | textarea |
-| Imagen destacada | `_thumbnail_id` | media |
-| Media del modal | `_sj_media_id` | media |
-| Tipo de media | `_sj_media_type` | imagen/vídeo |
-| Logo | `_sj_logo_id` | media |
-| Métrica principal | `_sj_metric_primary_label` | texto |
-| Valor principal | `_sj_metric_primary_value` | texto |
-| Métrica secundaria | `_sj_metric_secondary_label` | texto |
-| Valor secundario | `_sj_metric_secondary_value` | texto |
-| Tipo de gráfico | `_sj_chart_type` | número/barras/línea/donut |
-| Enlace externo | `_sj_external_url` | url |
-| Orden | `_sj_order` | número |
+La guía para editores está en `GUIA-USUARIO.md` dentro del tema y en `docs/guia-editor.md` → «Proyectos».
 
-- `apply_filters('sj_project_fields', $fields)` permite ampliar sin tocar el núcleo.
-- Meta registrada con `register_post_meta` y sanitización.
-- Meta box con nonce `sj_project_meta_nonce`.
-- Guardado con `save_post_proyecto` y comprobación de capacidad `edit_post`.
-- Media uploader con `wp.media`.
-- Campos opcionales activables en ajustes del tema.
+## 14. Proyectos: listado, paginación y modal
 
-## 14. Proyectos: rejilla y modal
+`page-proyectos.php` mantiene el hero «Pensar. Crear. Conectar.», la nota «Del criterio a la prueba. Cinco trabajos de maqueta.» y el relevo sticky con parallax; la lista asciende sobre el hero y el manifiesto se desvanece. Con `prefers-reduced-motion` queda todo quieto y visible.
 
-La página actual es una maqueta; el CPT y la rejilla descritos a continuación aún no están implementados. En sus modales se cambia de diapositiva con las flechas, el teclado o la rueda vertical, con transición suave salvo con movimiento reducido. Los modales se compactan para evitar scroll vertical en tamaños habituales; si excepcionalmente el contenido no cabe, la rueda lo desplaza primero y cambia de diapositiva al llegar al extremo. El aspa azul cierra el modal y el contador solo se anuncia a lectores de pantalla. Los cambios de estructura y presentación de la maqueta se mantienen en desarrollo.
-
-- `/proyectos/` consulta proyectos publicados.
-- Orden por `_sj_order` ascendente; fallback por fecha.
-- Rejilla 3/2/1 columnas.
-- Cada ficha es un `<button>` con imagen, nombre y sector/año.
-- `aria-haspopup="dialog"` y `aria-controls="sj-project-{id}"`.
-- El modal es `<dialog id="sj-project-{id}">` con `aria-labelledby`.
-- Contenido: título, necesidad, media, gráfico, logo opcional y enlace externo opcional.
-- Cierre con botón, ESC y clic en el backdrop.
-- Retorno de foco al botón que abrió.
-- Fallback sin JS: panel `<section id="sj-project-panel-{id}">` visible con `:target`; enlace «Ver ficha».
-- El `<dialog>` y el panel no comparten IDs.
-- Los modales se renderizan solo en `/proyectos/`.
-
-### Gráficos
-
-- `number`: número grande.
-- `bars`: barras.
-- `line`: línea.
-- `donut`: donut.
-- HTML/CSS/SVG, sin librerías.
-- Si el gráfico es decorativo, `aria-hidden="true"` y el dato en texto.
-- Si transmite información, incluir tabla o descripción accesible.
+- `sj_proyectos_get_items()` consulta `post_type => proyecto`, `post_status => publish`, `posts_per_page => 6`, `orderby => menu_order title`, `order => ASC`.
+- Parámetro de paginación: `?proyectos_pagina=N`; el paginador aparece solo si hay más de una página. Con 24 proyectos hay 4 páginas.
+- Cada ficha muestra título y miniatura; si falta imagen se usa `assets/img/proyecto-placeholder.png`.
+- El `<dialog>` nativo (`template-parts/proyectos/dialog.php`) tiene tres diapositivas: portada, punto de partida y resultado. Sin JS, `template-parts/proyectos/ficha.php` deja el contenido visible.
+- Navegación con flechas, teclado y rueda vertical; transición suave salvo con movimiento reducido. Aspa azul de cierre sin círculo, sin líneas ni etiquetas duplicadas; contador anunciado solo a lectores de pantalla.
+- Estilos en `assets/css/proyectos.css`; comportamiento en `assets/js/proyectos.js`.
+- El modal y la lista comparten los datos normalizados; no hay lógica duplicada.
 
 ## 15. Formularios y correo
 
@@ -792,7 +766,7 @@ En producción:
 |---|---|---|
 | Error PHP al activar | Falta un archivo de `inc/` o una función | Revisar `functions.php` y logs |
 | Menú móvil no abre | JS no cargado o error | Revisar consola y `assets/js/header.js` |
-| Modal no abre | Sin implementar; previsto en Fase 4 | Revisar `assets/js/projects.js` cuando se añada y su fallback |
+| Modal de proyectos no abre | JS no cargado o caché antigua | Revisar `assets/js/proyectos.js`, purgar caché y probar sin JS |
 | Formulario no envía | Nonce, SMTP o destinatario | Revisar logs y WP Mail SMTP |
 | Imágenes rotas | Media no migrada o URL antigua | Revisar biblioteca y search/replace |
 | 404 en posts | Permalinks o migración | Revisar enlaces permanentes y URLs |
@@ -813,7 +787,7 @@ En producción:
 - [ ] Cabecera sticky y menú móvil funcionan.
 - [x] CTA de presupuesto enlaza con `/presupuesto/`; modal global pendiente dentro de Fase 5 (`F5-02`).
 - [x] Legales publicadas con `page-legal.php`, un solo `h1`, acordeón H2 y enlaces verificados el 27/11/2026.
-- [ ] Rejilla y modales de proyectos funcionan con teclado y sin JS.
+- [x] Listado paginado y modales de proyectos funcionan con teclado y sin JS; CPT cargado en producción según confirmación del usuario 20/12/2026.
 - [ ] Formularios envían y muestran estados.
 - [ ] Redirecciones activas.
 - [ ] `robots.txt` y sitemap correctos.

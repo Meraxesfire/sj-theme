@@ -14,7 +14,7 @@
 | Rol | Puede |
 |---|---|
 | Administrador | Todo, incluidos usuarios, plugins y ajustes |
-| Editor | Páginas y entradas implementadas, medios y menús; proyectos y formularios cuando se activen en fases posteriores |
+| Editor | Páginas y entradas implementadas, medios, menús y proyectos (CPT interno); formularios cuando se activen en fases posteriores |
 | Autor | Solo sus entradas |
 | Colaborador | Borradores propios |
 
@@ -25,7 +25,7 @@
 
 Las páginas públicas usan plantillas del tema. Salvo las páginas legales, su contenido lo mantiene desarrollo; para cambiar textos, imágenes o estilos de estas páginas, solicita el cambio a desarrollo.
 
-Están implementadas la portada, Nosotros, Servicios, Contacto y Presupuesto, y existe una maqueta local de Proyectos. El blog usa actualmente un listado neutro. «Página genérica» es una plantilla de reserva y «Páginas legales» es la plantilla común para aviso legal, privacidad y cookies.
+Están implementadas la portada, Nosotros, Servicios, Contacto, Presupuesto y Proyectos. El blog usa actualmente un listado neutro. «Página genérica» es una plantilla de reserva y «Páginas legales» es la plantilla común para aviso legal, privacidad y cookies.
 
 Para publicar o actualizar una página: elige la plantilla disponible en los ajustes de **Página → Plantilla** (o **Atributos de página → Plantilla**, según el editor), revisa **Vista previa** en escritorio y móvil y publica. En las páginas legales sí se usa el contenido del editor; en las demás plantillas específicas no se edita ahí.
 
@@ -91,9 +91,9 @@ Gutenberg se usa para las entradas del blog y los textos legales. Estas son las 
 
 ## Enlaces
 
-- Internos: usa la URL relativa (`/servicios/`, `/contacto/` y, cuando exista, `/proyectos/`).
+- Internos: usa la URL relativa (`/servicios/`, `/contacto/` y `/proyectos/`).
 - Externos: abre en la misma pestaña salvo que sea un recurso externo claro.
-- No enlaces a fichas de cliente antiguas; cuando la página esté disponible, usa `/proyectos/`.
+- No enlaces a fichas de cliente antiguas; usa `/proyectos/`.
 - No publiques URLs privadas de clientes.
 - Revisa los enlaces antes de publicar.
 
@@ -157,11 +157,21 @@ Gutenberg se usa para las entradas del blog y los textos legales. Estas son las 
 - La imagen destacada aparece encima del contenido y los relacionados se generan por categoría; si no hay relacionados, se muestra un estado vacío.
 - Si actualizas una entrada, revisa que las imágenes sigan cargando y que no haya enlaces rotos.
 
-## Proyectos (Fase 4, maqueta local en desarrollo)
+## Proyectos
 
-El CPT `proyecto`, sus campos y los datos reales siguen pendientes. En local existe una maqueta visual en `/proyectos/` con nombres y textos ficticios marcados como «Maqueta»; no hay elementos *Proyectos* en el panel y la ruta no debe publicarse como contenido definitivo.
+Los trabajos reales se gestionan en **Proyectos** del panel de WordPress mediante el CPT interno `proyecto`. No se crean páginas públicas por cliente: todo aparece en `/proyectos/`. La guía completa está en `wp-content/themes/sj-theme/GUIA-USUARIO.md`.
 
-Cuando esté disponible, se documentarán aquí los campos y el flujo de publicación. Las reglas permanentes serán: no inventar métricas ni testimonios, no publicar URLs privadas de clientes y no crear páginas públicas por ficha.
+Para crear o actualizar un proyecto:
+
+1. En **Proyectos → Añadir proyecto**, escribe el título del proyecto.
+2. Asigna la **imagen destacada**: es la miniatura de la lista y la portada de su ficha.
+3. En el metabox **Datos del proyecto**, rellena el texto y la imagen del **punto de partida** y los del **resultado**. Usa los botones **Elegir imagen** / **Quitar imagen**.
+4. En **Orden**, pon un número: menor primero; si hay empate, se ordena por título.
+5. Publica o actualiza.
+
+La web muestra 6 proyectos por página con paginador. Cada ficha abre un modal con tres diapositivas: portada, punto de partida y resultado. Si falta una imagen se usa `proyecto-placeholder.png`. Sin JS, el contenido de las tres diapositivas sigue visible.
+
+Reglas permanentes: no inventar métricas ni testimonios, no publicar URLs privadas de clientes, no crear páginas públicas por ficha y no usar datos de maqueta. El usuario confirmó el 20/12/2026 que los proyectos reales están subidos a producción.
 
 ## Menús
 
@@ -234,7 +244,7 @@ Cuando esté disponible, se documentarán aquí los campos y el flujo de publica
 | La página no se actualiza | Purga la caché del hosting y del navegador |
 | La imagen no aparece | Revisa la biblioteca y el bloque; regenera miniaturas |
 | El formulario no envía | Revisa MailHog en local o SMTP en producción, los tres destinatarios en Ajustes SJProline y prueba con un correo real |
-| El modal no abre | Revisa que el JS del tema esté cargado; prueba sin JS |
+| El modal no abre | Revisa que el JS del tema esté cargado, purga la caché y prueba sin JS |
 | El menú móvil no cierra | Revisa el JS y el atributo `aria-expanded` |
 | Cambié el slug y da 404 | Restaura el slug o crea una redirección 301 |
 | Yoast muestra mal el título | Revisa el título SEO y el título de la página |

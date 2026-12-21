@@ -10,11 +10,11 @@
 | 2 | Nosotros | Completada en local; solo F2-04 pendiente de producción | 0 |
 | 3 | Servicios | Completada en local; F3-05 y Lighthouse de producción pendientes | 0 |
 | 5 | Contacto y presupuesto | Adelantada en local: landing y formularios funcionando; modal global y SMTP de producción pendientes | 0 |
-| 4 | Proyectos (CPT + rejilla + modal) | Pendiente; prototipo visual con datos ficticios creado | 0 |
+| 4 | Proyectos (CPT + rejilla + modal) | Implementado; CPT y proyectos cargados en producción, queda QA visual final | 0 |
 | 6 | Blog y categorías | Plantillas neutras implementadas en local; contenido desde 0 pendiente | 0 |
 | 7 | Migración, SEO, QA y lanzamiento | Pendiente; legales publicadas en producción con plantilla, títulos y acordeón verificados; queda QA final y SMTP | 1–6 |
 
-**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado: `/contacto/` y `/presupuesto/` funcionan en local con tres destinatarios, MailHog y axe limpio. Última verificación: 248 pruebas E2E (199 superadas y 49 omitidas) tras las letras que caen, el formulario limpio y la corrección final de contacto —sin fases ni línea azul, con panel transparente y texto blanco con peso `400`—, el mismo formato en presupuesto con su lista lateral, los huecos de error reservados y «Desarrollo web/app» en home y Servicios, con `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, F5-02 (modal global), F5-09/F5-10 en producción, la Fase 4 definitiva y todo despliegue en cdmon. Hay un commit previo (`c73243d`) de fases 0–3; el trabajo de Fase 5 y del prototipo sigue sin commitear ni publicar.
+**Revisión documental 25/11/2026:** fases 0–3 cerradas en local, con home, Nosotros y Servicios aprobados por el usuario. La Fase 5 se ha adelantado: `/contacto/` y `/presupuesto/` funcionan en local con tres destinatarios, MailHog y axe limpio. Última verificación: 248 pruebas E2E (199 superadas y 49 omitidas) tras las letras que caen, el formulario limpio y la corrección final de contacto —sin fases ni línea azul, con panel transparente y texto blanco con peso `400`—, el mismo formato en presupuesto con su lista lateral, los huecos de error reservados y «Desarrollo web/app» en home y Servicios, con `lint:css`, `lint:js`, `test:unit`, `php -l` y `git diff --check` en verde. Siguen pendientes F2-04 y F3-05 —Yoast y Lighthouse en producción—, F5-02 (modal global), F5-09/F5-10 en producción, la Fase 4 definitiva y todo despliegue en cdmon. Hay un commit previo (`c73243d`) de fases 0–3 y otro (`5d62063`) que actualizó blog, formularios, proyectos y documentación; el trabajo actual de Proyectos y guías sigue sin commitear.
 
 ## Fase Previa — Decisiones, inventario y documentación
 
@@ -116,24 +116,24 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 
 **Avance 30/11/2026:** el hero de Proyectos se rehace como manifiesto tipográfico «Pensar. Crear. Conectar.» tras rechazar el usuario el conector y las miniaturas. Tres palabras se revelan con `clip-path` y siguen al puntero con `--sj-pointer-x`; sin JS y con movimiento reducido quedan completas y quietas. La lista asciende sobre el hero con un relevo sticky y parallax, y el manifiesto se desvanece según `--sj-proyectos-exit`; con movimiento reducido el hero queda estático y visible. E2E, axe, linters y suite completa en verde; revisión visual aprobada por el usuario el 30/11/2026. Los 6 fallos históricos de tipografía de formularios se cerraron el 01/12/2026 ajustando expectativas al CSS vigente.
 
+**Estado 20/12/2026:** CPT, campos, listado, paginación y modales implementados en el tema. El usuario confirmó que el sistema de subida está instaurado, todos los proyectos están subidos y hay 4 páginas publicadas en `/proyectos/`. Queda el QA visual final en producción. Los datos vienen del Excel de snippets de SEO, no del prototipo con nombres ficticios.
+
 **Entregables:**
 
-- CPT `proyecto` privado.
-- Campos en `inc/proyectos/campos.php`.
-- Admin con meta boxes generados desde la misma lista.
-- Ajustes para activar/desactivar campos opcionales.
-- Rejilla responsive en `/proyectos/`.
-- Modales `<dialog>` con título, necesidad, media, gráfico, logo y enlace externo opcional.
-- Orden por campo `orden`.
-- Fallback sin JS.
-- Rail de navegación por secciones y CTA de contacto, manteniendo el acceso al último proyecto.
+- CPT `proyecto` privado e interno del tema, sin single ni archivo público (`inc/proyectos/cpt.php`).
+- Meta box con título, imagen destacada, orden (`menu_order`) y las diapositivas 2 y 3 con texto e imagen (`inc/proyectos/admin.php`).
+- Normalización de datos y fallback de imagen en `inc/proyectos/render.php`.
+- Listado de 6 proyectos por página con `?proyectos_pagina=N` en `/proyectos/`.
+- Modales `<dialog>` de tres diapositivas: portada, punto de partida y resultado, con contenido visible sin JS.
+- Guía operativa en `wp-content/themes/sj-theme/GUIA-USUARIO.md` y en `docs/guia-editor.md`.
 
 **Criterio de cierre:**
 
-- Crear, editar y publicar proyectos funciona.
-- La rejilla y los modales funcionan con teclado, ESC y sin JS.
-- Los campos opcionales se activan desde ajustes.
+- Crear, editar y publicar proyectos funciona en wp-admin.
+- El listado paginado y los modales funcionan con teclado, ESC y sin JS.
+- Sin datos de maqueta ni URLs públicas de clientes.
 - axe sin críticos ni serios.
+- QA visual final en producción.
 
 ## Fase 5 — Contacto y presupuesto
 
@@ -209,7 +209,7 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 ## Dependencias críticas
 
 - El CPT y los campos deben estar cerrados antes de la rejilla y los modales.
-- La cabecera con CTA a `/presupuesto/` debe estar antes de la home; el modal global sigue pendiente dentro de la Fase 5, adelantada antes que Fase 4.
+- La cabecera con CTA a `/presupuesto/` debe estar antes de la home; el modal global sigue pendiente dentro de la Fase 5, adelantada antes que Fase 4. El CPT de Proyectos ya está cerrado e implementado.
 - La migración del blog debe hacerse con el tema y los permalinks ya configurados.
 - Las redirecciones se activan al final, después de verificar las URLs nuevas.
 - El SMTP debe probarse antes del lanzamiento.
@@ -218,7 +218,7 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 
 1. **Hito 0:** WordPress local + tema activo + documentación base.
 2. **Hito 1:** Home, Nosotros y Servicios publicables.
-3. **Hito 2:** Formularios de contacto y presupuesto funcionando en local; Proyectos pendiente de datos reales.
+3. **Hito 2:** Formularios de contacto y presupuesto funcionando en local; Proyectos con CPT y datos reales cargados en producción.
 4. **Hito 3:** Blog migrado y SEO técnico cerrado.
 5. **Hito 4:** Lanzamiento en cdmon con backup y QA final.
 
@@ -232,4 +232,4 @@ La maqueta alinea el comienzo de sus textos con Contacto y Presupuesto; en las t
 | Hosting sin WP-CLI | Pasos manuales documentados y FTP |
 | Redirecciones mal probadas | CSV único y pruebas con `curl`/navegador |
 | Formularios sin SMTP | Probar antes del lanzamiento y documentar el fallback |
-| Proyectos incompletos | Campos obligatorios y validación en admin |
+| Proyectos incompletos | Campos fijos, imagen de sustitución y validación en admin; datos reales ya cargados |
