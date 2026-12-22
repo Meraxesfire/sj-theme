@@ -5,7 +5,7 @@
 defined('ABSPATH') || exit;
 
 $sj_lead_parts = [
-    ['text' => 'Somos una agencia de marketing digital y publicidad. Creamos'],
+    ['text' => 'Somos una agencia de marketing digital y publicidad en España. Creamos'],
     ['text' => 'soluciones innovadoras', 'keyword' => 'solid'],
     ['text' => 'donde la'],
     ['text' => 'estrategia', 'keyword' => 'outline'],
@@ -72,7 +72,7 @@ $sj_word_index = 0;
         <p class="sj-nosotros__quote-copy" id="sj-nosotros-mission-copy">
             <?php esc_html_e('No prometemos ruido.', 'sj-theme'); ?>
             <strong><?php esc_html_e('Definimos el punto de partida, trazamos la línea y construimos con criterio', 'sj-theme'); ?></strong>
-            <?php esc_html_e('hasta que la idea se puede ver, medir y sostener.', 'sj-theme'); ?>
+            <?php esc_html_e('hasta que la idea se puede ver, medir y sostener. Trabajamos con marcas y pymes que necesitan ordenar su marketing, su identidad o su web.', 'sj-theme'); ?>
         </p>
 
         <div class="sj-nosotros__morph-wrap">
@@ -95,26 +95,26 @@ $sj_word_index = 0;
         </div>
     </div>
 
-    <div class="sj-nosotros__stats" aria-label="<?php esc_attr_e('Datos de ejemplo pendientes de validar', 'sj-theme'); ?>">
-                <ol class="sj-nosotros__stats-path">
+    <div class="sj-nosotros__stats" aria-label="<?php esc_attr_e('Capacidades de SJProline', 'sj-theme'); ?>">
+        <ol class="sj-nosotros__stats-path">
             <svg class="sj-nosotros__stats-line" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path pathLength="1" d="M18 132 C 210 26 520 168 982 46" />
             </svg>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('500+', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Clientes satisfechos', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('8', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Servicios integrados', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('15+', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Años de experiencia', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('360°', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Estrategia, diseño y tecnología', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('5000+', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Proyectos realizados', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('1', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Equipo para marca, web y marketing', 'sj-theme'); ?></span>
             </li>
             <li class="sj-nosotros__stat">
-                <span class="sj-nosotros__stat-node"><?php esc_html_e('92%', 'sj-theme'); ?></span>
-                <span class="sj-nosotros__stat-label"><?php esc_html_e('Campañas optimizadas', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-node"><?php esc_html_e('ES', 'sj-theme'); ?></span>
+                <span class="sj-nosotros__stat-label"><?php esc_html_e('Acompañamiento a marcas en España', 'sj-theme'); ?></span>
             </li>
         </ol>
     </div>

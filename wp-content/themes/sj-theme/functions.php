@@ -20,6 +20,7 @@ $sj_includes = [
     '/inc/security.php',
     '/inc/seo/robots.php',
     '/inc/seo/redirects.php',
+    '/inc/seo/schema.php',
 ];
 
 foreach ($sj_includes as $sj_file) {

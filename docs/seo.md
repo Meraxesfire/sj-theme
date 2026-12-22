@@ -8,6 +8,12 @@
 - Las URLs de los 93 posts se conservan.
 - Las páginas de cliente y portfolio desaparecen; su autoridad se concentra en `/proyectos/` con 301.
 
+## GEO (Generative Engine Optimization)
+
+- GEO complementa el SEO: busca que asistentes de IA entiendan y citen a SJProline con hechos verificables.
+- Checklist y tareas en `docs/geo.md`.
+- Reglas: no inventar datos; contenido citable en HTML; schema propio solo cuando falte y sin duplicar el de Yoast; copy comercial/marca se valida con el usuario.
+
 ## Local frente a producción
 
 La estrategia es deliberadamente distinta en cada entorno:

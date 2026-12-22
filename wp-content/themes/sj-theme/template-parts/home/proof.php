@@ -23,7 +23,7 @@ $sj_clients = [
             <p class="sj-eyebrow"><?php esc_html_e('03 — Confianza', 'sj-theme'); ?></p>
             <h2 id="clientes-title"><?php esc_html_e('Marcas que ya han definido', 'sj-theme'); ?> <span class="sj-proof__title-highlight"><?php esc_html_e('una linea de conexión Pro', 'sj-theme'); ?></span> <?php esc_html_e('con sus clientes', 'sj-theme'); ?></h2>
             <p class="sj-lead">
-                <?php esc_html_e('No publicamos testimonios de relleno. Estas son algunas de las marcas y proyectos con los que hemos trabajado.', 'sj-theme'); ?>
+                <?php esc_html_e('Proyectos de marketing digital, branding, diseño web y tecnología para marcas y empresas. Estas son algunas con las que hemos trabajado.', 'sj-theme'); ?>
             </p>
 
             <div class="sj-proof__actions">

@@ -22,6 +22,7 @@ defined('ABSPATH') || exit;
             <?php get_template_part('template-parts/components/social-links', null, ['context' => 'footer']); ?>
         </div>
 
+        <p class="sj-footer__tagline"><?php esc_html_e('SJProline · Agencia de marketing digital, branding y diseño web en España.', 'sj-theme'); ?></p>
         <p class="sj-footer__legal">
             <?php
             printf(
